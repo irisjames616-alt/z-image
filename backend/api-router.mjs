@@ -23,12 +23,12 @@ import { json, corsHeaders } from "./http.mjs";
 import { signConfig, authStart, authCallback, authMe, authLogout } from "./auth.mjs";
 import { contactRoute } from "./contact.mjs";
 import { eventRoute } from "./events.mjs";
-import { generateRoute } from "./generate.mjs";
+import { handleGenerate } from "./generate.mjs";
 import {
-  statusRoute,
-  checkoutRoute,
-  webhookRoute,
-  portalRoute,
+  payStatus,
+  checkoutRedirect,
+  handleWebhook,
+  payPortal,
 } from "./pay.mjs";
 
 const MAX_BODY = 12 * 1024 * 1024; /* the prompt plus one image at 4 MP */
@@ -91,11 +91,16 @@ export default async function apiRouter(request, env, ctx) {
     response = json({ ok: true, service: "z-image" });
   } else if (path === "/api/pay/plan" && method === "GET") {
     response = await planRoute();
-  } else if (path === "/api/generate" && method === "POST") {
-    const { body, tooLarge, bad } = await readJson(request);
-    if (tooLarge) response = json({ error: "payload_too_large", message: "That image is too large to send." }, 413);
-    else if (bad) response = json({ error: "bad_json", message: "Send the request as JSON." }, 400);
-    else response = await generateRoute(body, request, env);
+  } else if (path === "/api/generate" && (method === "POST" || method === "GET")) {
+    /* The tool posts a prompt and then polls the job id it was given. */
+    if (method === "POST") {
+      const { body, tooLarge, bad } = await readJson(request);
+      if (tooLarge) response = json({ error: "payload_too_large", message: "That image is too large to send." }, 413);
+      else if (bad) response = json({ error: "bad_json", message: "Send the request as JSON." }, 400);
+      else response = await handleGenerate(new Request(request.url, { method: "POST", body: JSON.stringify(body) }), env);
+    } else {
+      response = await handleGenerate(request, env);
+    }
   } else if (path === "/api/contact" && method === "POST") {
     const { body, bad } = await readJson(request);
     if (bad) response = json({ error: "bad_json", message: "Send the message as JSON." }, 400);
@@ -105,23 +110,28 @@ export default async function apiRouter(request, env, ctx) {
     if (bad) response = json({ error: "bad_json" }, 400);
     else response = await eventRoute(body, env);
   } else if (path === "/api/pay/status" && method === "GET") {
-    response = await statusRoute(env);
+    response = await payStatus(env);
   } else if (path === "/api/pay/checkout" && method === "POST") {
     const { body, bad } = await readJson(request);
     if (bad) response = json({ error: "bad_json", message: "Send the plan as JSON." }, 400);
-    else response = await checkoutRoute(body, request, env);
+    else {
+      /* checkoutRedirect reads plan/interval/period from the query, so the
+         POST body is carried over as one. */
+      const u = new URL(request.url);
+      for (const key of ["plan", "interval", "period"]) {
+        if (body && body[key] != null) u.searchParams.set(key, String(body[key]));
+      }
+      response = await checkoutRedirect(new Request(u.toString()), env);
+    }
   } else if (path === "/api/pay/checkout" && method === "GET") {
     /* The pricing page's buy links are plain <a href> so the browser leaves at
        once; they carry plan, interval and period in the query. */
-    const plan = url.searchParams.get("plan") || "";
-    const interval = url.searchParams.get("interval") === "annual" ? "annual" : "monthly";
-    const period = url.searchParams.get("period") === "year" ? "year" : "month";
-    response = await checkoutRoute({ plan, interval, period }, request, env);
+    response = await checkoutRedirect(request, env);
   } else if (path === "/api/pay/webhook" && method === "POST") {
-    const raw = await request.text();
-    response = await webhookRoute(request, raw, env);
+    /* handleWebhook reads the signed body itself; it must be the only reader. */
+    response = await handleWebhook(request, env);
   } else if (path === "/api/pay/portal" && method === "GET") {
-    response = await portalRoute(request, env);
+    response = await payPortal(request, env);
   } else if (path === "/api/auth/config" && method === "GET") {
     response = signConfig(env);
   } else if (path === "/api/auth/google/start" && method === "GET") {

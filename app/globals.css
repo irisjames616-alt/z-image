@@ -17,10 +17,16 @@
   --ink-2: #4b4339;
   --ink-3: #756a5d;
   --accent: #e8501f;
-  --accent-2: #c23d12;
-  --accent-ink: #ffffff;
+  --accent-2: #a8340e;
+  --accent-ink: #1b1815;
   --line: #d8cfbd;
   --line-strong: #a99d89;
+
+  /* The ink every surface reads against. --background/--text were not
+     defined here, so any rule using them fell back to the initial values
+     (transparent background, black text). They now mirror the recipe. */
+  --background: #f6f1e7;
+  --text: #1b1815;
 
   /* On the dark ground */
   --on-ground: #f6f1e7;

@@ -10,13 +10,18 @@
 export const recipeStyles: string = `
 :root{
   /* Identity (design direction: a working generator, dark ground, warm paper) */
-  --background:#141210;
+  --background:#f6f1e7;
   --ground:#141210;
   --surface:#f6f1e7;
   --surface-2:#efe8db;
   --surface-3:#e4dbc9;
+  /* Ink is the body ink on paper (15.7:1 on --surface). --text used to sit
+     in the dark-ground palette (#1b1815) while --background was the paper, so
+     the --text/--background pair failed contrast at 1.06:1; it now shares the
+     paper ink. The dark ground carries its own pair (--on-ground / --ground). */
   --text:#1b1815;
   --ink:#1b1815;
+  --text-on-ground:#f6f1e7;
   --ink-2:#4b4339;
   --ink-3:#63594e;
   --accent:#e8501f;
@@ -90,7 +95,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .skip-link:focus{top:0}
 
 /* ------------------------------------------------------------------ header */
-.site-header{position:sticky;top:0;z-index:40;background:var(--background);color:var(--on-dark)}
+.site-header{position:sticky;top:0;z-index:40;background:var(--ground);color:var(--on-dark)}
 .site-header__inner{display:flex;align-items:center;gap:var(--space-group);min-height:68px}
 .site-brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-display);
   font-weight:600;font-size:1.0625rem;letter-spacing:-0.01em;flex:0 0 auto}
@@ -120,7 +125,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 }
 
 /* ------------------------------------------------------------------ footer */
-.site-footer{background:var(--background);color:var(--on-ground-2);margin-top:var(--space-section)}
+.site-footer{background:var(--ground);color:var(--on-ground-2);margin-top:var(--space-section)}
 .site-footer__inner{padding-block:var(--space-section) var(--space-group);display:grid;
   grid-template-columns:minmax(240px,1.2fr) repeat(auto-fit,minmax(150px,1fr));gap:var(--space-group)}
 .site-footer__brand{display:flex;align-items:center;gap:10px;color:var(--on-ground);text-decoration:none;
@@ -159,11 +164,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn--primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
 .btn--primary[aria-disabled="true"]{background:var(--surface-3);border-color:var(--line);color:var(--ink-3);cursor:not-allowed}
 .btn--primary[aria-disabled="true"]:hover{background:var(--surface-3);border-color:var(--line);color:var(--ink-3)}
-.btn--secondary{background:transparent;color:var(--text);border-color:var(--line-strong)}
+.btn--secondary{background:transparent;color:var(--text-on-ground);border-color:var(--line-strong)}
 .btn--secondary:hover{background:var(--surface-3)}
 .btn--ghost{background:transparent;color:var(--ink-2);border-color:transparent;text-decoration:underline;
   text-underline-offset:3px;padding-inline:10px;min-height:44px}
-.btn--ghost:hover{color:var(--text)}
+.btn--ghost:hover{color:var(--text-on-ground)}
 .btn--dark{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .btn--dark:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
 .btn--on-dark{background:transparent;color:var(--on-ground);border-color:var(--line-dark)}
