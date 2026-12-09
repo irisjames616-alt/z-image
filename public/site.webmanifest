@@ -1,0 +1,16 @@
+{
+  "name": "Z Image",
+  "short_name": "Z Image",
+  "description": "Generate images with Z Image online: accurate English and Chinese text, no watermark, free device tools. See plans for paid Z-Image generation.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#141210",
+  "theme_color": "#141210",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

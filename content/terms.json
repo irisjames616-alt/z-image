@@ -1,0 +1,88 @@
+{
+  "title": "Terms of Service - Z Image | Rules for Using the Generator",
+  "description": "The rules for using Z Image: what you may generate, what you own, what we owe you and how the plans work.",
+  "h1": "Terms of Service",
+  "heroText": "The agreement between you and Z Image, in plain language: what you may do with the generator, what you own, what we owe you and how plans are billed.",
+  "eyebrow": "Terms",
+  "lastCheckedAt": "2026-02-14",
+  "sections": [
+    {
+      "id": "acceptance",
+      "title": "Accepting these terms",
+      "body": "By using Z Image you agree to these terms. If you are using the site on behalf of a company, you agree that you have the right to bind it. If you do not agree, do not use the site: the generator is free to try without an account, so nothing is hidden behind a sign-up."
+    },
+    {
+      "id": "using-the-generator",
+      "title": "Using the generator",
+      "body": "You may use Z Image to generate images for any lawful purpose, personal or commercial. You are responsible for what you prompt: do not use the tool to produce content that is illegal, that infringes someone else's rights, or that is designed to deceive people into believing it is a photograph of a real event or a real person. We may refuse a prompt or stop an account that uses the tool this way.",
+      "items": [
+        "Generate images for personal or commercial use",
+        "Do not use it for illegal content, rights infringement or deliberate deception",
+        "Do not attempt to break, scrape or overload the service",
+        "One account per person; do not share paid access"
+      ]
+    },
+    {
+      "id": "what-you-own",
+      "title": "What you own",
+      "body": "The images you generate are yours. To the extent the law allows, we claim no ownership over your prompts, your seeds or your results. You may use them commercially without credit to us and without paying royalties. Because generative models can echo styles and subjects that exist, you are the one who decides whether a particular output is safe to publish."
+    },
+    {
+      "id": "our-rights",
+      "title": "What we keep",
+      "body": "Z Image, its code, its design and its name belong to us. You get a licence to use the site while these terms apply; that licence ends when your account is closed or these terms are breached. We keep the right to change the service, to add or remove features and to update these terms.",
+      "items": [
+        "We may update these terms, with the date changed at the top",
+        "We may change or discontinue features, giving notice when it matters",
+        "We may suspend accounts that break these terms"
+      ]
+    },
+    {
+      "id": "plans-and-billing",
+      "title": "Plans and billing",
+      "body": "Paid plans are billed in advance, monthly or yearly, and renew automatically until you cancel. You cancel from your account page; cancellation takes effect at the end of the period you already paid for. Credits do not expire while your plan is active. If a payment fails, we retry it and tell you before restricting the plan."
+    },
+    {
+      "id": "availability",
+      "title": "Availability",
+      "body": "The site is provided as it is. Generation runs on hardware subject to failure, and we do not promise uninterrupted service or a particular output from any prompt. We do promise to tell you plainly when something is down, and to fix what we break."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "To the extent the law allows, our liability for anything arising out of the site is limited to the amount you paid us in the twelve months before the claim. We are not liable for indirect or consequential losses, for the commercial use you make of an image, or for content a third party takes issue with."
+    },
+    {
+      "id": "termination",
+      "title": "Ending your account",
+      "body": "You can delete your account at any time from settings, and everything tied to it goes with it, except billing records tax law makes us keep. We can suspend or close an account that breaks these terms; if we do for no breach of your own, we refund the unused part of the period you paid for."
+    },
+    {
+      "id": "law",
+      "title": "Which law applies",
+      "body": "These terms are governed by the law of the country the operator runs the site from, without regard to conflict-of-law rules. If one part of these terms is unenforceable, the rest still applies."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I sell the images I make?",
+      "answer": "Yes. The images are yours to use commercially. You are responsible for checking that a particular output does not infringe someone else's rights before you publish it."
+    },
+    {
+      "question": "Do I have to credit Z Image?",
+      "answer": "No. Credit is never required, commercially or otherwise."
+    },
+    {
+      "question": "What happens if I stop paying?",
+      "answer": "Your plan runs to the end of the period you paid for, then drops to the free tier. Your generated images stay yours either way."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Yes, under the refund policy: first-time yearly plans can be refunded in full within fourteen days, and a payment taken in error comes back in full. See the refund policy for the details."
+    },
+    {
+      "question": "Can these terms change?",
+      "answer": "Yes, and the date at the top changes with them. If a change materially affects your rights, we will say so on this page before it takes effect."
+    }
+  ]
+}

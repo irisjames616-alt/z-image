@@ -1,0 +1,18 @@
+{
+  "available": [
+    "/images/device-workbench.png",
+    "/images/gallery-poster.png",
+    "/images/gallery-product-listing.png",
+    "/images/gallery-social.png",
+    "/images/home-hero.png",
+    "/images/vision-manifest.json",
+    "/images/entities/free-device-path.svg",
+    "/images/entities/plan-free.svg",
+    "/images/entities/plan-starter.svg",
+    "/images/entities/plan-pro.svg",
+    "/images/entities/cmp-generations.svg",
+    "/images/entities/cmp-billing.svg",
+    "/images/entities/cmp-runtime.svg"
+  ],
+  "missing": []
+}

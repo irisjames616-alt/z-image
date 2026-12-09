@@ -1,0 +1,68 @@
+{
+  "title": "Contact Z Image - Write to the Person Running This Site",
+  "description": "Contact Z Image: a direct line to the person running the site. Support, billing and bug reports, answered within two business days.",
+  "h1": "Contact Z Image",
+  "heroText": "Z Image is run by one person. Write here and your message goes straight to them, not to a support queue: billing, bugs, plans and anything about the generator.",
+  "eyebrow": "Contact",
+  "lastCheckedAt": "2026-02-14",
+  "sections": [
+    {
+      "id": "how-to-reach",
+      "title": "How to reach us",
+      "body": "The form below is the fastest route. Include the email address on your account if you have one, and roughly when a payment was taken if the message is about billing. Every message is read by the person who runs the site; there is no ticket queue and no bot in front of it.",
+      "items": [
+        "Billing, refunds and plan changes — say the email on the account and roughly when you paid",
+        "Generator bugs — say what you prompted, which browser you used and what went wrong",
+        "Anything else — ask plainly, an answer comes back in the same shape"
+      ]
+    },
+    {
+      "id": "what-to-say",
+      "title": "What to include",
+      "body": "The more of these you include, the faster the answer. None of them are required, but a message with all four usually needs only one reply.",
+      "items": [
+        "The email address on your account, so we can look up what we need",
+        "What you were trying to do when it went wrong",
+        "Which browser and device you were on",
+        "A screenshot, if something looked broken"
+      ]
+    },
+    {
+      "id": "response-time",
+      "title": "When you get an answer",
+      "body": "Most messages are answered within two business days, and billing questions within one. If a message arrives on a weekend it is answered on Monday. There is no phone number and no live chat: one person runs this site, and the form keeps the answer on the record so nothing is lost."
+    },
+    {
+      "id": "for-bugs",
+      "title": "Reporting a bug",
+      "body": "A bug report that reproduces is a bug report that gets fixed. Say the prompt you used, what you expected and what happened instead, and the browser you were in. If a generation failed halfway, the time it happened helps us find it in the logs. Nothing you prompt is ever quoted back publicly.",
+      "items": [
+        "The prompt or settings you used, as closely as you remember",
+        "What you expected, and what you saw instead",
+        "Browser, device and the time it happened"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How fast will I get a reply?",
+      "answer": "Most messages within two business days, billing questions within one. Weekend messages are answered on Monday."
+    },
+    {
+      "question": "Is there a phone number?",
+      "answer": "No. One person runs this site, so the contact form is the way to reach them. Everything goes on the record, which is why nothing gets lost."
+    },
+    {
+      "question": "Where do billing questions go?",
+      "answer": "Through the same form. Include the email on your account and roughly when you paid, and the payment is looked up from that."
+    },
+    {
+      "question": "Do you share my message with anyone?",
+      "answer": "No. Messages go to the person running the site and are kept until they are answered, then up to twelve months for the record."
+    },
+    {
+      "question": "Can I ask about a plan before buying?",
+      "answer": "Yes. Say which plan you are considering and what you want to use it for, and the answer will say plainly whether it fits."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Cookie Policy - Z Image | What This Site Stores",
+  "description": "Z Image's cookie policy: the two cookies the site sets, what they do and how to clear them. No advertising cookies.",
+  "h1": "Cookie Policy",
+  "heroText": "This site sets two cookies and nothing else: one for your session when you sign in, one to remember the generator settings you chose. No advertising cookies, no trackers.",
+  "eyebrow": "Cookies",
+  "lastCheckedAt": "2026-02-14",
+  "sections": [
+    {
+      "id": "what-we-set",
+      "title": "What this site sets",
+      "body": "Cookies are small pieces of text a site asks your browser to keep. This site sets two, and both do a job you asked them to do.",
+      "items": [
+        "zimage_session — keeps you signed in. Set only after you sign in, cleared when you sign out. Session cookie.",
+        "zimage_prefs — remembers your last generator settings, so the tool opens the way you left it. One year.",
+        "No advertising cookies, no third-party analytics cookies, no social media cookies"
+      ]
+    },
+    {
+      "id": "what-we-do-not-set",
+      "title": "What we do not set",
+      "body": "There are no advertising cookies, no cross-site tracking cookies and no third-party analytics on this site. We do not use advertising networks or behavioural analytics scripts. Nothing here follows you to other websites."
+    },
+    {
+      "id": "why-necessary",
+      "title": "Why the two we set are necessary",
+      "body": "The session cookie is what keeps you signed in between pages: without it you would sign in again on every click. The preferences cookie only stores the settings you chose in the generator, so the tool opens ready for the kind of image you usually make. Neither identifies you to anyone else."
+    },
+    {
+      "id": "clearing-them",
+      "title": "Clearing them",
+      "body": "You can clear either cookie from your browser's site settings at any time. Clearing the session cookie signs you out. Clearing the preferences cookie forgets your saved generator settings. Nothing else about the site stops working, and you never need a cookie to generate an image."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If the site ever sets a cookie beyond the two above, this page changes first and the date at the top moves with it. We do not add trackers quietly."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does this site use advertising cookies?",
+      "answer": "No. There are no advertising cookies on this site at all."
+    },
+    {
+      "question": "Are there third-party trackers?",
+      "answer": "No. There are no third-party analytics scripts, no social media pixels and no advertising network tags here."
+    },
+    {
+      "question": "Do I need cookies to generate an image?",
+      "answer": "No. The generator works without any cookies. The two we set only keep you signed in and remember your settings."
+    },
+    {
+      "question": "How do I turn cookies off completely?",
+      "answer": "Use your browser's settings to block all cookies for this site. Sign-in will not persist between pages, and your generator settings will be forgotten, but generating images works the same."
+    }
+  ]
+}
