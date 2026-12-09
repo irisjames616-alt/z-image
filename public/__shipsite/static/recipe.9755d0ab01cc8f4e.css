@@ -13,7 +13,7 @@
   --accent:#e8501f;
   --accent-dark:#a8340e;
   --accent-soft:rgba(232,80,31,0.14);
-  --on-accent:#ffffff;
+  --on-accent:#1b1815;
   --secondary:#6b6157;
   --on-dark:#f6f1e7;
   --on-ground:#f6f1e7;
@@ -283,7 +283,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .paywall-offer h3{font-size:var(--type-h3);color:var(--on-accent)}
 .paywall-offer ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px;font-size:0.9375rem}
 .paywall-offer .btn{background:var(--on-accent);color:var(--accent-dark);border-color:var(--on-accent);width:100%;min-height:48px}
-.paywall-offer .btn:hover{background:#fff;border-color:#fff}
+.paywall-offer .btn:hover{background:#f6f1e7;border-color:#f6f1e7;color:var(--accent-dark)}
 .paywall-offer__terms{font-size:var(--type-small);opacity:0.92;margin:0}
 .wait-compare{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 14px;background:var(--surface-2);
   border:1px solid var(--line);border-radius:var(--radius-control);font-size:var(--type-small);color:var(--ink-2)}

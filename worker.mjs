@@ -8,6 +8,8 @@
 import pageRouter from "./backend/page-router.mjs";
 import apiRouter from "./backend/api-router.mjs";
 
+export { apiRouter };
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -61,8 +63,3 @@ export default {
     return new Response(response.body, { status: response.status, statusText: response.statusText, headers: out });
   },
 };
-
-async function apiRouter(request, env, ctx) {
-  const mod = await import("./backend/api-router.mjs");
-  return mod.default(request, env, ctx);
-}

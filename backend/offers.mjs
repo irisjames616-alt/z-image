@@ -3,21 +3,7 @@
 
 export const ENTRY_OFFER_ID = "starter";
 
-export type Plan = {
-  id: string;
-  name: string;
-  blurb: string;
-  images_per_month: number;
-  priority: boolean;
-  watermark_free: boolean;
-  monthly: { usd: number };
-  annual: { usd: number; per_month_usd: number };
-  features: string[];
-  featured: boolean;
-  cta: string;
-};
-
-export const PLANS: Plan[] = [
+export const PLANS = [
   {
     id: "free",
     name: "Free",
@@ -93,7 +79,7 @@ export const PLANS: Plan[] = [
   },
 ];
 
-export function planFor(id: string): Plan {
+export function planFor(id) {
   return PLANS.find((p) => p.id === id) || PLANS[0];
 }
 
