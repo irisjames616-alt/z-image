@@ -89,7 +89,7 @@ export function PricingPage() {
   const freeLabel = content.ctas?.[0]?.label ?? ui.pricingPage.openTool;
 
   const planByTitle = (name: string): PlanCopy | undefined => {
-    const item = plansSection?.items?.find((entry) => entry.title === title);
+    const item = plansSection?.items?.find((entry) => entry.title === name);
     return item ? { title: item.title, body: item.body } : undefined;
   };
 

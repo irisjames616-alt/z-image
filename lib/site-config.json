@@ -777,15 +777,7 @@
     "requiresAuth": true,
     "requiresBilling": false
   },
-  "publicSalesAllowed": true,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
+  "publicSalesAllowed": false,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1116,5 +1108,13 @@
       "priceMonthlyUsd": 12,
       "priceAnnualUsd": 120
     }
-  ]
+  ],
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  }
 }

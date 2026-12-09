@@ -172,25 +172,6 @@ export function usePriceView(tierIds: string[]): void {
   }, [tierIds, attemptId]);
 }
 
-/* --------------------------------------------------------------- account */
-/** The header's account slot. This site launches free first: free use needs no
- *  account and stays on the visitor's device, so the chrome carries no sign-in
- *  control at all — not even a disabled one. The slot renders nothing until the
- *  owner turns sign-in on, and the header keeps its shape. */
-function AccountArea({ layout = "row" }: { s?: ReturnType<typeof uiStringsFor>; layout?: "row" | "list" }) {
-  void layout;
-  return null;
-}
-
-async function signOut(): Promise<void> {
-  try {
-    await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
-  } catch {
-    /* a failed sign-out still leaves the page working */
-  }
-  window.location.reload();
-}
-
 /* ---------------------------------------------------------------- brand */
 function BrandMark({ config, compact = false }: { config: SiteConfig; compact?: boolean }) {
   const size = compact ? 28 : 32;
@@ -284,7 +265,6 @@ export function SiteHeader({ config, content, currentPath }: SiteHeaderProps) {
           </nav>
 
           <div className="site-header-end">
-            <AccountArea s={s} />
             <button
               ref={menuButtonRef}
               type="button"
@@ -316,7 +296,6 @@ export function SiteHeader({ config, content, currentPath }: SiteHeaderProps) {
                   </Link>
                 ))}
               </nav>
-              <AccountArea s={s} layout="list" />
               <button type="button" className="btn btn--secondary menu-close" onClick={closeMenu}>
                 {s.menu.close}
               </button>
