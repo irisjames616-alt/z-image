@@ -30,7 +30,7 @@
 //
 // Funnel and experiment marks (selling funnel contract): each card carries data-shipsite-paywall with
 // data-shipsite-moment, data-shipsite-offer and, when given, data-shipsite-variant; its button carries
-// data-shipsite-cta with the same tags, data-shipsite-checkout and data-product. With `experiment` the card also carries
+// data-shipsite-cta with the same tags and data-product. With `experiment` the card also carries
 // data-experiment and data-variant (lib/experiments.ts applyExperimentAttributes shows the assigned one).
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
@@ -156,7 +156,7 @@ function cardMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Re
 }
 
 function ctaMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Record<string, string> {
-  const out: Record<string, string> = { "data-shipsite-cta": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id, "data-shipsite-checkout": "", "data-product": offer.tierId };
+  const out: Record<string, string> = { "data-shipsite-cta": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id, "data-product": offer.tierId };
   if (marks.variant && TAG.test(marks.variant)) out["data-shipsite-variant"] = marks.variant;
   return out;
 }

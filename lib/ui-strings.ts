@@ -1,7 +1,6 @@
 // The site's own words for chrome, states and messages, by key. Every word
 // code writes for a visitor lives here: pass uiStringsFor(language) into a
 // client tool as props and it never imports lib/site-config.
-// Only this site's language (English) exists for now.
 
 export type UiStrings = {
   lang: string;
@@ -11,11 +10,58 @@ export type UiStrings = {
   nav: { tool: string; pricing: string; contact: string; privacy: string; terms: string };
   menu: { open: string; close: string };
   header: { home: string };
+  /** Landmark names: the screen-reader name of a nav the page draws. */
+  landmarks: { nav: string; menu: string };
   footer: {
     product: string;
     legal: string;
     note: string;
     rights: string;
+  };
+  pricing: {
+    tierStarter: string;
+    tierPro: string;
+    planFree: string;
+    planStarter: string;
+    planPro: string;
+    perMonth: string;
+    billedMonthly: string;
+    billedYearly: string;
+    saveWithYearly: string;
+    everyMonth: string;
+    firstMonthPrice: string;
+    includes: string;
+    faqTitle: string;
+    faqFirst: string;
+    faqSecond: string;
+    faqThird: string;
+    faqFourth: string;
+    starterLead: string;
+    proLead: string;
+    popular: string;
+    yearlySaves: string;
+    priceFrom: string;
+  };
+  pricingPage: {
+    billingLabel: string;
+    billingMonthly: string;
+    billingAnnual: string;
+    perMonth: string;
+    perYear: string;
+    yearTotal: string;
+    saves: string;
+    imagesPerMonth: string;
+    noCount: string;
+    runsOnDevice: string;
+    runsOnServer: string;
+    fullSize: string;
+    entryBadge: string;
+    choose: string;
+    openTool: string;
+    ctaTitle: string;
+    noCharge: string;
+    lastChecked: string;
+    tableScroll: string;
   };
   tool: {
     title: string;
@@ -71,6 +117,7 @@ export type UiStrings = {
     success: string;
     error: string;
     statusIdle: string;
+    faqTitle: string;
   };
   errors: {
     network: string;
@@ -102,11 +149,57 @@ export function uiStringsFor(language = "en"): UiStrings {
     },
     menu: { open: "Menu", close: "Close menu" },
     header: { home: "Z Image home" },
+    landmarks: { nav: "Main", menu: "Menu" },
     footer: {
       product: "Product",
       legal: "Legal",
       note: "Z Image is run independently by its owner. Cloud generations send your prompt to our server; results are kept for 7 days.",
       rights: "© 2026 Z Image. All rights reserved.",
+    },
+    pricing: {
+      tierStarter: "Starter",
+      tierPro: "Pro",
+      planFree: "Free",
+      planStarter: "Starter",
+      planPro: "Pro",
+      perMonth: "/month",
+      billedMonthly: "billed monthly",
+      billedYearly: "billed yearly",
+      saveWithYearly: "Save with yearly billing",
+      everyMonth: "every month",
+      firstMonthPrice: "first month, then",
+      includes: "What every plan includes",
+      faqTitle: "Questions",
+      faqFirst: "Is there a free plan?",
+      faqSecond: "Can I use my images commercially?",
+      faqThird: "Can I change or cancel my plan?",
+      faqFourth: "What happens when I hit the free limit?",
+      starterLead: "For regular use.",
+      proLead: "For production.",
+      popular: "Most popular",
+      yearlySaves: "Two months free every year",
+      priceFrom: "from",
+    },
+    pricingPage: {
+      billingLabel: "Billing period",
+      billingMonthly: "Monthly",
+      billingAnnual: "Yearly",
+      perMonth: "/month",
+      perYear: "/year",
+      yearTotal: "a year",
+      saves: "Save",
+      imagesPerMonth: "image generations a month",
+      noCount: "No count on your device",
+      runsOnDevice: "Runs on your device",
+      runsOnServer: "Runs on our server",
+      fullSize: "Full-size, watermark-free results",
+      entryBadge: "Intro offer",
+      choose: "Choose",
+      openTool: "Open the generator",
+      ctaTitle: "Generate your first image",
+      noCharge: "No charge",
+      lastChecked: "Last checked",
+      tableScroll: "Scroll sideways to see every column",
     },
     tool: {
       title: "Z Image",
@@ -166,6 +259,7 @@ export function uiStringsFor(language = "en"): UiStrings {
       success: "Your message was stored. We will reply by email.",
       error: "Could not send your message. Try again.",
       statusIdle: "",
+      faqTitle: "Questions",
     },
     errors: {
       network: "Network error. Check your connection and try again.",

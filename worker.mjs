@@ -1,67 +1,68 @@
-/* The site's Worker: serves the built pages and answers the site's own /api routes.
+/* Z Image's Worker: the built pages, and the API routes the pages call.
 
-   Each route a page calls is a small module under backend/, imported here and run against the
-   bound D1 database. The contract each one answers is .shipsite/plan/backend-contract.md.
+   Read every route before you trust any description of it — including this one.
+   Routing is by pathname; /api/… goes to backend/api-router.mjs, everything
+   else to the static export with its transport rules (https redirect, slash
+   redirect, hashed-asset cache, preview noindex, security headers). */
 
-   Every request a visitor makes that the Worker can see is recorded as an event, so the funnel
-   (paywall_shown, price_view, cta_click, first_paid_use) is read from the same store. */
-
-import { json, corsHeaders, getEnv } from "./backend/http.mjs";
-import { signConfig, authStart, authCallback, authMe, authLogout } from "./backend/auth.mjs";
-import { handleContact } from "./backend/contact.mjs";
-import { handleGenerate } from "./backend/generate.mjs";
-import { quotaFor } from "./backend/quota.mjs";
-import { payPlan, payCheckout, payReturn, payPortal, payWebhook, payStatus } from "./backend/pay.mjs";
-import { createRecord } from "./backend/store.mjs";
+import pageRouter from "./backend/page-router.mjs";
+import apiRouter from "./backend/api-router.mjs";
 
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    const path = url.pathname;
+    const host = (url.hostname || "").toLowerCase();
+    const isLocal =
+      host === "localhost" ||
+      host.endsWith(".localhost") ||
+      host === "127.0.0.1" ||
+      host === "::1" ||
+      host === "[::1]";
 
-    if (request.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers: corsHeaders(url.origin) });
+    /* https_redirect: plain http becomes https, keeping method and body (a
+       webhook keeps both). Never for localhost or an IP, never a loop. */
+    if (!isLocal && url.protocol === "http:") {
+      const status = request.method === "GET" || request.method === "HEAD" ? 301 : 308;
+      url.protocol = "https:";
+      return new Response(null, { status, headers: { location: url.toString() } });
     }
 
-    // --- the site's own API -------------------------------------------------
-    try {
-      if (path === "/api/_site/contact") {
-        if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-        return await handleContact(request, env);
+    const isApi = url.pathname === "/api" || url.pathname.startsWith("/api/");
+    const headers = new Headers({
+      "strict-transport-security": "max-age=31536000; includeSubDomains",
+      "x-content-type-options": "nosniff",
+    });
+
+    if (isApi) {
+      try {
+        return await apiRouter(request, env, ctx);
+      } catch (error) {
+        /* The route table is imported at the top of this file; if it ever fails
+           to load, fall through to a JSON 500 rather than a blank response. */
+        console.error("api error", url.pathname, error && error.message);
+        return new Response(JSON.stringify({ error: "internal" }), {
+          status: 500,
+          headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+        });
       }
-      if (path === "/api/generate") {
-        if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-        return await handleGenerate(request, env);
-      }
-      if (path === "/api/quota") {
-        const email = url.searchParams.get("email") || request.headers.get("x-zimage-email") || "";
-        return await quotaFor(env, email);
-      }
-      if (path === "/api/auth/config") return signConfig(env);
-      if (path === "/api/auth/google/start") return await authStart(request, env);
-      if (path === "/api/auth/google/callback") return await authCallback(request, env);
-      if (path === "/api/auth/me") return await authMe(request, env);
-      if (path === "/api/auth/logout") return await authLogout(request, env);
-      if (path === "/api/pay/plan") return await payPlan(request, env);
-      if (path === "/api/pay/status") return await payStatus(request, env);
-      if (path === "/api/pay/checkout") return await payCheckout(request, env);
-      if (path === "/api/pay/return") return await payReturn(request, env);
-      if (path === "/api/pay/portal") return await payPortal(request, env);
-      if (path === "/api/pay/webhook") return await payWebhook(request, env);
-      if (path === "/api/_site/event") {
-        if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-        const body = await request.json().catch(() => ({}));
-        await createRecord(env, "events", {
-          type: String(body.type || "unknown").slice(0, 60),
-          email: body.email || null,
-          payload: JSON.stringify(body).slice(0, 4000),
-        }).catch(() => null);
-        return json({ ok: true });
-      }
-    } catch (err) {
-      return json({ error: "server_error", detail: String(err && err.message ? err.message : err) }, 500);
     }
 
-    return env.ASSETS.fetch(request);
+    const response = await pageRouter(request, env, ctx);
+    const out = new Headers(response.headers);
+    headers.forEach((value, key) => out.set(key, value));
+    /* production also refuses to be framed */
+    if (env.SHIPSITE_ENVIRONMENT === "production") {
+      out.set("x-frame-options", "DENY");
+    } else {
+      /* preview_noindex: no preview page is ever indexed */
+      const existing = out.get("x-robots-tag");
+      out.set("x-robots-tag", existing ? `${existing}, noindex, nofollow` : "noindex, nofollow");
+    }
+    return new Response(response.body, { status: response.status, statusText: response.statusText, headers: out });
   },
 };
+
+async function apiRouter(request, env, ctx) {
+  const mod = await import("./backend/api-router.mjs");
+  return mod.default(request, env, ctx);
+}

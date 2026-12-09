@@ -14,11 +14,14 @@
 
    Note on `language`: this build has one language, so `language` is the site's
    own name string ("en") and the locale code config.siteLocale when set. */
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import type { PageContent, SiteConfig } from "@/lib/site-config";
+import type { SiteConfig } from "@/lib/site-config";
+import type { PageContent } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 /* ---------------------------------------------------------------- state */
@@ -208,14 +211,25 @@ function BrandMark({ config, compact = false }: { config: SiteConfig; compact?: 
 /* ---------------------------------------------------------------- header */
 export type SiteHeaderProps = { config: SiteConfig; content?: PageContent; currentPath?: string };
 
+function matchRoute(
+  routes: SiteConfig["routes"],
+  currentPath: string | undefined,
+  contentKey: string | undefined,
+  pathname: string,
+) {
+  return routes.find((r) => {
+    if (currentPath !== undefined && r.path === currentPath) return true;
+    if (contentKey !== undefined && r.contentKey === contentKey) return true;
+    return pathname === r.path;
+  });
+}
+
 export function SiteHeader({ config, content, currentPath }: SiteHeaderProps) {
   const s = uiStringsFor(config.language || "en");
   /* aria-current never depends on a page passing its path: the header reads the
      pathname itself, and an optional currentPath still wins when a caller gives one. */
   const pathname = usePathname() ?? "";
-  const route = config.routes.find(
-    (r) => r.path === currentPath || (r.contentKey !== undefined && r.contentKey === content?.__contentKey),
-  );
+  const route = matchRoute(config.routes, currentPath, content?.title, pathname);
   const homeHref = config.routes.find((r) => r.index)?.path ?? "/";
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -241,6 +255,7 @@ export function SiteHeader({ config, content, currentPath }: SiteHeaderProps) {
     first?.focus();
   }, [menuOpen]);
 
+  /* The header is one row: the tool and at most four links. */
   const nav = config.nav.slice(0, 4);
 
   return (
@@ -254,16 +269,16 @@ export function SiteHeader({ config, content, currentPath }: SiteHeaderProps) {
             <BrandMark config={config} />
           </Link>
 
-          <nav className="site-nav" aria-label={s.navLabel}>
+          <nav className="site-nav" aria-label={s.landmarks.nav}>
             {nav.map((item) => (
               <Link
-                key={item.path}
-                href={item.path}
+                key={item.href}
+                href={item.href}
                 className="site-nav-link"
-                aria-current={route?.path === item.path ? "page" : undefined}
-                data-shipsite-nav={item.path}
+                aria-current={route?.path === item.href ? "page" : undefined}
+                data-shipsite-nav={item.href}
               >
-                {item.navLabel}
+                {item.label}
               </Link>
             ))}
           </nav>
@@ -285,19 +300,19 @@ export function SiteHeader({ config, content, currentPath }: SiteHeaderProps) {
         </div>
 
         {menuOpen ? (
-          <div id="site-menu" ref={drawerRef} className="menu-drawer" role="dialog" aria-modal="true" aria-label={s.navLabel}>
+          <div id="site-menu" ref={drawerRef} className="menu-drawer" role="dialog" aria-modal="true" aria-label={s.landmarks.menu}>
             <div className="menu-drawer-inner container-x">
-              <nav aria-label={s.navLabel}>
+              <nav aria-label={s.landmarks.menu}>
                 {config.nav.map((item) => (
                   <Link
-                    key={item.path}
-                    href={item.path}
+                    key={item.href}
+                    href={item.href}
                     className="menu-drawer-link"
-                    aria-current={route?.path === item.path ? "page" : undefined}
-                    data-shipsite-nav={item.path}
+                    aria-current={route?.path === item.href ? "page" : undefined}
+                    data-shipsite-nav={item.href}
                     onClick={() => setMenuOpen(false)}
                   >
-                    {item.navLabel}
+                    {item.label}
                   </Link>
                 ))}
               </nav>
@@ -325,7 +340,7 @@ export function SiteFooter({ config }: SiteFooterProps) {
           <BrandMark config={config} compact />
           <p className="site-footer-note">{config.footerNote}</p>
         </div>
-        {config.footerGroups.map((group) => (
+        {(config.footerGroups ?? []).map((group) => (
           <nav key={group.title} className="footer-group" aria-label={group.title}>
             <h2 className="footer-group-title">{group.title}</h2>
             <ul className="footer-group-links">

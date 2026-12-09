@@ -22,7 +22,19 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-9809fe1a-36d-z-image.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 
+[[d1_databases]]
+binding = "DB"
+database_name = "zimage-preview"
+database_id = "66d888b6-91ad-475c-832b-9963644d6f20"
+migrations_dir = "migrations"
+
 [env.preview]
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "zimage-preview"
+database_id = "66d888b6-91ad-475c-832b-9963644d6f20"
+migrations_dir = "migrations"
 name = "shipsite-site-prj-9809fe1a-36d-z-image-preview"
 workers_dev = true
 

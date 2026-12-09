@@ -97,7 +97,7 @@ async function stripeProductId(env, tier, pe) {
     product: productId,
     unit_amount: Math.round(tier.monthly.usd * 100),
     currency: "usd",
-    recurring[interval]: "month",
+    [recurringKey]: "month",
     "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
     "metadata[shipsite_tier_id]": tier.id,
   });

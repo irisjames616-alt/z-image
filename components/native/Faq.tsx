@@ -6,6 +6,7 @@
    it sits, which is also how the page keeps an anchor on every screen. */
 
 import type { PageContent } from "@/lib/content";
+import { renderCopy } from "@/lib/copy";
 
 export type FaqItem = { question: string; answer: string };
 
@@ -16,7 +17,7 @@ export function Faq({ items, id }: { items?: readonly FaqItem[]; id?: string }) 
       {items.map((item) => (
         <div className="z-faq__item" key={item.question}>
           <h3 className="z-faq__q">{item.question}</h3>
-          <p className="z-faq__a">{item.answer}</p>
+          <p className="z-faq__a">{renderCopy(item.answer)}</p>
         </div>
       ))}
     </div>

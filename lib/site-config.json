@@ -48,7 +48,7 @@
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Z Image Pricing - Free and Paid Plans",
-      "description": "Free on your device with no sign-in. Starter is $5 a month for 53 image generations, Pro is $12 for 140. Full-size, watermark-free results.",
+      "description": "Free on your device with no sign-in. Starter is $5 a month for 53 image generations, Pro is $12 a month for 140. Full-size, watermark-free results.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -1093,5 +1093,28 @@
       "savingsUsd": 20
     },
     "freeDailyImages": 5
-  }
+  },
+  "tiers": [
+    {
+      "id": "free",
+      "name": "Free",
+      "monthlyImages": 10,
+      "priceMonthlyUsd": 0,
+      "priceAnnualUsd": null
+    },
+    {
+      "id": "starter",
+      "name": "Starter",
+      "monthlyImages": 53,
+      "priceMonthlyUsd": 5,
+      "priceAnnualUsd": 48
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "monthlyImages": 140,
+      "priceMonthlyUsd": 12,
+      "priceAnnualUsd": 120
+    }
+  ]
 }

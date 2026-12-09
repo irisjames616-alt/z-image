@@ -1,6 +1,6 @@
 {
   "title": "Z Image Pricing - Free and Paid Plans",
-  "description": "Free on your device with no sign-in. Starter is $5 a month for 53 image generations, Pro is $12 for 140. Full-size, watermark-free results.",
+  "description": "Free on your device with no sign-in. Starter is $5 a month for 53 image generations, Pro is $12 a month for 140. Full-size, watermark-free results.",
   "h1": "Z Image pricing - free and paid plans",
   "heroText": "The free path runs on your own device with no sign-in and no count. The paid plans buy cloud image generations in monthly batches: Starter at $5 for 53 a month, Pro at $12 for 140 a month, each with a yearly option billed once a year. Every result, free or paid, is full-size and watermark-free.",
   "ctas": [
@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "Starter",
-          "body": "$5 a month for 53 image generations, or $50 a year. New customers pay $2 for the first month, then $5 a month, until 15 January 2027. Buy it when a handful of images a week covers your work."
+          "body": "$5 a month for 53 image generations, or $50 a year. New customers pay $2 for the first month, then $5 a month. Buy it when a handful of images a week covers your work."
         },
         {
           "title": "Pro",
@@ -153,6 +153,28 @@
       "id": "faq",
       "title": "Billing questions",
       "body": "Answers to what buyers ask about paying, cancelling and refunds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is there a free plan?",
+      "answer": "Yes. Z Image generates on your own device with no sign-in and no count: write a prompt and press generate. The paid plans buy cloud generations; they do not change the free path."
+    },
+    {
+      "question": "What does Starter cost?",
+      "answer": "$5 a month for 53 image generations, or $50 a year. New customers pay $2 for the first month, then $5 a month."
+    },
+    {
+      "question": "What does Pro cost?",
+      "answer": "$12 a month for 140 image generations, or $120 a year. Take it when images are part of every week's work and 53 would run out early."
+    },
+    {
+      "question": "Is there a watermark on paid images?",
+      "answer": "No. Every result, free or paid, is full-size and watermark-free."
+    },
+    {
+      "question": "Where do paid generations run?",
+      "answer": "On the site's server. The free path runs on your own device, so nothing you write is uploaded for it."
     }
   ],
   "schema": {

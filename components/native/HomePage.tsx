@@ -1,3 +1,6 @@
+"use client";
+import { renderCopy } from "@/lib/copy";
+
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { Container, Section, Closing } from "@/components/Layout";
 import { PromptTool } from "./PromptTool";
@@ -18,7 +21,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             <div className="hero-tool__grid">
               <div className="hero-tool__copy">
                 <h1 id="hero-title">{content.h1}</h1>
-                <p className="hero-tool__lede">{content.heroText}</p>
+                <p className="hero-tool__lede">{renderCopy(content.heroText)}</p>
                 <PromptTool t={t} />
               </div>
             </div>
@@ -30,15 +33,15 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           <Section
             key={section.id}
             id={section.id}
-            title={section.title}
-            lead={section.body}
+            title={renderCopy(section.title)}
+            lead={section.body ? renderCopy(section.body) : undefined}
           >
             {section.items ? (
               <ul className="feature-list">
                 {section.items.map((item) => (
                   <li key={item.title}>
                     <strong>{item.title}</strong>
-                    <span>{item.body}</span>
+                    <span>{renderCopy(item.body)}</span>
                   </li>
                 ))}
               </ul>
