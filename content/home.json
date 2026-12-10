@@ -47,7 +47,7 @@
       "body": "A gallery of four images generated with Z Image, each captioned with the prompt that made it.",
       "items": [
         { "title": "Kettle label", "body": "a red kettle on a white counter, label reads Fresh Roast" },
-        { "title": "Book cover", "body": "a book cover, title reads 深夜食堂, subtitle reads Midnight Diner" },
+        { "title": "Book cover", "body": "a book cover, title reads Midnight Diner, subtitle reads Midnight Diner" },
         { "title": "Shop sign", "body": "a bookshop window at dusk, sign reads OPEN LATE" },
         { "title": "Poster", "body": "a concert poster, headline reads NIGHT SHIFT" }
       ]

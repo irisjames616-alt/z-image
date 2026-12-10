@@ -746,7 +746,7 @@
         {
           "id": "quoting-words",
           "given": {
-            "prompt": "a book cover, title reads 深夜食堂, subtitle reads Midnight Diner"
+            "prompt": "a book cover, title reads Midnight Diner, subtitle reads Midnight Diner"
           },
           "expect": [
             {
