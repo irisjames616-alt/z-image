@@ -164,8 +164,18 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn--primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
 .btn--primary[aria-disabled="true"]{background:var(--surface-3);border-color:var(--line);color:var(--ink-3);cursor:not-allowed}
 .btn--primary[aria-disabled="true"]:hover{background:var(--surface-3);border-color:var(--line);color:var(--ink-3)}
-.btn--secondary{background:transparent;color:var(--text-on-ground);border-color:var(--line-strong)}
+/* The one outline button, wherever it sits: it carries the ink of the ground
+   behind it (the theme's own --ink), so its label and its rule stay readable
+   on every paper the site paints. It never fills, so the accent button beside
+   it stays the page's only accent-filled control. */
+.btn--secondary{background:transparent;color:var(--ink);border-color:var(--line-strong)}
 .btn--secondary:hover{background:var(--surface-3)}
+/* The same button inside a dark band, which paints --ground: there the ink is
+   the light one, and the rule is the dark band's own. */
+.btn--on-dark .btn--secondary,
+.section--dark .btn--secondary{color:var(--on-ground);border-color:var(--line-dark)}
+.btn--on-dark .btn--secondary:hover,
+.section--dark .btn--secondary:hover{background:rgba(246,241,231,0.08)}
 .btn--ghost{background:transparent;color:var(--ink-2);border-color:transparent;text-decoration:underline;
   text-underline-offset:3px;padding-inline:10px;min-height:44px}
 .btn--ghost:hover{color:var(--text-on-ground)}

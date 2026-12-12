@@ -20,7 +20,12 @@
   --accent-2: #a8340e;
   --accent-ink: #1b1815;
   --line: #d8cfbd;
-  --line-strong: #a99d89;
+  /* The strong rule every control and outline button draws itself with. It is
+     a border, so it is held to the 3:1 a visitor needs to see an edge at all:
+     5.62:1 on the page's own paper (--surface-2 #efe8db), 4.98:1 on its card
+     ground (#e4dbc9), and 5.62:1 on --surface (#f6f1e7). At #a99d89 it was
+     2.19:1 on the plan card, which is what a 390px visitor could not see. */
+  --line-strong: #63594e;
 
   /* The ink every surface reads against. --background/--text were not
      defined here, so any rule using them fell back to the initial values
