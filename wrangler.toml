@@ -1,0 +1,75 @@
+name = "shipsite-site-prj-9809fe1a-36d-z-image"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+# An address the site does not have gets the built 404.html with status 404,
+# not an empty body (Mashup Maker's blank 404, 2026-11-24).
+not_found_handling = "404-page"
+
+[observability]
+enabled = true
+
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-9809fe1a-36d-z-image.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "zimage-preview"
+database_id = "66d888b6-91ad-475c-832b-9963644d6f20"
+migrations_dir = "migrations"
+
+[env.preview]
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "zimage-preview"
+database_id = "66d888b6-91ad-475c-832b-9963644d6f20"
+migrations_dir = "migrations"
+name = "shipsite-site-prj-9809fe1a-36d-z-image-preview"
+workers_dev = true
+
+[env.preview.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.preview.observability]
+enabled = true
+
+[env.preview.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.preview.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-9809fe1a-36d-z-image.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "preview"
+
+[env.production]
+name = "shipsite-site-prj-9809fe1a-36d-z-image"
+workers_dev = true
+
+[env.production.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.production.observability]
+enabled = true
+
+[env.production.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.production.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-9809fe1a-36d-z-image.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"

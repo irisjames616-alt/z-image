@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-09T06:57:58.421Z",
+  "assets": {
+    "/images/device-workbench.png": {
+      "path": "/images/device-workbench.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A person kneeling on a rug pulling a paper tray out of a white desktop printer, with a printed photo resting on top of the machine.",
+      "subjectTags": [
+        "printer",
+        "paper",
+        "hands",
+        "desk",
+        "workbench",
+        "output"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "gallery-media",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T06:57:58.421Z",
+      "sourceEtag": "2c513b0b39284155365381c8302a7896"
+    },
+    "/images/gallery-poster.png": {
+      "path": "/images/gallery-poster.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Several sheets of paper taped to a light wall, including a card reading LESS is MORE, architectural floor plans, and a column sketch.",
+      "subjectTags": [
+        "poster",
+        "paper",
+        "wall",
+        "tape",
+        "typography",
+        "architecture"
+      ],
+      "composition": "text-heavy-graphic",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "gallery-media",
+        "section-media"
+      ],
+      "usage": "reference-only",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T06:57:58.421Z",
+      "sourceEtag": "807be2018439468decb00490f54860e1"
+    },
+    "/images/gallery-product-listing.png": {
+      "path": "/images/gallery-product-listing.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A kitchen counter with a black electric kettle beside a sink, brown glazed tile backsplash, soap dispenser, and sponge under cabinet lighting.",
+      "subjectTags": [
+        "kettle",
+        "kitchen",
+        "sink",
+        "countertop",
+        "tiles",
+        "appliance"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "gallery-media",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T06:57:58.421Z",
+      "sourceEtag": "18d4cc07116a028320c2bac98ce627bf"
+    },
+    "/images/gallery-social.png": {
+      "path": "/images/gallery-social.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A hand holding a smartphone showing a social profile page with a circular avatar, bio text, stat counts, and a grid of photo thumbnails.",
+      "subjectTags": [
+        "smartphone",
+        "social-media",
+        "hand",
+        "profile",
+        "ui",
+        "app"
+      ],
+      "composition": "ui-screenshot",
+      "textDensity": "heavy",
+      "qualityScore": 87,
+      "suitableRoles": [
+        "gallery-media",
+        "section-media"
+      ],
+      "usage": "reference-only",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T06:57:58.421Z",
+      "sourceEtag": "1378c9c5f196d333a3dd4aa09d971859"
+    },
+    "/images/home-hero.png": {
+      "path": "/images/home-hero.png",
+      "width": 1880,
+      "height": 1058,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Monochromatic green 3D scene of a geometric figure made of spheres and cylinders standing on a pedestal within a paneled room.",
+      "subjectTags": [
+        "3d-render",
+        "geometric-figure",
+        "pedestal",
+        "abstract",
+        "green-palette",
+        "minimal"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T06:57:58.421Z",
+      "sourceEtag": "2130988b70c239dff98b19c55abbc9f7"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-09T06:57:58.421Z"
+  }
+}

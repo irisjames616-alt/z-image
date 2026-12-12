@@ -1,0 +1,75 @@
+{
+  "title": "Z Image - Free AI Image Generator, No Watermark",
+  "description": "Generate photorealistic images from one prompt with accurate English or Chinese text. Free to try on your device, full-size and watermark-free.",
+  "h1": "Z Image — Free AI Image Generator, No Watermark",
+  "heroText": "Write what you want to see. Z Image draws it at full size with the words in your prompt spelled right, and never puts a watermark on the result.",
+  "ctas": [
+    { "label": "Generate an image", "href": "#tool", "primary": true },
+    { "label": "See plans", "href": "/pricing/", "primary": false }
+  ],
+  "sections": [
+    {
+      "id": "hero",
+      "title": "Z Image — Free AI Image Generator, No Watermark",
+      "body": "Write what you want to see. Z Image draws it at full size with the words in your prompt spelled right, and never puts a watermark on the result."
+    },
+    {
+      "id": "how-it-works",
+      "title": "Three steps to your image",
+      "body": "Write the prompt, set the ratio, and generate. The result opens in the same panel at full resolution with a Download image control.",
+      "items": [
+        { "title": "Write your prompt", "body": "Describe the scene, the light, and any words that must appear, with their place in the frame." },
+        { "title": "Set the ratio", "body": "Pick square, portrait or landscape. The prompt stays exactly as you wrote it." },
+        { "title": "Generate and download", "body": "The picture opens at full resolution with a Download image control and no watermark." }
+      ]
+    },
+    {
+      "id": "what-you-get",
+      "title": "What you get in every image",
+      "body": "Two cards: what every image carries, and what the paid cloud generation adds.",
+      "items": [
+        { "title": "In every image", "body": "Full-size output with no watermark, the words of your prompt spelled right in English or Chinese, and the ratio you chose." },
+        { "title": "With a paid plan", "body": "Cloud generation, generation history kept for seven days, and priority in the queue." }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Free and paid, side by side",
+      "body": "A four-column table comparing the free path with the paid cloud path on price, speed, resolution and watermark.",
+      "items": [
+        { "title": "Free path", "body": "Runs on your own device. Your prompt never leaves the page." },
+        { "title": "Paid path", "body": "Prompt goes to the server; result is kept for seven days so you can re-download it." }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Examples made with Z Image",
+      "body": "A gallery of four images generated with Z Image, each captioned with the prompt that made it.",
+      "items": [
+        { "title": "Kettle label", "body": "a red kettle on a white counter, label reads Fresh Roast" },
+        { "title": "Book cover", "body": "a book cover, title reads Midnight Diner, subtitle reads Midnight Diner" },
+        { "title": "Shop sign", "body": "a bookshop window at dusk, sign reads OPEN LATE" },
+        { "title": "Poster", "body": "a concert poster, headline reads NIGHT SHIFT" }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions before you generate",
+      "body": "Five questions the page answers: watermark, text accuracy, free use, paid generation, and what happens to your prompt.",
+      "items": [
+        { "title": "Is there a watermark?", "body": "No. Every image comes out clean at full size." },
+        { "title": "Will the text in my prompt be spelled right?", "body": "Yes, in English and Chinese. Put the words in the prompt and say where they go." },
+        { "title": "Is it really free?", "body": "Yes. The free path runs on your own device with no sign-in." },
+        { "title": "What does the paid plan add?", "body": "Cloud generation, seven-day history, priority queue." },
+        { "title": "What happens to my prompt?", "body": "On the free path it never leaves your device. On the paid path the server keeps it with the image for seven days." }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Ready to see it?",
+      "body": "One action back to the tool: Generate an image.",
+      "items": []
+    }
+  ],
+  "tool": "prompt-image-generation"
+}

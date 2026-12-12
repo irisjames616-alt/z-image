@@ -1,0 +1,67 @@
+"use client";
+import { renderCopy } from "@/lib/copy";
+
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { Container, Section, Closing } from "@/components/Layout";
+import { PromptTool } from "./PromptTool";
+import { Faq } from "./Faq";
+import { uiStringsFor } from "@/lib/ui-strings";
+import type { NativeRouteProps } from "./registry";
+
+export default function HomePage({ route, content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language || "en");
+
+  return (
+    <>
+      <SiteHeader config={config} content={content} />
+      <main id="main">
+        {/* Hero + tool on the first screen: headline, one sentence, tool */}
+        <section className="hero-tool" aria-labelledby="hero-title">
+          <Container>
+            <div className="hero-tool__grid">
+              <div className="hero-tool__copy">
+                <h1 id="hero-title">{content.h1}</h1>
+                <p className="hero-tool__lede">{renderCopy(content.heroText)}</p>
+                <PromptTool t={t} />
+              </div>
+            </div>
+          </Container>
+        </section>
+
+        {/* Proof: what the tool actually produces */}
+        {content.sections.map((section) => (
+          <Section
+            key={section.id}
+            id={section.id}
+            title={renderCopy(section.title)}
+            lead={section.body ? renderCopy(section.body) : undefined}
+          >
+            {section.items ? (
+              <ul className="feature-list">
+                {section.items.map((item) => (
+                  <li key={item.title}>
+                    <strong>{item.title}</strong>
+                    <span>{renderCopy(item.body)}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </Section>
+        ))}
+
+        <Faq items={content.faq} />
+
+        <Closing
+          title="Generate your first image"
+          line="Free, no watermark, no sign-in."
+          action={
+            <a className="btn btn--primary" href="#main">
+              Generate an image
+            </a>
+          }
+        />
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}

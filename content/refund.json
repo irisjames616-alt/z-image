@@ -1,0 +1,67 @@
+{
+  "title": "Refund Policy - Z Image | When a Payment Comes Back",
+  "description": "Z Image's refund policy: when a payment comes back, how long it takes and how to ask. Written plainly.",
+  "h1": "Refund Policy",
+  "heroText": "If a payment was taken in error, or a plan did not do what it promised, it comes back. This page says when, how and how long it takes.",
+  "eyebrow": "Refunds",
+  "lastCheckedAt": "2026-02-14",
+  "sections": [
+    {
+      "id": "when",
+      "title": "When a refund is due",
+      "body": "We refund a payment in full when it was taken in error, when a plan we sold did not work as described, or when you ask within the window below and no plan of yours has been used in the meantime. A refund returns the whole amount to the card you paid with.",
+      "items": [
+        "A payment taken twice, taken in error, or taken after you cancelled",
+        "A plan that did not work as its pricing page described",
+        "A first-time yearly plan, asked for within fourteen days and unused"
+      ]
+    },
+    {
+      "id": "not-due",
+      "title": "When it is not due",
+      "body": "We do not refund a period you have already used, a plan you simply changed your mind about after the window, or an account we closed because it broke the terms of service. If you think one of these applies to you anyway, write to us and say why: we read every message and we have refunded outside the policy when the reason was good."
+    },
+    {
+      "id": "how",
+      "title": "How to ask",
+      "body": "Write from the contact page with the email address on the account and roughly when you paid. That is all we need; we look up the payment ourselves. You will get an answer within two business days, and a decision within five.",
+      "steps": [
+        "Open the contact page and write to us with your account email",
+        "We confirm the payment and ask if anything is unclear",
+        "The refund goes back to your card and we confirm when it is sent"
+      ]
+    },
+    {
+      "id": "how-long",
+      "title": "How long it takes",
+      "body": "We send the refund within two business days of approving it. After that the money reaches your card on the payment provider's own schedule: usually three to ten business days, depending on your bank. We cannot make your bank go faster, but we tell you the day it leaves us."
+    },
+    {
+      "id": "chargebacks",
+      "title": "If you would rather charge back",
+      "body": "You can raise the payment with your card issuer instead of writing to us. We would rather hear from you first, because a refund we send ourselves reaches you faster than a chargeback and does not put your card on a dispute list. It is your right either way and we will not block it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I get a refund?",
+      "answer": "Write from the contact page with your account email and roughly when you paid. We confirm the payment, decide within five business days and send approved refunds back to your card."
+    },
+    {
+      "question": "Can I cancel a yearly plan and get money back?",
+      "answer": "A first-time yearly plan can be refunded in full within fourteen days if you have not used it. After that, cancelling stops the renewal and the plan runs to the end of the period you paid for."
+    },
+    {
+      "question": "How long does the money take to return?",
+      "answer": "We send it within two business days of approval. Your bank then takes three to ten business days to put it back on your card."
+    },
+    {
+      "question": "What if the tool did not work for me?",
+      "answer": "Tell us what happened from the contact page. If the plan did not do what the pricing page described, that payment comes back in full."
+    },
+    {
+      "question": "Do you refund free credits?",
+      "answer": "There is no payment on the free tier, so there is nothing to refund. Free credits are granted, never sold."
+    }
+  ]
+}

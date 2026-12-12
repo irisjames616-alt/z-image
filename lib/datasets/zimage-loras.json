@@ -1,0 +1,63 @@
+{
+ "collection": "zimage-loras",
+ "observedAt": "2026-12-09T06:58:29.225Z",
+ "recordCount": 7,
+ "records": [
+  {
+   "name": "CFG",
+   "fields": {
+    "z-image": "✅",
+    "z-image-turbo": "❌"
+   },
+   "sourceUrl": "https://huggingface.co/Tongyi-MAI/Z-Image"
+  },
+  {
+   "name": "Steps",
+   "fields": {
+    "z-image": "28~50",
+    "z-image-turbo": "8"
+   },
+   "sourceUrl": "https://huggingface.co/Tongyi-MAI/Z-Image"
+  },
+  {
+   "name": "Fintunablity",
+   "fields": {
+    "z-image": "✅",
+    "z-image-turbo": "❌"
+   },
+   "sourceUrl": "https://huggingface.co/Tongyi-MAI/Z-Image"
+  },
+  {
+   "name": "Negative Prompting",
+   "fields": {
+    "z-image": "✅",
+    "z-image-turbo": "❌"
+   },
+   "sourceUrl": "https://huggingface.co/Tongyi-MAI/Z-Image"
+  },
+  {
+   "name": "Diversity",
+   "fields": {
+    "z-image": "High",
+    "z-image-turbo": "Low"
+   },
+   "sourceUrl": "https://huggingface.co/Tongyi-MAI/Z-Image"
+  },
+  {
+   "name": "Visual Quality",
+   "fields": {
+    "z-image": "High",
+    "z-image-turbo": "Very High"
+   },
+   "sourceUrl": "https://huggingface.co/Tongyi-MAI/Z-Image"
+  },
+  {
+   "name": "RL",
+   "fields": {
+    "z-image": "❌",
+    "z-image-turbo": "✅"
+   },
+   "sourceUrl": "https://huggingface.co/Tongyi-MAI/Z-Image"
+  }
+ ]
+}

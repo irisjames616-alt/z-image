@@ -1,0 +1,1120 @@
+{
+  "title": "Z Image - Free AI Image Generator, No Watermark",
+  "description": "Generate images with Z Image online: accurate English and Chinese text, no watermark, free device tools. See plans for paid Z-Image generation.",
+  "brandName": "Z Image",
+  "domain": "z-image.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Z Image - Free AI Image Generator, No Watermark",
+      "description": "Generate photorealistic images from one prompt with accurate English or Chinese text. Free to try on your device, full-size and watermark-free.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Z Image",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "2c69e4cdbca361e73069ca5b03b9a0bf740676d371aa05e085a8d9b7c5b53370",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:4134f26ade81ac145de0f1124a25d8341903805402e3924abe8bb947dd7784e8",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Z Image Pricing - Free and Paid Plans",
+      "description": "Free on your device with no sign-in. Starter is $5 a month for 53 image generations, Pro is $12 a month for 140. Full-size, watermark-free results.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "f1c060d528dacfe5c063be2309653baf945a22f6501f7d8203ba53e2bd6498dd",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:267fc93d64306c62a9d2f83902ca99eba8ab0815cd2b32cd35d9d1a6e58ee9c6",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Z Image - Write to the Person Running This Site",
+      "description": "Message Z Image about a prompt, an image that looks wrong, a missing feature, or a paid plan. Every message is read by the person running the site.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5ff40b8bfaac15a548ed069e58523195d83178234a482464377c6e58fa7fee3e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:6b4130a99c22ee0cae5de4b21c65597d40a132275917e6384438e222db49b04e",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy - Z Image | What Runs on Your Device",
+      "description": "Z Image's privacy policy: the free tier runs on your own device and never uploads your file; cloud generations send your prompt to our server. What is stored, what is not, your rights.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d02a75fed56c04995192e9e82b75b21f6abaad6feb1fa3e4900f20fff70c1422",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:285877b3ac857f97a11d78f689a79d8c6c048391733c3bc24d1571fd938b7b63",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service - Z Image | Rules for Using the Generator",
+      "description": "The terms of service for Z Image: what you may ask the site to generate, who owns the images, how paid plans renew, what closes an account, and the LoRA terms. Plain English.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms of Service - Z Image | Rules for Using the Generator",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:f21b9e5e678fce2259dff7d2546338f805136c474e3c9e1d4ed82b4202e7eadc",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy - Z Image | What This Site Stores",
+      "description": "Which cookies Z Image sets and why: sign-in and preference cookies only, no advertising or cross-site tracking. Clear them any time from your browser's own settings.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy - Z Image | What This Site Stores",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:609987ff127f856ec5a82c968faabca426b10282bc75c7b433d8be35aeec2f1f",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy - Z Image | When a Payment Comes Back",
+      "description": "Z Image's refund policy: when a refund applies, how long it takes, what happens to your generation allowance after a refund, and how to ask for one.",
+      "index": true,
+      "canonical": "/refund/",
+      "navLabel": "Refund Policy - Z Image | When a Payment Comes Back",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:dd4260425a56db56abf2a3aea0a8aec3f849df83ef1288dcf2ae7e5d4a46691f",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Z Image",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#141210",
+    "surface": "#f6f1e7",
+    "text": "#1b1815",
+    "accent": "#e8501f",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "tool",
+      "how-it-works",
+      "free-vs-paid",
+      "gallery",
+      "faq",
+      "closing"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.333,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#141210",
+      "surface": "#f6f1e7",
+      "text": "#1b1815",
+      "accent": "#e8501f",
+      "secondary": "#6b6157",
+      "gradient": {
+        "angle": 165,
+        "from": "#2d1912",
+        "to": "#542515"
+      },
+      "font": "'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+      "headingFont": "'Familjen Grotesk', 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif"
+    },
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "cards": ""
+    },
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.05,
+        "section": 1.25
+      },
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0.06,
+      "motion": {
+        "duration": 0.9,
+        "distance": 1,
+        "ease": "cubic-bezier(0.2,0,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Put the words where they belong.",
+      "lede": "One prompt in, one full-size image out — English or Chinese, no watermark."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "hero",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "tool",
+                  "source": "tool",
+                  "capability": "prompt-image-generation"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "divider"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "steps",
+                  "source": "how-it-works"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "cards",
+                  "source": "free-vs-paid"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "table",
+                  "variant": "四列对照行，行按纸面节奏分组",
+                  "source": "tool"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "gallery",
+                  "source": "gallery"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "faq",
+                  "source": "faq"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "actions",
+          "variant": "结尾单一动作：Generate an image，页内锚回 #tool"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "一行标题加月/年切换，无按钮组",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "Free 档实色纸白卡",
+                    "source": "plans"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "table",
+                    "variant": "分组行、推荐列淡底",
+                    "source": "comparison"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "faq",
+                    "source": "faq"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "回到工具：Generate an image → /#tool"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "stack",
+                    "children": [
+                      {
+                        "type": "prose",
+                        "source": "what-to-include",
+                        "emphasis": "normal"
+                      },
+                      {
+                        "type": "alert",
+                        "variant": "warning",
+                        "label": "What this cannot help with: model training, bulk API access, and legal questions"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "法律文档正文，measure 80ch",
+                    "source": "what-runs-where",
+                    "emphasis": "lead"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "what-we-store"
+          },
+          {
+            "type": "prose",
+            "source": "cookies"
+          },
+          {
+            "type": "prose",
+            "source": "your-rights"
+          },
+          {
+            "type": "prose",
+            "source": "third-parties"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "tool",
+                    "source": "tool",
+                    "capability": "prompt-image-generation"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "divider"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "steps",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "source": "free-vs-paid"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "table",
+                    "variant": "四列对照行，行按纸面节奏分组",
+                    "source": "tool"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "gallery",
+                    "source": "gallery"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "faq",
+                    "source": "faq"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "结尾单一动作：Generate an image，页内锚回 #tool"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "id": "prompt-image-generation",
+      "title": "Generate an image",
+      "category": "image",
+      "operations": [
+        "file-transform"
+      ],
+      "requiresBackend": true
+    }
+  ],
+  "toolSpecs": [
+    {
+      "id": "prompt-image-generation",
+      "title": "Generate an image",
+      "jtbd": "From one text prompt, generate a photorealistic image with accurately rendered English or Chinese text on it, delivered full-size and watermark-free after the paid plan check.",
+      "inputs": [
+        {
+          "id": "prompt",
+          "kind": "text",
+          "label": "Write your prompt",
+          "placeholder": "a red kettle on a white counter, label reads Fresh Roast",
+          "required": true,
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "profile": "one to three sentences: the scene, the light, and the words that must appear with their place in the frame"
+          }
+        }
+      ],
+      "output": {
+        "label": "A full-size image file",
+        "description": "The generated picture opens in the same panel at full resolution with a Download image control; no watermark is drawn on it."
+      },
+      "acceptance": [
+        {
+          "id": "basic",
+          "given": {
+            "prompt": "a red kettle on a white counter, label reads Fresh Roast"
+          },
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "contains",
+              "value": "Download image"
+            }
+          ],
+          "expectedState": "success"
+        },
+        {
+          "id": "quoting-words",
+          "given": {
+            "prompt": "a book cover, title reads Midnight Diner, subtitle reads Midnight Diner"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Midnight Diner"
+            },
+            {
+              "kind": "contains",
+              "value": "Download image"
+            }
+          ],
+          "expectedState": "success"
+        }
+      ],
+      "execution": "server",
+      "privacy": "upload-ephemeral",
+      "privacyNote": "The prompt is sent to the site's server, which calls the Z-Image provider endpoint; nothing is stored beyond the 7-day generation log."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "file-transform"
+    ],
+    "toolPromises": [
+      "From one text prompt, generate a photorealistic image with accurately rendered English or Chinese text on it, delivered full-size and watermark-free after the paid plan check."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "3c108a592a2990d422906e6a7653eccf634ed2211cad3fd9425079a54356f943",
+  "assetPlan": [
+    {
+      "path": "/images/gallery-product-listing.png",
+      "subject": "A clean product-listing photograph of a small kettle on a white counter with its label legible",
+      "purpose": "",
+      "alt": "A small kettle on a white counter with a readable Fresh Roast label",
+      "source": "https://images.pexels.com/photos/39338456/pexels-photo-39338456.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/modern-kitchen-counter-with-sink-and-kettle-39338456/",
+      "license": "pexels-license",
+      "attribution": "Mateusz Pielech via Pexels",
+      "kind": "decorative",
+      "role": "gallery-media",
+      "route": "/",
+      "sectionId": "gallery",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "",
+      "shape": "",
+      "caption": "A listing photo where the item name and price have to read the same in English or Chinese."
+    },
+    {
+      "path": "/images/gallery-poster.png",
+      "subject": "A printed poster taped on a studio wall, headline block large and legible",
+      "purpose": "",
+      "alt": "A poster taped to a studio wall with a large readable headline block",
+      "source": "https://images.pexels.com/photos/9617376/pexels-photo-9617376.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/drawings-and-plans-glued-on-wall-9617376/",
+      "license": "pexels-license",
+      "attribution": "Ron Lach via Pexels",
+      "kind": "decorative",
+      "role": "gallery-media",
+      "route": "/",
+      "sectionId": "gallery",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "",
+      "shape": "",
+      "caption": "Posters and book covers: the headline lands where you designed it, at full size."
+    },
+    {
+      "path": "/images/gallery-social.png",
+      "subject": "A phone held in one hand showing a social post with a short line of copy",
+      "purpose": "",
+      "alt": "A phone in one hand showing a social post with a short line of copy",
+      "source": "https://images.pexels.com/photos/15226551/pexels-photo-15226551.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/person-holding-a-smartphone-15226551/",
+      "license": "pexels-license",
+      "attribution": "Connor Scott McManus via Pexels",
+      "kind": "decorative",
+      "role": "gallery-media",
+      "route": "/",
+      "sectionId": "gallery",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "",
+      "shape": "",
+      "caption": "Social posts: one short line, spelled correctly, made from one prompt."
+    },
+    {
+      "path": "/images/device-workbench.png",
+      "subject": "Hands at a desk placing a freshly printed sheet beside a laptop",
+      "purpose": "",
+      "alt": "Hands placing a printed sheet beside a laptop on a desk",
+      "source": "https://images.pexels.com/photos/7014413/pexels-photo-7014413.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/woman-printing-photos-on-paper-at-home-7014413/",
+      "license": "pexels-license",
+      "attribution": "George Milton via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "free-vs-paid",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "",
+      "shape": "",
+      "caption": "Your first attempt runs on your own device — the file never leaves the browser."
+    },
+    {
+      "path": "/images/home-hero.png",
+      "subject": "hero figure depicting the product's core outcome",
+      "purpose": "",
+      "alt": "illustration of the product's core outcome",
+      "source": "https://images.pexels.com/photos/20209013/pexels-photo-20209013.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/photo-of-a-sculpture-20209013/",
+      "license": "pexels-license",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/free-device-path.svg",
+      "subject": "Photorealistic images with accurate English or Chinese text",
+      "purpose": "",
+      "alt": "Photorealistic images with accurate English or Chinese text",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "free-device-path",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-free.svg",
+      "subject": "Free on your device",
+      "purpose": "",
+      "alt": "Free on your device",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-free",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-starter.svg",
+      "subject": "Starter",
+      "purpose": "",
+      "alt": "Starter",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-starter",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-pro.svg",
+      "subject": "Pro",
+      "purpose": "",
+      "alt": "Pro",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-pro",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-generations.svg",
+      "subject": "Image generations a month",
+      "purpose": "",
+      "alt": "Image generations a month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-generations",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-billing.svg",
+      "subject": "Billing",
+      "purpose": "",
+      "alt": "Billing",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-billing",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-runtime.svg",
+      "subject": "Where it runs",
+      "purpose": "",
+      "alt": "Where it runs",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-runtime",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#141210;--surface:#f6f1e7;--text:#1b1815;--accent:#e8501f;--secondary:#6b6157;--on-dark:#f6f1e7;--on-accent:#fff8f2;--ink-on-surface:#1b1815;--paper-line:#d8cfc0;--radius-panel:14px;--radius-control:10px;--space-related:12px;--space-group:28px;--space-section:112px;--font-display:'Familjen Grotesk','Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;--font-body:'Space Grotesk',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}\nhtml,body{background:var(--background);color:var(--on-dark);font-family:var(--font-body);font-size:18px;line-height:1.6;margin:0}\nh1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:0;text-wrap:balance}\np,li{max-width:72ch;text-wrap:pretty}\na{color:var(--on-dark)}\n:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n::selection{background:var(--accent);color:var(--on-accent)}\n@media (max-width:900px){:root{--space-section:72px}}\n@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0.01ms!important;animation-duration:0.01ms!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "prompt-image-generation"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/home-hero.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Z Image",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Z Image is run independently by its owner. Free image tools run on your own device; cloud generations send your prompt to our server. Estimates and previews are not professional advice.",
+  "entryOffer": {
+    "id": "starter-first-month",
+    "tierId": "starter",
+    "plan": "Starter",
+    "button": "Get Starter — $2 for the first month",
+    "terms": "then $5/month, cancel anytime",
+    "href": "/api/pay/checkout?plan=starter",
+    "priceMonthlyUsd": 2,
+    "regularMonthlyUsd": 5,
+    "annual": {
+      "monthlyUsd": 10,
+      "totalUsd": 100,
+      "savingsUsd": 20
+    },
+    "freeDailyImages": 5
+  },
+  "tiers": [
+    {
+      "id": "free",
+      "name": "Free",
+      "monthlyImages": 10,
+      "priceMonthlyUsd": 0,
+      "priceAnnualUsd": null
+    },
+    {
+      "id": "starter",
+      "name": "Starter",
+      "monthlyImages": 53,
+      "priceMonthlyUsd": 5,
+      "priceAnnualUsd": 48
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "monthlyImages": 140,
+      "priceMonthlyUsd": 12,
+      "priceAnnualUsd": 120
+    }
+  ],
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  }
+}

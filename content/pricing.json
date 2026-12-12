@@ -1,0 +1,184 @@
+{
+  "title": "Z Image Pricing - Free and Paid Plans",
+  "description": "Free on your device with no sign-in. Starter is $5 a month for 53 image generations, Pro is $12 a month for 140. Full-size, watermark-free results.",
+  "h1": "Z Image pricing - free and paid plans",
+  "heroText": "The free path runs on your own device with no sign-in and no count. The paid plans buy cloud image generations in monthly batches: Starter at $5 for 53 a month, Pro at $12 for 140 a month, each with a yearly option billed once a year. Every result, free or paid, is full-size and watermark-free.",
+  "ctas": [
+    {
+      "label": "Try it free first",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Two paid plans, each with a monthly and a yearly price. Both buy cloud image generations; the free path stays free beside them.",
+      "items": [
+        {
+          "title": "Starter",
+          "body": "$5 a month for 53 image generations, or $50 a year. New customers pay $2 for the first month, then $5 a month. Buy it when a handful of images a week covers your work."
+        },
+        {
+          "title": "Pro",
+          "body": "$12 a month for 140 image generations, or $120 a year. Take it when images are part of every week's work and 53 would run out early."
+        },
+        {
+          "title": "Free on your device",
+          "body": "No sign-in and no count. Generate on your own device whenever you want; cloud generations are the paid plans only."
+        }
+      ],
+      "table": {
+        "caption": "Plan prices and allowances",
+        "columns": [
+          "Plan",
+          "Monthly",
+          "Yearly",
+          "Image generations"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free on your device",
+              "$0",
+              "-",
+              "No count, runs on your device"
+            ],
+            "status": "working",
+            "recordKey": "plan-free",
+            "evidenceRefs": [
+              "ev_074"
+            ],
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://z-image.design/"
+          },
+          {
+            "cells": [
+              "Starter",
+              "$5",
+              "$50",
+              "53 image generations a month"
+            ],
+            "status": "working",
+            "recordKey": "plan-starter",
+            "evidenceRefs": [
+              "ev_095"
+            ],
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://z-image.design/pricing"
+          },
+          {
+            "cells": [
+              "Pro",
+              "$12",
+              "$120",
+              "140 image generations a month"
+            ],
+            "status": "working",
+            "recordKey": "plan-pro",
+            "evidenceRefs": [
+              "ev_095"
+            ],
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://z-image.design/pricing"
+          }
+        ],
+        "lastCheckedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "comparison",
+      "title": "Compare the plans",
+      "body": "The rows below are the only differences between the tiers; everything else is the same image job.",
+      "table": {
+        "caption": "What each plan adds",
+        "columns": [
+          "Feature or limit",
+          "Free on your device",
+          "Starter",
+          "Pro"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Image generations a month",
+              "No count on your device",
+              "53",
+              "140"
+            ],
+            "status": "working",
+            "recordKey": "cmp-generations",
+            "evidenceRefs": [
+              "ev_074"
+            ],
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://z-image.design/"
+          },
+          {
+            "cells": [
+              "Billing",
+              "None",
+              "$5 a month or $50 a year",
+              "$12 a month or $120 a year"
+            ],
+            "status": "working",
+            "recordKey": "cmp-billing",
+            "evidenceRefs": [
+              "ev_095"
+            ],
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://z-image.design/pricing"
+          },
+          {
+            "cells": [
+              "Where it runs",
+              "Your own device, file never uploaded",
+              "Site's server",
+              "Site's server"
+            ],
+            "status": "working",
+            "recordKey": "cmp-runtime",
+            "evidenceRefs": [
+              "ev_074"
+            ],
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://z-image.design/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Answers to what buyers ask about paying, cancelling and refunds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is there a free plan?",
+      "answer": "Yes. Z Image generates on your own device with no sign-in and no count: write a prompt and press generate. The paid plans buy cloud generations; they do not change the free path."
+    },
+    {
+      "question": "What does Starter cost?",
+      "answer": "$5 a month for 53 image generations, or $50 a year. New customers pay $2 for the first month, then $5 a month."
+    },
+    {
+      "question": "What does Pro cost?",
+      "answer": "$12 a month for 140 image generations, or $120 a year. Take it when images are part of every week's work and 53 would run out early."
+    },
+    {
+      "question": "Is there a watermark on paid images?",
+      "answer": "No. Every result, free or paid, is full-size and watermark-free."
+    },
+    {
+      "question": "Where do paid generations run?",
+      "answer": "On the site's server. The free path runs on your own device, so nothing you write is uploaded for it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}
