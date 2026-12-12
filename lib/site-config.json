@@ -209,6 +209,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/z-image-vs-flux/",
+      "contentKey": "z-image-vs-flux",
+      "role": "compare",
+      "title": "Z-Image vs Flux: Which Image Model Fits You",
+      "description": "Compare Z-Image and Flux on text rendering, licensing, pricing, and use cases. See which model fits your project and try Z-Image free in the browser.",
+      "index": true,
+      "navLabel": "Compare with Flux",
+      "lastModified": "2026-12-12",
+      "canonical": "/z-image-vs-flux/"
     }
   ],
   "nav": [
@@ -219,6 +230,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Compare with Flux",
+      "href": "/z-image-vs-flux/"
     }
   ],
   "navGroups": [],
@@ -1036,6 +1051,10 @@
         {
           "label": "Z Image",
           "href": "/"
+        },
+        {
+          "label": "Compare with Flux",
+          "href": "/z-image-vs-flux/"
         },
         {
           "label": "Pricing",

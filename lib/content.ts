@@ -74,6 +74,8 @@ export type PageContent = {
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
+  /** A related-page link for this page's own copy, where the reader needs it. */
+  relatedLink?: { title: string; body: string; id?: string };
   schema?: Record<string, unknown>;
   hero?: PageImage;
   gallery?: PageImage[];

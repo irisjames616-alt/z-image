@@ -136,6 +136,18 @@ export default function LegalPage({ content, config }: NativeRouteProps) {
             {content.faq?.length ? <Faq items={content.faq} /> : null}
           </Container>
         </div>
+
+        {/* A related-page link written into this page's copy */}
+        {content.relatedLink && (
+          <Container>
+            <div className="ss-block prose">
+              <h2 id={`${content.relatedLink.id ?? "related"}-title`}>
+                {content.relatedLink.title}
+              </h2>
+              <div>{renderCopy(content.relatedLink.body)}</div>
+            </div>
+          </Container>
+        )}
       </main>
       <SiteFooter config={config} />
     </>
