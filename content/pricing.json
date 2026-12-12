@@ -1,8 +1,8 @@
 {
-  "title": "Z Image Pricing - Free and Paid Plans",
-  "description": "Free on your device with no sign-in. Starter is $5 a month for 53 image generations, Pro is $12 a month for 140. Full-size, watermark-free results.",
+  "title": "z-image pricing | Z Image Pricing - Free and Paid Plans",
+  "description": "Free on your device with no sign-in. Starter is $5 a month for 53 image generations, Pro is $12 a month for 140.",
   "h1": "Z Image pricing - free and paid plans",
-  "heroText": "The free path runs on your own device with no sign-in and no count. The paid plans buy cloud image generations in monthly batches: Starter at $5 for 53 a month, Pro at $12 for 140 a month, each with a yearly option billed once a year. Every result, free or paid, is full-size and watermark-free.",
+  "heroText": "The free path runs on your own device with no sign-in and no count. The paid plans buy cloud image generations in monthly batches: Starter at $5 for 53 a month, Pro at $12 for 140 a month, each with a yearly option billed once a year.",
   "ctas": [
     {
       "label": "Try it free first",
@@ -83,8 +83,7 @@
             "observedAt": "2026-12-09",
             "sourceUrl": "https://z-image.design/pricing"
           }
-        ],
-        "lastCheckedAt": "2026-12-09"
+        ]
       }
     },
     {
@@ -145,8 +144,7 @@
             "observedAt": "2026-12-09",
             "sourceUrl": "https://z-image.design/"
           }
-        ],
-        "lastCheckedAt": "2026-12-09"
+        ]
       }
     },
     {
