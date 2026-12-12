@@ -20,6 +20,7 @@
    entitlements all read the site's own database and its own price list. */
 
 import { json, corsHeaders } from "./http.mjs";
+import { siteEventRoute } from "./site-events.mjs";
 import { signConfig, authStart, authCallback, authMe, authLogout } from "./auth.mjs";
 import { contactRoute } from "./contact.mjs";
 import { eventRoute } from "./events.mjs";
@@ -109,6 +110,12 @@ export default async function apiRouter(request, env, ctx) {
     const { body, bad } = await readJson(request);
     if (bad) response = json({ error: "bad_json" }, 400);
     else response = await eventRoute(body, env);
+  } else if (path === "/api/_site/events" && method === "POST") {
+    /* The site's event record (owner-accounts.md → Events): the kit's POSTs
+       reach the shipsite_events table in this site's D1. */
+    const { body, bad } = await readJson(request);
+    if (bad) response = json({ ok: false, error: "bad_json" }, 400);
+    else response = await siteEventRoute(body, env);
   } else if (path === "/api/pay/status" && method === "GET") {
     response = await payStatus(env);
   } else if (path === "/api/pay/checkout" && method === "POST") {

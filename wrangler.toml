@@ -35,8 +35,6 @@ binding = "DB"
 database_name = "zimage-preview"
 database_id = "66d888b6-91ad-475c-832b-9963644d6f20"
 migrations_dir = "migrations"
-name = "shipsite-site-prj-9809fe1a-36d-z-image-preview"
-workers_dev = true
 
 [env.preview.assets]
 directory = "dist"
@@ -57,6 +55,12 @@ SHIPSITE_ENVIRONMENT = "preview"
 [env.production]
 name = "shipsite-site-prj-9809fe1a-36d-z-image"
 workers_dev = true
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "zimage-production"
+database_id = "163a2a34-919f-44c5-b01e-04c0a8d12bf5"
+migrations_dir = "migrations"
 
 [env.production.assets]
 directory = "dist"
