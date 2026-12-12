@@ -91,7 +91,9 @@ function latestCheckedAt(content: PageContent): string | null {
   add(content.heroText);
   for (const section of content.sections ?? []) {
     add(section.body);
-    add(section.table?.lastCheckedAt);
+    // The site's own prices and examples tables carry no "last checked" line:
+    // a checked date belongs only on a table of outside data that links its
+    // source (legal pages keep theirs, with their sources).
     for (const row of section.table?.rows ?? []) add(row.observedAt);
     for (const item of section.items ?? []) add(item.body);
   }

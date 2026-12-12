@@ -187,12 +187,7 @@ export function PricingPage() {
                   </tbody>
                 </table>
               </div>
-              {table.lastCheckedAt ? (
-                <p className="table-checked">
-                  {ui.pricingPage.lastChecked}{" "}
-                  <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>
-                </p>
-              ) : null}
+
             </>
           ) : null}
         </Section>

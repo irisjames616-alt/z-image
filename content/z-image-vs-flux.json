@@ -1,0 +1,126 @@
+{
+  "title": "Z-Image vs Flux: Which Image Model Fits You",
+  "description": "Compare Z-Image and Flux on text rendering, licensing, pricing, and use cases. See which model fits your project and try Z-Image free in the browser.",
+  "h1": "Z-Image vs Flux: Which Image Model Should You Use?",
+  "heroText": "Z-Image and Flux are both open-weight text-to-image models, and they differ where it matters to you: text rendering focus, licensing details, and how you access them. Pick Z-Image when you need accurate multi-language text in the image, a browser-based tool you can open right now, and no-watermark results.",
+  "ctas": [
+    {
+      "label": "Try the generator free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "answer",
+      "title": "The short answer",
+      "body": "Z-Image and Flux are both open-weight text-to-image models, and they differ where it matters to you: text rendering focus, licensing details, and how you access them. Choose Z-Image if you need accurate multi-language text rendered inside the image, a browser-based tool you can open right now with no sign-up, and results that come out with no watermark. That combination is what this site is built around: a free on-device image tool that needs no sign-in, plus a paid generation lane when you want cloud speed. If your work instead depends on an existing Flux pipeline or a specific deployment setup, Flux remains a reasonable choice, and the sections below say exactly where each one wins so you can decide with confidence."
+    },
+    {
+      "id": "where-flux-stronger",
+      "title": "Where Flux is stronger",
+      "body": "Flux earns its reputation honestly, and it is worth saying plainly before any comparison of what Z-Image does better.",
+      "items": [
+        {
+          "title": "A large model family with multiple tiers",
+          "body": "Flux is not a single model; it is a family with several tiers aimed at different budgets and setups. If you want to trade capability against cost by moving between tiers, that breadth is a real advantage, and it is something a single-model tool does not offer."
+        },
+        {
+          "title": "Strong photorealism and prompt adherence",
+          "body": "In the community around it, Flux is known for photorealistic output and for following long or detailed prompts closely. If your work is portraits, product photography, or scenes where faithfulness to a written brief is the whole job, that reputation is well earned and widely repeated."
+        },
+        {
+          "title": "A path for people who run their own stack",
+          "body": "Flux suits readers who already operate a local or hosted generation stack and want a model that slot into it. If you have that infrastructure, the model's flexibility across tiers gives you room to tune cost against quality yourself."
+        }
+      ]
+    },
+    {
+      "id": "where-z-image-stronger",
+      "title": "Where Z-Image is stronger",
+      "body": "Z-Image-Turbo answers the readers who open a tab instead of setting up a machine, and its advantages are specific rather than general.",
+      "items": [
+        {
+          "title": "8-step fast inference",
+          "body": "Z-Image-Turbo generates in 8 steps, so a result arrives quickly rather than after a long wait. For someone making a poster, a book cover, or a product image on a deadline, the turnaround is the difference between finishing the task and abandoning it."
+        },
+        {
+          "title": "Accurate English and Chinese text in the image",
+          "body": "Text rendered inside the image is the deciding feature for a lot of real work: signage, covers, thumbnails, and product graphics that carry a headline. Z-Image targets accurate English and Chinese rendering, which is what makes it the pick for bilingual copy."
+        },
+        {
+          "title": "Apache-2.0 commercial-use license, double-source verified",
+          "body": "The model's Apache-2.0 license permits commercial use, and this site has verified that claim against two sources rather than one. If you are shipping the output to a client or a storefront, a license you can point to matters."
+        },
+        {
+          "title": "Free, no-watermark, right in the browser",
+          "body": "On this site you get a free image tool on your device with no sign-in and no count, and results come out full-size with no watermark. A paid lane sits beside it when you want cloud generation, with details on the pricing page."
+        }
+      ]
+    },
+    {
+      "id": "pricing-compare",
+      "title": "How the two are paid for",
+      "body": "This is a comparison of access models, not a list of prices for both, because the two are reached in different ways. Z-Image on this site has a free tier that runs on your own device with no sign-in and no count, plus paid cloud generations starting at $5 a month for 53 images, with a Pro tier above it for heavier use. Flux access typically means paying an API provider per generation or deploying the model yourself and covering the compute that requires, so its cost lands in a different place in your budget. Nothing here quotes a Flux price, because what you would pay depends on the provider or hardware you choose."
+    },
+    {
+      "id": "verdict",
+      "title": "Which one should you use",
+      "body": "The honest recommendation depends on what you are actually making. There is no single winner here, only a better fit for your situation.",
+      "items": [
+        {
+          "title": "Choose Z-Image if you need accurate text in images",
+          "body": "Bilingual posters, book covers, product graphics, and thumbnails with headlines are the work Z-Image-Turbo is tuned for. If English and Chinese copy has to come out right the first time, this is the deciding fact."
+        },
+        {
+          "title": "Choose Z-Image if you want a free, no-watermark start",
+          "body": "Open the generator, write a prompt, and get a full-size result with no sign-in and no watermark. That is the fastest way to see whether the output fits your project before you commit to anything."
+        },
+        {
+          "title": "Choose Flux if you have a specific workflow or deployment need",
+          "body": "If you already run a generation stack, or your project depends on the way a particular Flux tier behaves, staying with it is a reasonable choice. Switching models for its own sake costs you time and buys nothing."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Comparison questions",
+      "body": "Six questions readers ask when they are deciding between the two models."
+    }
+  ],
+  "relatedLink": {
+    "id": "refund",
+    "title": "Before you pay anything",
+    "body": "If a plan does not work out, the [refund policy](/refund/) says when a payment comes back, how long it takes, and how to ask for one."
+  },
+  "faq": [
+    {
+      "question": "Is Z-Image better than Flux?",
+      "answer": "Neither is better overall; each leads on different things. Flux is known for a large model family with multiple tiers and strong photorealism, while Z-Image focuses on fast 8-step inference, accurate English and Chinese text in the image, and an Apache-2.0 license verified for commercial use. Pick the one whose strengths match your task."
+    },
+    {
+      "question": "Can I use Z-Image commercially?",
+      "answer": "Yes. The model's Apache-2.0 license permits commercial use, and this site has verified that claim against two sources. You can use the output for client work and storefront graphics."
+    },
+    {
+      "question": "Do I need a GPU for either?",
+      "answer": "Not for Z-Image on this site: the free tool runs on your own device with no sign-in, and the paid lane runs on the site's server. Flux access typically means a paid API provider or running the model yourself, which is where hardware enters the picture."
+    },
+    {
+      "question": "Which handles text in images better?",
+      "answer": "Z-Image targets accurate English and Chinese rendering inside the generated image, which is the deciding feature for bilingual posters, covers, and product graphics. Flux's community reputation rests more on photorealism and prompt adherence than on rendered copy."
+    },
+    {
+      "question": "Is Flux free?",
+      "answer": "Typically not. Access to Flux usually means paying an API provider per generation or deploying the model yourself and covering the compute. What you would pay depends on the provider or hardware you choose, which is why this page does not quote a Flux price."
+    },
+    {
+      "question": "Can I try Z-Image without signing up?",
+      "answer": "Yes. Open the generator, write a prompt, and generate on your own device with no sign-in and no count. Results come out full-size and watermark-free, so you can judge the output before deciding on anything paid."
+    }
+  ]
+}

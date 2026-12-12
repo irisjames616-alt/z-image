@@ -230,7 +230,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 @media (max-width:900px){
   .tool{grid-template-columns:1fr;padding:var(--space-related)}
-  .tool__actions .btn--primary{width:100%}
+  /* The tool's one primary action stays the page's accent-filled button even
+     when it waits for a prompt: the tinted disabled rule above is for actions
+     the visitor has already run, never for the button that starts the task. */
+  .tool__actions .btn--primary,
+  .tool__actions .btn--primary[aria-disabled="true"],
+  .tool__actions .btn--primary[aria-disabled="true"]:hover{
+    width:100%;background:var(--accent);border-color:var(--accent);color:var(--on-accent);cursor:pointer}
   .tool__result{min-height:220px}
 }
 
