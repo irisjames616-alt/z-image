@@ -17,13 +17,41 @@ function watch(): void {
   const w = window as any;
   if (w.__shipsiteKit) return;
   w.__shipsiteKit = true;
+  const retried = new Set<string>();
+  function checkStyle(node: EventTarget | null, failed = false) {
+    if (!(node instanceof HTMLLinkElement) || !node.relList.contains("stylesheet") || node.disabled ||
+        !node.isConnected || !node.href || (node.media && !window.matchMedia(node.media).matches)) return;
+    const url = new URL(node.href, location.href);
+    if (url.origin !== location.origin || !/^\/(?:_next|__shipsite)\/static\/.+\.css$/.test(url.pathname) ||
+        retried.has(url.href) || retried.size >= 8) return;
+    // Chromium can attach an empty sheet even when the request failed before hydration.
+    if (!failed && node.sheet) {
+      try { if (node.sheet.cssRules.length) return; } catch { /* inspect timing below */ }
+      const entry = performance.getEntriesByName(url.href).at(-1) as PerformanceResourceTiming | undefined;
+      if (!entry || (entry.responseStatus > 0 && entry.responseStatus < 400) || entry.decodedBodySize > 0 && !entry.responseStatus) return;
+    }
+    retried.add(url.href);
+    const retry = node.cloneNode(false) as HTMLLinkElement;
+    // Keep the original link in place for React's resource bookkeeping.
+    const report = mayReport();
+    if (report) track("stylesheet_error", {}, { kit: true });
+    retry.onload = () => {
+      if (report && mayReport()) track("stylesheet_recovered", {}, { kit: true });
+    };
+    retry.onerror = () => retry.remove();
+    node.after(retry);
+  }
+  document.addEventListener("error", event => checkStyle(event.target, true), true);
+  const scan = () => document.querySelectorAll('link[rel="stylesheet"]').forEach(node => checkStyle(node));
+  if (document.readyState === "complete") scan();
+  else window.addEventListener("load", scan, { once: true });
   const runs = new WeakMap<Element, ToolRun>();
   // Observe transitions only. Initial, restored and newly mounted results have no working transition.
   // MutationObserver delivers a batch after the DOM has settled. The next oldValue on the same root
   // is the current change's new value, even when working and success were committed in the same tick.
   new MutationObserver((changes) => {
     const next = new Map<Element, string | null>();
-    const transitions = [];
+    const transitions: Array<{ root: Element; before: ReturnType<typeof toolState>; after: ReturnType<typeof toolState> }> = [];
     for (const change of changes.reverse()) {
       const root = change.target as Element;
       if (!root.matches(TOOL_FRAME)) continue;
@@ -48,7 +76,7 @@ function watch(): void {
   try { installShipsiteFunnel((name, props) => track(name, props, { kit: true }), mayReport); } catch { /* the page keeps working */ }
 }
 
-export function SiteEvents() {
+export function SiteEvents(): null {
   const path = usePathname();
   useEffect(() => { watch(); }, []);
   useEffect(() => { pageView(); }, [path]);

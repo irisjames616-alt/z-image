@@ -65,7 +65,7 @@
     {
       "id": "pricing-compare",
       "title": "How the two are paid for",
-      "body": "This is a comparison of access models, not a list of prices for both, because the two are reached in different ways. Z-Image on this site has a free tier that runs on your own device with no sign-in and no count, plus paid cloud generations starting at $5 a month for 53 images, with a Pro tier above it for heavier use. Flux access typically means paying an API provider per generation or deploying the model yourself and covering the compute that requires, so its cost lands in a different place in your budget. Nothing here quotes a Flux price, because what you would pay depends on the provider or hardware you choose."
+      "body": "This is a comparison of access models, not a list of prices for both, because the two are reached in different ways. Z-Image on this site has a free tier that runs on your own device with no sign-in and no count, plus paid cloud generations: Starter at $5 a month for 53 images, Pro at $12 a month for 140 images. Flux access typically means paying an API provider per generation or deploying the model yourself and covering the compute that requires, so its cost lands in a different place in your budget. Nothing here quotes a Flux price, because what you would pay depends on the provider or hardware you choose."
     },
     {
       "id": "verdict",
