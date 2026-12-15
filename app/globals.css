@@ -487,12 +487,19 @@ a {
 .data-table tbody th { font-weight: 600; color: var(--ink); }
 .data-table tbody tr:last-child th,
 .data-table tbody tr:last-child td { border-bottom: 0; }
-/* The label column is the row's term: it never squeezes below its own width, so a narrow viewport scrolls the
-   values instead of stacking the term's words (a 390px "Feature or limit" broke onto three lines). */
+/* The label column is the row's term: it never squeezes below its own width, so a narrow viewport reads the
+   term on one line instead of a word per line, and keeps it beside its values (never on a stacked row). */
 .data-table th[scope="row"] {
   min-width: 10.5rem;
-  white-space: nowrap;
 }
+/* The grid's columns sum wider than this narrow viewport, so the table scrolls across rather than letting
+   every value column collapse to a 44px sliver. */
+.table-scroll .data-table {
+  min-width: var(--ss-table-min-width, 34rem);
+}
+/* The hero draws the page's lines itself: on the feature line its words start where every other block's do
+   (at 390px the 80ch measure pulled the h1 36px inside the feature edge the other four blocks share). */
+.page-hero.ss-lines > .ss-container { grid-column: feature; }
 .table-checked { margin-top: var(--space-3); font-size: var(--step-xs); color: var(--ink-3); }
 
 /* Contact page */
