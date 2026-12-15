@@ -1128,6 +1128,7 @@
       "priceAnnualUsd": 120
     }
   ],
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1135,6 +1136,5 @@
       "google_sign_in",
       "payment_platform"
     ]
-  },
-  "attribution": false
+  }
 }
