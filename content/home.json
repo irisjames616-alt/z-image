@@ -69,6 +69,54 @@
       "title": "Ready to see it?",
       "body": "One action back to the tool: Generate an image.",
       "items": []
+    },
+    {
+      "id": "prompt-words",
+      "title": "Which words in your prompt get drawn accurately (English and Chinese)",
+      "body": "Z-Image targets accurate rendering of both English and Chinese text placed in the prompt. Name the words you want drawn exactly as they should appear — for example a sign that reads OPEN LATE or a title that reads 新鲜烘焙 — and say where they go in the frame: on the sign, on the label, across the top of the poster.",
+      "items": []
+    },
+    {
+      "id": "ratio-change",
+      "title": "Can you change the ratio later, and does your prompt stay",
+      "body": "The ratio is chosen before you generate, and your prompt stays exactly as you wrote it. Changing the ratio means generating again with the same prompt: the words and the scene carry over unchanged, and only the frame's shape changes.",
+      "items": []
+    },
+    {
+      "id": "commercial-use",
+      "title": "Can you use the generated images commercially",
+      "body": "The model's Apache-2.0 license permits commercial use, verified against two sources. That means the images you make with this z-image ai tool work for client work and storefront graphics: product shots, labels, signage and social posts you publish or sell.",
+      "items": []
+    },
+    {
+      "id": "prompt-privacy",
+      "title": "Why your prompt stays on your device free, and why it goes to the cloud when you pay",
+      "body": "The free path runs on your own device, so the prompt never leaves the page while you use this z-image generator — which is why you can open this z-image online free and start typing with nothing to sign up for. The paid path sends the prompt to the server and keeps the result for seven days, which is what lets the cloud carry the work and hand it back to you.",
+      "items": []
+    },
+    {
+      "id": "generation-time",
+      "title": "How long one generation takes, and how free and paid queues differ",
+      "body": "On the free path speed depends on your own device: a newer machine draws faster, and an older one takes longer. The paid path runs on the server with priority in the queue, so its generations start sooner when many people are generating at once.",
+      "items": []
+    },
+    {
+      "id": "history",
+      "title": "Where your generation history lives and how long it is kept",
+      "body": "The free path stores nothing on a server: the result stays on your device, and you keep it as long as you like. The paid path keeps generation history for seven days so you can re-download an image after you close the page.",
+      "items": []
+    },
+    {
+      "id": "when-no-image",
+      "title": "What to do when no image comes out (prompt writing and ratio)",
+      "body": "Be specific about subject, light and style: say what the picture is, how it is lit and what it should look like. Name any words that must appear and where they go in the frame, and pick a ratio that suits the content — a banner wants landscape, a portrait wants portrait.",
+      "items": []
+    },
+    {
+      "id": "vs-flux",
+      "title": "Z-Image vs Flux",
+      "body": "See the full [z-image vs flux](/z-image-vs-flux/) comparison, which puts the two models side by side on text rendering, licensing and how you access them.",
+      "items": []
     }
   ],
   "tool": "prompt-image-generation"
