@@ -13,8 +13,8 @@ import {
   ENTRY_OFFER,
   checkoutHref,
   formatUsd,
-  offerIdFor,
   getTiers,
+  offerIdFor,
 } from "@/lib/pricing";
 import type { Tier, Billing } from "@/lib/pricing";
 
@@ -28,34 +28,40 @@ const leadTier = (): Tier | null =>
   getTiers().find((t) => t.id !== "free" && !t.pack) ??
   null;
 
-/** Every paid tier's own checkout href for one billing cycle. */
-const checkoutFor = (tier: Tier, billing: Billing) => checkoutHref(tier.id, billing);
+/** A one-time cloud pack has no monthly/annual choice. */
+const hasPeriod = (t: Tier) => !t.pack;
 
 /* ── page ─────────────────────────────────────────────────────────────── */
 
 export function PricingPage({ content }: NativeRouteProps) {
-  const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
-  const asBilling = (): Billing => (billing === "yearly" ? "annual" : "monthly");
+  const [billing, setBilling] = useState<Billing>("monthly");
+  const yearly = billing === "annual";
 
   // price_view fires once when pricing is rendered — the moment a buyer sees a
   // price. Never re-fires on a billing switch or state change.
   const priceViewed = useRef(false);
   if (typeof window !== "undefined" && !priceViewed.current) {
     priceViewed.current = true;
-    track("price_view", { path: "/pricing/", props: { billing } });
+    track("price_view", { billing }, { path: "/pricing/" });
   }
 
   const tiers = getTiers();
   const lead = leadTier();
-  const leadOfferId = lead
-    ? offerIdFor(lead, asBilling())
-    : null;
+
+  /** The big number on a card: the intro price first, the annual plan per month. */
+  const cardAmount = (t: Tier) =>
+    yearly && t.priceAnnualUsd != null && t.annualPerMonthUsd != null
+      ? t.annualPerMonthUsd
+      : !yearly && t.introUsd != null
+        ? t.introUsd
+        : t.priceMonthlyUsd;
 
   return (
     <>
       <SiteHeader config={siteConfig} content={content} />
       <main id="main">
-        {/* First screen: the entry offer, the price today, the one path in. */}
+        {/* First screen: the free browser tool is the way in, the entry
+            offer beside it. A paid tier's CTA is that tier's own checkout. */}
         <section className="price-hero" aria-labelledby="pricing-title">
           <Container>
             <div className="price-hero__inner">
@@ -64,68 +70,60 @@ export function PricingPage({ content }: NativeRouteProps) {
                 <p className="price-hero__lede">
                   {renderCopy(content.heroText)}
                 </p>
+                <p className="price-hero__free">
+                  The browser tool is free — no sign-up, no count.
+                </p>
               </div>
 
-              <div className="price-hero__card price-card price-card--lead">
-                <div className="price-card__head">
-                  <span className="price-card__tier">{lead?.name}</span>
-                  {lead?.featured ? (
-                    <span className="price-card__badge">Most popular</span>
-                  ) : null}
-                </div>
+              {lead ? (
+                <div
+                  className="price-card price-card--lead"
+                  data-shipsite-paywall="pricing"
+                >
+                  <div className="price-card__head">
+                    <span className="price-card__tier">{lead.name}</span>
+                    {lead.featured ? (
+                      <span className="price-card__badge">Most popular</span>
+                    ) : null}
+                  </div>
 
-                <div className="price-card__price">
-                  <span className="price-card__amount">
-                    {lead
-                      ? formatUsd(
-                          billing === "yearly"
-                            ? lead.annualPerMonthUsd ?? lead.priceMonthlyUsd
-                            : lead.introUsd ?? lead.priceMonthlyUsd
-                        )
-                      : "$0"}
-                  </span>
-                  <span className="price-card__cycle">/mo</span>
-                </div>
+                  <div className="price-card__price">
+                    <span className="price-card__amount">
+                      {formatUsd(ENTRY_OFFER.price)}
+                    </span>
+                    <span className="price-card__cycle">first month</span>
+                  </div>
 
-                {billing === "monthly" &&
-                lead &&
-                lead.introUsd != null &&
-                lead.introUsd < lead.priceMonthlyUsd ? (
                   <p className="price-card__intro">
-                    {formatUsd(lead.introUsd)} first month, then{" "}
-                    {formatUsd(lead.priceMonthlyUsd)}/month. Intro offer for
-                    new customers.
+                    Then {formatUsd(ENTRY_OFFER.regular)}/month for{" "}
+                    {lead.imagesPerMonth ?? 0} images.
                   </p>
-                ) : null}
 
-                <p className="price-card__terms">
-                  {lead
-                    ? lead.pack
-                      ? `${formatUsd(lead.priceMonthlyUsd)} one-time · ${lead.packImages} generations that never expire`
-                      : `${formatUsd(lead.priceMonthlyUsd)}/month · ${lead.imagesPerMonth} images a month`
-                    : "Runs free in your browser."}
-                </p>
+                  <p className="price-card__terms">{ENTRY_OFFER.terms}</p>
 
-                {lead && leadOfferId ? (
                   <a
                     className="btn btn--primary price-card__cta"
-                    href={checkoutFor(lead, asBilling())}
-                    data-shipsite-checkout=""
-                    data-product={lead.id}
-                    data-shipsite-cta=""
+                    href={ENTRY_OFFER.href}
+                    data-shipsite-checkout
+                    data-product={ENTRY_OFFER.tierId}
+                    data-shipsite-cta
                     data-shipsite-moment="page"
-                    data-shipsite-offer={leadOfferId}
+                    data-shipsite-offer={ENTRY_OFFER.id}
                   >
-                    {renderCopy(lead.cta)}
+                    {ENTRY_OFFER.button}
                   </a>
-                ) : null}
-              </div>
+                  <p className="price-card__terms">
+                    Intro offer for new customers. Cancel anytime from your
+                    account.
+                  </p>
+                </div>
+              ) : null}
             </div>
           </Container>
         </section>
 
         {/* Billing switch: both sets of tiers stay in the HTML; the switch
-            only changes which set is visible. */}
+            only changes which set is visible. The pack has no period. */}
         <section className="price-billing" aria-label="Billing period">
           <Container>
             <div
@@ -135,17 +133,17 @@ export function PricingPage({ content }: NativeRouteProps) {
             >
               <button
                 type="button"
-                className={`billing-switch__opt${billing === "monthly" ? " is-active" : ""}`}
-                aria-pressed={billing === "monthly"}
+                className={`billing-switch__opt${!yearly ? " is-active" : ""}`}
+                aria-pressed={!yearly}
                 onClick={() => setBilling("monthly")}
               >
                 Monthly
               </button>
               <button
                 type="button"
-                className={`billing-switch__opt${billing === "yearly" ? " is-active" : ""}`}
-                aria-pressed={billing === "yearly"}
-                onClick={() => setBilling("yearly")}
+                className={`billing-switch__opt${yearly ? " is-active" : ""}`}
+                aria-pressed={yearly}
+                onClick={() => setBilling("annual")}
               >
                 Yearly
               </button>
@@ -157,19 +155,13 @@ export function PricingPage({ content }: NativeRouteProps) {
         <Section id="plans" title={renderCopy(content.sections[0]?.title ?? "Plans")}>
           <ul className="price-tiers__grid">
             {tiers.map((tier) => {
-              const offerId = offerIdFor(
-                tier,
-                asBilling()
-              );
-              const isLead = lead?.id === tier.id;
-              const yearly = billing === "yearly";
-              const amount = yearly
-                ? tier.annualPerMonthUsd ?? tier.priceMonthlyUsd
-                : tier.introUsd ?? tier.priceMonthlyUsd;
+              const isFree = tier.id === "free";
+              const amount = cardAmount(tier);
+
               return (
                 <li
                   key={tier.id}
-                  className={`price-card${isLead ? " price-card--lead" : ""}${tier.featured ? " price-card--badge" : ""}`}
+                  className={`price-card${tier.id === lead?.id ? " price-card--lead" : ""}${tier.featured ? " price-card--badge" : ""}`}
                   data-tier={tier.id}
                 >
                   <div className="price-card__head">
@@ -180,24 +172,33 @@ export function PricingPage({ content }: NativeRouteProps) {
                   </div>
 
                   <div className="price-card__price">
-                    <span className="price-card__amount">{formatUsd(amount)}</span>
-                    <span className="price-card__cycle">/mo</span>
+                    <span className="price-card__amount">
+                      {tier.pack ? formatUsd(tier.priceMonthlyUsd) : formatUsd(amount)}
+                    </span>
+                    <span className="price-card__cycle">
+                      {tier.pack ? " one-time" : "/mo"}
+                    </span>
                   </div>
 
-                  {!yearly &&
-                  tier.introUsd != null &&
-                  tier.introUsd < tier.priceMonthlyUsd ? (
+                  {!yearly && !tier.pack && tier.introUsd != null ? (
                     <p className="price-card__intro">
-                      First month, then {formatUsd(tier.priceMonthlyUsd)}/month.
+                      First month {formatUsd(tier.introUsd)}, then{" "}
+                      {formatUsd(tier.priceMonthlyUsd)}/month.
+                    </p>
+                  ) : null}
+
+                  {yearly && !tier.pack && tier.priceAnnualUsd != null ? (
+                    <p className="price-card__intro">
+                      Billed {formatUsd(tier.priceAnnualUsd)} a year.
                     </p>
                   ) : null}
 
                   <p className="price-card__terms">
                     {tier.pack
-                      ? `${formatUsd(tier.priceMonthlyUsd)} one-time · ${tier.packImages} generations, never expire`
-                      : yearly && tier.priceAnnualUsd != null
-                        ? `Billed ${formatUsd(tier.priceAnnualUsd)} a year · ${tier.imagesPerMonth} images a month`
-                        : `${formatUsd(tier.priceMonthlyUsd)}/month · ${tier.imagesPerMonth} images a month`}
+                      ? `${tier.packImages} generations, never expire`
+                      : tier.unlimited
+                        ? "No monthly image count"
+                        : `${tier.monthlyImages ?? 0} images a month`}
                   </p>
 
                   <Points
@@ -205,17 +206,23 @@ export function PricingPage({ content }: NativeRouteProps) {
                     className="price-card__points"
                   />
 
-                  <a
-                    className={`btn ${isLead ? "btn--primary" : "btn--secondary"} price-card__cta`}
-                    href={checkoutFor(tier, asBilling())}
-                    data-shipsite-checkout=""
-                    data-product={tier.id}
-                    data-shipsite-cta=""
-                    data-shipsite-moment="page"
-                    data-shipsite-offer={offerId || undefined}
-                  >
-                    {renderCopy(tier.cta)}
-                  </a>
+                  {isFree ? (
+                    <a className="btn btn--secondary price-card__cta" href="/">
+                      Use the free tool
+                    </a>
+                  ) : (
+                    <a
+                      className="btn btn--primary price-card__cta"
+                      href={checkoutHref(tier.id, hasPeriod(tier) ? billing : "monthly")}
+                      data-shipsite-checkout
+                      data-product={tier.id}
+                      data-shipsite-cta
+                      data-shipsite-moment="page"
+                      data-shipsite-offer={offerIdFor(tier, billing)}
+                    >
+                      {tier.cta || `Choose ${tier.name}`}
+                    </a>
+                  )}
                 </li>
               );
             })}
@@ -239,7 +246,7 @@ export function PricingPage({ content }: NativeRouteProps) {
                   ["Free", "$0", "No cloud generations", "Runs on your device"],
                   [
                     "Standard",
-                    `${formatUsd(ENTRY_OFFER.price)} first month, then $9.90 a month`,
+                    `${formatUsd(ENTRY_OFFER.price)} first month, then ${formatUsd(ENTRY_OFFER.regular)} a month`,
                     "110 a month",
                     "Monthly",
                   ],
@@ -259,8 +266,9 @@ export function PricingPage({ content }: NativeRouteProps) {
             </table>
           </div>
           <p className="compare-note">
-            Checked <time dateTime="2026-12-17">2026-12-17</time>. Plan
-            comparison; every row is what checkout charges.
+            Prices and plan limits from the pricing contract, last checked{" "}
+            <time dateTime="2026-12-17">2026-12-17</time>. Paid cloud plans
+            open soon; nothing is for sale today.
           </p>
         </Section>
 
