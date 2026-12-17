@@ -2,6 +2,15 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
+import { getEntryOffer } from "@/lib/pricing";
+import {
+  BOTTOM_SHEET_BREAKPOINT,
+  PaywallMoments,
+  WaitCompare,
+  OfferCard,
+  BottomSheet,
+} from "@/components/Paywall";
 
 type Ratio = "1024x1024" | "1024x1792" | "1792x1024";
 
@@ -15,6 +24,12 @@ const GENERATE_URL = "/api/generate";
 const POLL_MS = 2500;
 const PROGRESS_MAX_MS = 90_000;
 
+const OFFER = getEntryOffer();
+const OFFER_HREF = OFFER.href;
+const OFFER_ID = OFFER.id;
+const OFFER_BUTTON = OFFER.button;
+const OFFER_TERMS = OFFER.terms;
+
 export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPrompt?: string }) {
   const [prompt, setPrompt] = useState(initialPrompt);
   const [ratio, setRatio] = useState<Ratio>("1024x1024");
@@ -23,9 +38,12 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
   const [shareCopied, setShareCopied] = useState(false);
   const [showExample, setShowExample] = useState(false);
   const [waitDismissed, setWaitDismissed] = useState(false);
+  const [resultSheetDismissed, setResultSheetDismissed] = useState(false);
+  const [sheetReady, setSheetReady] = useState(false);
 
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
+  const jobRef = useRef<{ id: string; prompt: string; ratio: Ratio } | null>(null);
 
   const trimmed = prompt.trim();
   const ready = trimmed.length >= 2 && trimmed.length <= 2000;
@@ -39,6 +57,12 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
   }, []);
 
   useEffect(() => () => clearTimer(), [clearTimer]);
+
+  // The phone sheet is chosen by the viewport it is opened in, not a class on
+  // the box: a sheet inside a hidden wrapper never opens.
+  useEffect(() => {
+    setSheetReady(typeof window !== "undefined" && window.matchMedia(BOTTOM_SHEET_BREAKPOINT).matches);
+  }, []);
 
   const poll = useCallback(
     (id: string, startedAt: number, offerShown: boolean) => {
@@ -64,8 +88,8 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
               kind: "done",
               url: data.image_url,
               id,
-              prompt: trimmed,
-              ratio,
+              prompt: jobRef.current?.prompt ?? trimmed,
+              ratio: jobRef.current?.ratio ?? ratio,
               remaining: typeof data.remaining === "number" ? data.remaining : null,
             });
             if (typeof data.remaining === "number") setRemaining(data.remaining);
@@ -84,8 +108,11 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
     if (!ready || working) return;
     const id = `j_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
     const startedAt = Date.now();
+    jobRef.current = { id, prompt: trimmed, ratio };
     setWaitDismissed(false);
+    setResultSheetDismissed(false);
     setState({ kind: "working", id, startedAt, offerShown: false });
+    track("task_start", { props: { operation: "prompt-image-generation", ratio } });
     try {
       const res = await fetch(GENERATE_URL, {
         method: "POST",
@@ -110,6 +137,7 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
               : code === "rate_limited"
                 ? t.errors.rateLimit
                 : t.errors.generic);
+        track("task_error", { props: { operation: "prompt-image-generation", error_code: code ?? "error" } });
         setState({ kind: "error", message });
         return;
       }
@@ -124,10 +152,12 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
           remaining: typeof data.remaining === "number" ? data.remaining : null,
         });
         if (typeof data.remaining === "number") setRemaining(data.remaining);
+        track("task_complete", { props: { operation: "prompt-image-generation" } });
         return;
       }
       poll(jobId, startedAt, false);
     } catch {
+      track("task_error", { props: { operation: "prompt-image-generation", error_code: "network" } });
       setState({ kind: "error", message: t.errors.network });
     }
   }, [poll, ready, ratio, t.errors, trimmed, working]);
@@ -166,10 +196,6 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
   const progress =
     state.kind === "working" ? Math.min(95, Math.round((elapsed * 100) / (PROGRESS_MAX_MS / 1000))) : 0;
 
-  // The wait is soft: one light line under the progress, shown from the start
-  // of the wait on the first free run, dismissible, never a modal.
-  const waitOfferVisible = state.kind === "working" && !waitDismissed;
-
   const ratioOptions: { value: Ratio; label: string }[] = [
     { value: "1024x1024", label: t.tool.ratios.square },
     { value: "1024x1792", label: t.tool.ratios.portrait },
@@ -179,8 +205,54 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
   const examplePrompt =
     "A sunlit kitchen counter at noon, a ceramic bowl of lemons, 35mm photograph, soft shadows, no text";
 
+  // The soft offer at the wait: the kit's light line under the progress, on
+  // the first free run too, with this job's own wait estimate beside the paid
+  // path's. It renders nothing while either number is unknown.
+  const waitCompare =
+    state.kind === "working"
+      ? {
+          freeSeconds: 15,
+          paidSeconds: 3,
+          href: OFFER_HREF,
+          id: OFFER_ID,
+          button: OFFER_BUTTON,
+          terms: OFFER_TERMS,
+          dismissLabel: t.paywall.waitDismiss,
+          variant: "wait" as const,
+          moment: "wait" as const,
+          experiment: { id: "zimage-entry-offer" },
+        }
+      : null;
+
+  // The strong offer after the result: the free plan's real limit beside what
+  // the entry plan adds, at the export control.
+  const resultOffer =
+    state.kind === "done"
+      ? {
+          title: t.paywall.offerTitle,
+          bullets: t.paywall.offerBullets,
+          href: OFFER_HREF,
+          id: OFFER_ID,
+          button: OFFER_BUTTON,
+          terms: OFFER_TERMS,
+          variant: "result" as const,
+          moment: "result" as const,
+          experiment: { id: "zimage-entry-offer" },
+        }
+      : null;
+
+  const sheet = resultSheetDismissed ? null : resultOffer;
+
   return (
-    <div className="tool" id="tool" data-capability="prompt-image-generation" data-operation="prompt-image-generation">
+    <div
+      className="tool"
+      id="tool"
+      data-capability="prompt-image-generation"
+      data-operation="prompt-image-generation"
+      data-state={status}
+      data-error={code ? code : undefined}
+      data-task-reason={code ? code : undefined}
+    >
       <div className="tool__panel">
         <label className="tool__label" htmlFor="z-prompt">
           {t.tool.promptLabel}
@@ -282,20 +354,7 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
             <p className="tool__working-line">
               {elapsed}s — {t.paywall.waitLine}
             </p>
-            {waitOfferVisible && (
-              <div className="tool__wait-offer">
-                <a className="tool__wait-link" href="/pricing/">
-                  {t.paywall.waitLink}
-                </a>
-                <button
-                  type="button"
-                  className="tool__wait-dismiss"
-                  onClick={() => setWaitDismissed(true)}
-                >
-                  {t.paywall.waitDismiss}
-                </button>
-              </div>
-            )}
+            <WaitCompare {...waitCompare} />
           </div>
         )}
 
@@ -332,9 +391,23 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
                 {shareCopied ? t.tool.shareCopied : t.tool.share}
               </button>
             </div>
+            <OfferCard {...resultOffer} onDismiss={() => setResultSheetDismissed(true)} />
           </figure>
         )}
+
+        {/* Phone: the same one offer as a bottom sheet under the download. */}
+        {sheet && sheetReady ? (
+          <BottomSheet keepClear=".tool__result-actions">
+            <OfferCard
+              {...sheet}
+              variant="bottom-sheet"
+              onDismiss={() => setResultSheetDismissed(true)}
+            />
+          </BottomSheet>
+        ) : null}
       </div>
+
+      <PaywallMoments />
     </div>
   );
 }

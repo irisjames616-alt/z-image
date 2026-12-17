@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "Generate your image",
-      "body": "Type the picture you want and press Generate. The result appears below with a download button. The free tool runs on your own device, takes a minute on most machines and needs no account. You can [read the step-by-step guide](/guides/how-to-prompt-z-image/) while it works."
+      "body": "Type the picture you want and press Generate. The result appears below with a download button. The free tool runs on your own device, takes a minute on most machines and needs no account. You can [read the step-by-step guide](/#prompt) while it works."
     },
     {
       "id": "about",
@@ -29,7 +29,7 @@
     {
       "id": "examples",
       "title": "What people ask Z Image for",
-      "body": "Z Image handles prompts that name a subject, a material and a place. The words below are what a typical request looks like, and the [prompting guide](/guides/how-to-prompt-z-image/) explains why this order works.",
+      "body": "Z Image handles prompts that name a subject, a material and a place. The words below are what a typical request looks like, and the [prompting guide](/#prompt) explains why this order works.",
       "items": [
         {
           "title": "Product on a counter",
@@ -69,11 +69,11 @@
     },
     {
       "question": "How do I write a good prompt?",
-      "answer": "Name the subject, then the material and the place, then any words that should appear in the picture. The [prompting guide](/guides/how-to-prompt-z-image/) walks through worked examples."
+      "answer": "Name the subject, then the material and the place, then any words that should appear in the picture. The [prompting guide](/#prompt) walks through worked examples."
     },
     {
       "question": "What if the first result misses what I asked for?",
-      "answer": "Edit the wording and generate again; the free tool counts nothing, so re-runs are free. The [prompting guide](/guides/how-to-prompt-z-image/) shows which changes move a picture closest to your description."
+      "answer": "Edit the wording and generate again; the free tool counts nothing, so re-runs are free. The [prompting guide](/#prompt) shows which changes move a picture closest to your description."
     },
     {
       "question": "Are the paid images bigger?",
