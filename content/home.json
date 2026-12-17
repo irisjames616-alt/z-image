@@ -13,8 +13,8 @@
       "label": "See cloud plans",
       "href": "/pricing/",
       "primary": false
-    },
-        ],
+    }
+  ],
   "sections": [
     {
       "id": "tool",

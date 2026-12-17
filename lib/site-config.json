@@ -555,7 +555,7 @@
   }
 ],
   "runtimeRequirements": {"requiresCapability":false,"requiredCapabilityOperations":[],"requiresAuth":true,"requiresBilling":false},
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
   "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
   "demandSelectionHash": "e1b1e4459a76e0991819152aaed30612af5521ae65469019562ad6c37afc7d04",

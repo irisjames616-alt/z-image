@@ -1,21 +1,20 @@
 /* The image generation route.
 
    The engine is a model behind an API key the owner adds in Studio (ZIMAGE_API_KEY on the Worker).
-   The contract names the host this site's plan chose, so the Worker calls that host and nothing
-   else: no free or keyless service stands in for it. When the key is not there yet the route
-   answers 503 and the tool shows its not-connected state — the feature stays wired to turn on by
-   itself the moment the key arrives. */
+   The contract names the host this site's plan chose — Replicate, api.replicate.com — so the
+   Worker calls that host and nothing else: no free or keyless service stands in for it. When the
+   key is not there yet the route answers 503 and the tool shows its not-connected state — the
+   feature stays wired to turn on by itself the moment the key arrives. */
 
 import { json } from "./http.mjs";
 import { consumeQuota, quotaFor } from "./quota.mjs";
 
-/* Alibaba Cloud Model Studio (the plan's Z-Image Turbo provider) in its
-   OpenAI-compatible mode: POST /v1/images/generations, response in the
-   OpenAI shape. ZIMAGE_BASE_URL overrides the host for testing only; the
-   default is the host the plan approved. */
+/* Replicate's prediction API (https://replicate.com/docs/reference/http/create-prediction):
+   POST /v1/predictions starts a job, GET /v1/predictions/:id reads it. ZIMAGE_BASE_URL
+   overrides the host for testing only; the default is the host the plan approved. */
 const API_HOST =
   (typeof process !== "undefined" && process.env?.ZIMAGE_BASE_URL) ||
-  "https://dashscope.aliyuncs.com/compatible-mode/v1";
+  "https://api.replicate.com";
 const MODEL = "z-image-turbo";
 const SIZE_BY_RATIO = { square: "1024x1024", portrait: "1024x1536", landscape: "1536x1024" };
 const RATIOS = new Set(Object.keys(SIZE_BY_RATIO));
@@ -29,7 +28,7 @@ function readRequest(body) {
   const raw = body.size ?? body.aspect_ratio ?? body.ratio ?? "square";
   const ratio =
     SIZE_BY_SHAPE[String(raw)] ||
-    (RATIOS.has(String(raw)) ? String(raw) : "square");
+    (RATIOS.has(String(raw)) ? String(raw)) : "square");
   const email = body.email ? String(body.email).trim().toLowerCase() : null;
   return { prompt, ratio, email };
 }
@@ -52,25 +51,66 @@ function remember(id, patch) {
   return next;
 }
 
+function replicateHeaders(env) {
+  return {
+    Authorization: `Bearer ${env.ZIMAGE_API_KEY}`,
+    "Content-Type": "application/json",
+  };
+}
+
+function firstOutputUrl(data) {
+  const out = data?.output;
+  if (typeof out === "string") return out;
+  if (Array.isArray(out)) {
+    const first = out.find((u) => typeof u === "string" && u);
+    if (first) return first;
+  }
+  return null;
+}
+
+/* Start one prediction and wait for it to finish (the model renders in a few seconds). */
 async function generateOne(env, { prompt, ratio }) {
-  const res = await fetch(`${API_HOST}/images/generations`, {
+  const start = await fetch(`${API_HOST}/v1/predictions`, {
     method: "POST",
-    headers: {
-      Authorization: `Bearer ${env.ZIMAGE_API_KEY}`,
-      "content-type": "application/json",
-    },
-    body: JSON.stringify({ model: MODEL, prompt, size: SIZE_BY_RATIO[ratio], n: 1 }),
+    headers: replicateHeaders(env),
+    body: JSON.stringify({ model: MODEL, input: { prompt, aspect_ratio: SIZE_BY_RATIO[ratio] } }),
   });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    const message = data.error?.message || `upstream_${res.status}`;
-    if (res.status === 429) return { error: "usage_exhausted", message, status: 429 };
+  const created = await start.json().catch(() => ({}));
+  if (!start.ok) {
+    const message = created?.detail || `upstream_${start.status}`;
+    if (start.status === 401) return { error: "upstream_error", message, status: 502 };
+    if (start.status === 429) return { error: "usage_exhausted", message, status: 429 };
+    if (start.status === 404) return { error: "upstream_error", message, status: 502 };
     return { error: "upstream_error", message, status: 502 };
   }
-  const b64 = data.data?.[0]?.b64_json;
-  const remote = data.data?.[0]?.url;
-  if (!b64 && !remote) return { error: "upstream_empty", message: "The provider returned no image.", status: 502 };
-  return { url: b64 ? `data:image/png;base64,${b64}` : remote };
+  const id = String(created.id || "");
+  if (!id) return { error: "upstream_empty", message: "The provider returned no job.", status: 502 };
+
+  /* Poll until it settles; the caller's AbortController bounds the whole wait. */
+  const deadline = Date.now() + 55_000;
+  let prediction = created;
+  while (Date.now() < deadline) {
+    if (["succeeded", "failed", "canceled"].includes(prediction.status)) break;
+    await new Promise((r) => setTimeout(r, 900));
+    const poll = await fetch(`${API_HOST}/v1/predictions/${id}`, {
+      headers: replicateHeaders(env),
+    });
+    prediction = await poll.json().catch(() => prediction);
+    if (!poll.ok && poll.status !== 404) {
+      return { error: "upstream_error", message: prediction?.detail || `upstream_${poll.status}`, status: 502 };
+    }
+  }
+
+  if (prediction.status !== "succeeded") {
+    if (prediction.status === "failed" || prediction.status === "canceled") {
+      const message = prediction?.error || "The provider could not render that prompt.";
+      return { error: "upstream_error", message, status: 502 };
+    }
+    return { error: "upstream_timeout", message: "The provider took too long.", status: 504 };
+  }
+  const url = firstOutputUrl(prediction);
+  if (!url) return { error: "upstream_empty", message: "The provider returned no image.", status: 502 };
+  return { url };
 }
 
 export async function handleGenerate(request, env) {
