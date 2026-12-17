@@ -1,37 +1,50 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/shipsite-events";
+import type { UiStrings } from "@/lib/ui-strings";
 import { getEntryOffer } from "@/lib/pricing";
 import {
   PaywallMoments,
   WaitCompare,
   OfferCard,
-  BottomSheet,
+  type PaywallOffer,
+  type OfferCardProps,
+  type WaitCompareProps,
 } from "@/components/Paywall";
 
 type Ratio = "1024x1024" | "1024x1792" | "1792x1024";
 
 type ToolState =
   | { kind: "idle" }
-  | { kind: "working"; id: string; startedAt: number; offerShown: boolean }
+  | { kind: "working"; id: string; startedAt: number }
   | { kind: "done"; url: string; id: string; prompt: string; ratio: Ratio; remaining: number | null }
-  | { kind: "error"; message: string };
+  | { kind: "error"; message: string; code: string };
 
 const GENERATE_URL = "/api/generate";
 const POLL_MS = 2500;
 const PROGRESS_MAX_MS = 90_000;
 
+/** The contract's measured wait for a free run (15s) and on the entry plan (3s). */
+const FREE_SECONDS = 15;
+const PAID_SECONDS = 3;
+
 const OFFER = getEntryOffer();
+const OFFER_ID = OFFER?.id ?? "";
+const OFFER_HREF = OFFER?.href ?? "/pricing/";
+const OFFER_BUTTON = OFFER?.button ?? "";
+const OFFER_TERMS = OFFER?.terms ?? "";
 
 export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPrompt?: string }) {
   const [prompt, setPrompt] = useState(initialPrompt);
   const [ratio, setRatio] = useState<Ratio>("1024x1024");
   const [state, setState] = useState<ToolState>({ kind: "idle" });
+  const [remaining, setRemaining] = useState<number | null>(null);
   const [shareCopied, setShareCopied] = useState(false);
+  const [waitShown, setWaitShown] = useState(false);
   const [showExample, setShowExample] = useState(false);
-  const [resultSheetDismissed, setResultSheetDismissed] = useState(false);
+  const [waitDismissed, setWaitDismissed] = useState(false);
+  const [offerDismissed, setOfferDismissed] = useState(false);
 
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
@@ -42,6 +55,7 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
   const working = state.kind === "working";
 
   const clearTimer = useCallback(() => {
+    setWaitShown(false);
     if (timerRef.current) {
       clearTimeout(timerRef.current);
       timerRef.current = null;
@@ -50,14 +64,8 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
 
   useEffect(() => () => clearTimer(), [clearTimer]);
 
-  // The phone sheet is chosen by the viewport it is opened in, not a class on
-  // the box: a sheet inside a hidden wrapper never opens.
-  useEffect(() => {
-    setSheetReady(typeof window !== "undefined" && window.matchMedia(BOTTOM_SHEET_BREAKPOINT).matches);
-  }, []);
-
   const poll = useCallback(
-    (id: string, startedAt: number, offerShown: boolean) => {
+    (id: string, startedAt: number) => {
       clearTimer();
       timerRef.current = setTimeout(async () => {
         try {
@@ -67,11 +75,20 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
           if (!res.ok) {
             if (res.status === 404) {
               // Job not visible yet — keep polling a little longer.
-              poll(id, startedAt, offerShown);
+              poll(id, startedAt);
               return;
             }
-            const body = (await res.json().catch(() => null)) as { error?: { message?: string } } | null;
-            setState({ kind: "error", message: body?.error?.message ?? t.errors.generic });
+            const body = (await res.json().catch(() => null)) as { error?: { code?: string; message?: string } } | null;
+            track("task_error", {
+              operation: "prompt-image-generation",
+              error_code: body?.error?.code ?? "error",
+              retry: true,
+            });
+            setState({
+              kind: "error",
+              message: body?.error?.message ?? t.errors.generic,
+              code: body?.error?.code ?? "error",
+            });
             return;
           }
           const data = (await res.json()) as { image_url?: string; status?: string; remaining?: number };
@@ -85,11 +102,12 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
               remaining: typeof data.remaining === "number" ? data.remaining : null,
             });
             if (typeof data.remaining === "number") setRemaining(data.remaining);
+            track("task_complete", { operation: "prompt-image-generation" });
             return;
           }
-          poll(id, startedAt, offerShown);
+          poll(id, startedAt);
         } catch {
-          poll(id, startedAt, offerShown);
+          poll(id, startedAt);
         }
       }, POLL_MS);
     },
@@ -101,9 +119,10 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
     const id = `j_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
     const startedAt = Date.now();
     jobRef.current = { id, prompt: trimmed, ratio };
-    setResultSheetDismissed(false);
-    setState({ kind: "working", id, startedAt, offerShown: false });
-    track("task_start", { props: { operation: "prompt-image-generation", ratio } });
+    setWaitDismissed(false);
+    setOfferDismissed(false);
+    setState({ kind: "working", id, startedAt });
+    track("task_start", { operation: "prompt-image-generation", ratio });
     try {
       const res = await fetch(GENERATE_URL, {
         method: "POST",
@@ -118,7 +137,7 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
         error?: { code?: string; message?: string };
       } | null;
       if (!res.ok) {
-        const code = data?.error?.code;
+        const code = data?.error?.code ?? "error";
         const message =
           data?.error?.message ??
           (code === "usage_exhausted" || code === "quota_exhausted"
@@ -128,8 +147,8 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
               : code === "rate_limited"
                 ? t.errors.rateLimit
                 : t.errors.generic);
-        track("task_error", { props: { operation: "prompt-image-generation", error_code: code ?? "error" } });
-        setState({ kind: "error", message });
+        track("task_error", { operation: "prompt-image-generation", error_code: code });
+        setState({ kind: "error", message, code });
         return;
       }
       const jobId = data?.id ?? id;
@@ -142,19 +161,20 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
           ratio,
           remaining: typeof data.remaining === "number" ? data.remaining : null,
         });
-        track("task_complete", { props: { operation: "prompt-image-generation" } });
+        if (typeof data.remaining === "number") setRemaining(data.remaining);
+        track("task_complete", { operation: "prompt-image-generation" });
         return;
       }
-      poll(jobId, startedAt, false);
+      poll(jobId, startedAt);
     } catch {
-      track("task_error", { props: { operation: "prompt-image-generation", error_code: "network" } });
-      setState({ kind: "error", message: t.errors.network });
+      track("task_error", { operation: "prompt-image-generation", error_code: "network" });
+      setState({ kind: "error", message: t.errors.network, code: "network" });
     }
   }, [poll, ready, ratio, t.errors, trimmed, working]);
 
   // Primary button: not ready shows aria-disabled + a label naming what is
   // missing, ready shows the verb, working shows progress in place.
-  const primaryLabel = !ready ? t.tool.notReady : t.tool.ready;
+  const primaryLabel = !ready ? t.tool.notReady : working ? t.tool.working : t.tool.ready;
 
   const onClickPrimary = () => {
     if (!ready) {
@@ -198,41 +218,31 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
 
   // The soft offer at the wait: the kit's light line under the progress, on
   // the first free run too, with this job's own wait estimate beside the paid
-  // path's. It renders nothing while either number is unknown.
-  const waitCompare =
-    state.kind === "working"
-      ? {
-          freeSeconds: 15,
-          paidSeconds: 3,
-          href: OFFER_HREF,
-          id: OFFER_ID,
-          button: OFFER_BUTTON,
-          terms: OFFER_TERMS,
-          dismissLabel: t.paywall.waitDismiss,
-          variant: "wait" as const,
-          moment: "wait" as const,
-          experiment: { id: "zimage-entry-offer" },
-        }
-      : null;
+  // path's. It renders nothing while either number is unknown or the paid
+  // path is not faster.
+  const waitOffer: PaywallOffer = {
+    id: OFFER_ID,
+    tierId: OFFER_ID,
+    button: OFFER_BUTTON,
+    terms: OFFER_TERMS,
+    href: OFFER_HREF,
+  };
 
-  // The strong offer after the result: the free plan's real limit beside what
-  // the entry plan adds, at the export control.
-  const resultOffer =
-    state.kind === "done"
+  // The strong offer after the result: the free plan's real limits beside what
+  // the entry plan adds, at the export control. Never both offers at once.
+  const resultOffer: OfferCardProps =
+    state.kind === "done" && !offerDismissed
       ? {
+          moment: "result",
+          offer: waitOffer,
           title: t.paywall.offerTitle,
           bullets: t.paywall.offerBullets,
-          href: OFFER_HREF,
-          id: OFFER_ID,
-          button: OFFER_BUTTON,
-          terms: OFFER_TERMS,
-          variant: "result" as const,
-          moment: "result" as const,
-          experiment: { id: "zimage-entry-offer" },
+          workaround: t.paywall.limitWorkaround,
         }
       : null;
 
-  const sheet = resultSheetDismissed ? null : resultOffer;
+  const status = state.kind === "idle" ? "idle" : state.kind;
+  const errorCode = state.kind === "error" ? state.code : "";
 
   return (
     <div
@@ -241,8 +251,8 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
       data-capability="prompt-image-generation"
       data-operation="prompt-image-generation"
       data-state={status}
-      data-error={code ? code : undefined}
-      data-task-reason={code ? code : undefined}
+      data-error={errorCode || undefined}
+      data-task-reason={errorCode || undefined}
     >
       <div className="tool__panel">
         <label className="tool__label" htmlFor="z-prompt">
@@ -326,11 +336,11 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
         )}
       </div>
 
-      <div className="tool__result" data-state={state.kind === "done" ? "done" : state.kind}>
+      <div className="tool__result" data-state={status}>
         {state.kind === "idle" && <p className="tool__placeholder">{t.tool.noResult}</p>}
 
         {state.kind === "working" && (
-          <div className="tool__working">
+          <div className="tool__working" data-state="working">
             <p className="tool__working-title">{t.tool.working}</p>
             <div
               className="tool__progress"
@@ -345,12 +355,12 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
             <p className="tool__working-line">
               {elapsed}s — {t.paywall.waitLine}
             </p>
-            <WaitCompare {...waitCompare} />
+            {waitCompare ? <WaitCompare {...waitCompare} onDismiss={() => setWaitDismissed(true)} /> : null}
           </div>
         )}
 
         {state.kind === "done" && (
-          <figure className="tool__figure">
+          <figure className="tool__figure" data-state="done">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               className="tool__image"
@@ -382,22 +392,12 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
                 {shareCopied ? t.tool.shareCopied : t.tool.share}
               </button>
             </div>
-            <OfferCard {...resultOffer} onDismiss={() => setResultSheetDismissed(true)} />
+            {resultOffer ? <OfferCard {...resultOffer} onDismiss={() => setOfferDismissed(true)} /> : null}
           </figure>
         )}
-
-        {/* Phone: the same one offer as a bottom sheet under the download. */}
-        {sheet && sheetReady ? (
-          <BottomSheet keepClear=".tool__result-actions">
-            <OfferCard
-              {...sheet}
-              variant="bottom-sheet"
-              onDismiss={() => setResultSheetDismissed(true)}
-            />
-          </BottomSheet>
-        ) : null}
       </div>
 
+      <p className="tool__note">{t.tool.note}</p>
       <PaywallMoments />
     </div>
   );
