@@ -180,7 +180,13 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
     "A sunlit kitchen counter at noon, a ceramic bowl of lemons, 35mm photograph, soft shadows, no text";
 
   return (
-    <div className="tool" id="tool" data-capability="prompt-image-generation" data-operation="prompt-image-generation">
+    <div
+      className="tool"
+      id="tool"
+      data-capability="prompt-image-generation"
+      data-operation="prompt-image-generation"
+      data-state={state.kind === "done" ? "success" : state.kind}
+    >
       <div className="tool__panel">
         <label className="tool__label" htmlFor="z-prompt">
           {t.tool.promptLabel}
