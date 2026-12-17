@@ -130,7 +130,6 @@ export function PricingPage({ content }: NativeRouteProps) {
               className="billing-switch"
               role="group"
               aria-label="Billing period"
-              data-state={yearly ? "annual" : "monthly"}
             >
               <button
                 type="button"
@@ -231,7 +230,7 @@ export function PricingPage({ content }: NativeRouteProps) {
         </Section>
 
         {/* One comparison table: every tier's numbers side by side. */}
-        <Section id="comparison" title={renderCopy(content.sections[1]?.title ?? "What each plan adds")}>
+        <Section id="compare" title={renderCopy(content.sections[1]?.title ?? "What each plan adds")}>
           <div className="ss-scroll">
             <table className="compare-table">
               <thead>

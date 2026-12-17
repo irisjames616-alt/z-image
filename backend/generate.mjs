@@ -20,23 +20,15 @@ const SIZE_BY_RATIO = { square: "1024x1024", portrait: "1024x1536", landscape: "
 const RATIOS = new Set(Object.keys(SIZE_BY_RATIO));
 
 /* The same sizes a visitor can pick in the tool, by the shape of the box. */
-const SIZE_BY_SHAPE = {
-  "1024x1024": "square",
-  "1024x1536": "portrait",
-  "1536x1024": "landscape",
-};
+const SIZE_BY_SHAPE = { "1024x1024": "square", "1024x1792": "portrait", "1792x1024": "landscape" };
 
 /* The tool's fields, named the way the contract names them. */
 function readRequest(body) {
   const prompt = String(body.prompt ?? "").trim();
   const raw = body.size ?? body.aspect_ratio ?? body.ratio ?? "square";
-  // The contract's sample names the field "size"; the model's API names the
-  // same field "ratio". Accept both — an unknown value falls through to the
-  // default square rather than 400ing the visitor's request.
-  const rawSize = String(body.size ?? body.aspect_ratio ?? "square").trim();
   const ratio =
-    SIZE_BY_SHAPE[rawSize] ||
-    (RATIOS.has(rawSize) ? rawSize : "square");
+    SIZE_BY_SHAPE[String(raw)] ||
+    (RATIOS.has(String(raw)) ? String(raw) : "square");
   const email = body.email ? String(body.email).trim().toLowerCase() : null;
   return { prompt, ratio, email };
 }

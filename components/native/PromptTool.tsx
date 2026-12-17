@@ -1,39 +1,19 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { track } from "@/lib/shipsite-events";
 import type { UiStrings } from "@/lib/ui-strings";
-import { getEntryOffer } from "@/lib/pricing";
-import {
-  PaywallMoments,
-  WaitCompare,
-  OfferCard,
-  type PaywallOffer,
-  type OfferCardProps,
-  type WaitCompareProps,
-} from "@/components/Paywall";
 
 type Ratio = "1024x1024" | "1024x1792" | "1792x1024";
 
 type ToolState =
   | { kind: "idle" }
-  | { kind: "working"; id: string; startedAt: number }
+  | { kind: "working"; id: string; startedAt: number; offerShown: boolean }
   | { kind: "done"; url: string; id: string; prompt: string; ratio: Ratio; remaining: number | null }
-  | { kind: "error"; message: string; code: string };
+  | { kind: "error"; message: string };
 
 const GENERATE_URL = "/api/generate";
 const POLL_MS = 2500;
 const PROGRESS_MAX_MS = 90_000;
-
-/** The contract's measured wait for a free run (15s) and on the entry plan (3s). */
-const FREE_SECONDS = 15;
-const PAID_SECONDS = 3;
-
-const OFFER = getEntryOffer();
-const OFFER_ID = OFFER?.id ?? "";
-const OFFER_HREF = OFFER?.href ?? "/pricing/";
-const OFFER_BUTTON = OFFER?.button ?? "";
-const OFFER_TERMS = OFFER?.terms ?? "";
 
 export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPrompt?: string }) {
   const [prompt, setPrompt] = useState(initialPrompt);
@@ -41,21 +21,17 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
   const [state, setState] = useState<ToolState>({ kind: "idle" });
   const [remaining, setRemaining] = useState<number | null>(null);
   const [shareCopied, setShareCopied] = useState(false);
-  const [waitShown, setWaitShown] = useState(false);
   const [showExample, setShowExample] = useState(false);
   const [waitDismissed, setWaitDismissed] = useState(false);
-  const [offerDismissed, setOfferDismissed] = useState(false);
 
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
-  const jobRef = useRef<{ id: string; prompt: string; ratio: Ratio } | null>(null);
 
   const trimmed = prompt.trim();
   const ready = trimmed.length >= 2 && trimmed.length <= 2000;
   const working = state.kind === "working";
 
   const clearTimer = useCallback(() => {
-    setWaitShown(false);
     if (timerRef.current) {
       clearTimeout(timerRef.current);
       timerRef.current = null;
@@ -65,7 +41,7 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
   useEffect(() => () => clearTimer(), [clearTimer]);
 
   const poll = useCallback(
-    (id: string, startedAt: number) => {
+    (id: string, startedAt: number, offerShown: boolean) => {
       clearTimer();
       timerRef.current = setTimeout(async () => {
         try {
@@ -75,20 +51,11 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
           if (!res.ok) {
             if (res.status === 404) {
               // Job not visible yet — keep polling a little longer.
-              poll(id, startedAt);
+              poll(id, startedAt, offerShown);
               return;
             }
-            const body = (await res.json().catch(() => null)) as { error?: { code?: string; message?: string } } | null;
-            track("task_error", {
-              operation: "prompt-image-generation",
-              error_code: body?.error?.code ?? "error",
-              retry: true,
-            });
-            setState({
-              kind: "error",
-              message: body?.error?.message ?? t.errors.generic,
-              code: body?.error?.code ?? "error",
-            });
+            const body = (await res.json().catch(() => null)) as { error?: { message?: string } } | null;
+            setState({ kind: "error", message: body?.error?.message ?? t.errors.generic });
             return;
           }
           const data = (await res.json()) as { image_url?: string; status?: string; remaining?: number };
@@ -97,17 +64,16 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
               kind: "done",
               url: data.image_url,
               id,
-              prompt: jobRef.current?.prompt ?? trimmed,
-              ratio: jobRef.current?.ratio ?? ratio,
+              prompt: trimmed,
+              ratio,
               remaining: typeof data.remaining === "number" ? data.remaining : null,
             });
             if (typeof data.remaining === "number") setRemaining(data.remaining);
-            track("task_complete", { operation: "prompt-image-generation" });
             return;
           }
-          poll(id, startedAt);
+          poll(id, startedAt, offerShown);
         } catch {
-          poll(id, startedAt);
+          poll(id, startedAt, offerShown);
         }
       }, POLL_MS);
     },
@@ -118,11 +84,8 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
     if (!ready || working) return;
     const id = `j_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
     const startedAt = Date.now();
-    jobRef.current = { id, prompt: trimmed, ratio };
     setWaitDismissed(false);
-    setOfferDismissed(false);
-    setState({ kind: "working", id, startedAt });
-    track("task_start", { operation: "prompt-image-generation", ratio });
+    setState({ kind: "working", id, startedAt, offerShown: false });
     try {
       const res = await fetch(GENERATE_URL, {
         method: "POST",
@@ -137,7 +100,7 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
         error?: { code?: string; message?: string };
       } | null;
       if (!res.ok) {
-        const code = data?.error?.code ?? "error";
+        const code = data?.error?.code;
         const message =
           data?.error?.message ??
           (code === "usage_exhausted" || code === "quota_exhausted"
@@ -147,8 +110,7 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
               : code === "rate_limited"
                 ? t.errors.rateLimit
                 : t.errors.generic);
-        track("task_error", { operation: "prompt-image-generation", error_code: code });
-        setState({ kind: "error", message, code });
+        setState({ kind: "error", message });
         return;
       }
       const jobId = data?.id ?? id;
@@ -162,26 +124,23 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
           remaining: typeof data.remaining === "number" ? data.remaining : null,
         });
         if (typeof data.remaining === "number") setRemaining(data.remaining);
-        track("task_complete", { operation: "prompt-image-generation" });
         return;
       }
-      poll(jobId, startedAt);
+      poll(jobId, startedAt, false);
     } catch {
-      track("task_error", { operation: "prompt-image-generation", error_code: "network" });
-      setState({ kind: "error", message: t.errors.network, code: "network" });
+      setState({ kind: "error", message: t.errors.network });
     }
   }, [poll, ready, ratio, t.errors, trimmed, working]);
 
   // Primary button: not ready shows aria-disabled + a label naming what is
   // missing, ready shows the verb, working shows progress in place.
-  const primaryLabel = !ready ? t.tool.notReady : working ? t.tool.working : t.tool.ready;
+  const primaryLabel = !ready ? t.tool.notReady : t.tool.ready;
 
   const onClickPrimary = () => {
     if (!ready) {
       inputRef.current?.focus();
       return;
     }
-    if (working) return;
     void start();
   };
 
@@ -207,6 +166,10 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
   const progress =
     state.kind === "working" ? Math.min(95, Math.round((elapsed * 100) / (PROGRESS_MAX_MS / 1000))) : 0;
 
+  // The wait is soft: one light line under the progress, shown from the start
+  // of the wait on the first free run, dismissible, never a modal.
+  const waitOfferVisible = state.kind === "working" && !waitDismissed;
+
   const ratioOptions: { value: Ratio; label: string }[] = [
     { value: "1024x1024", label: t.tool.ratios.square },
     { value: "1024x1792", label: t.tool.ratios.portrait },
@@ -216,44 +179,8 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
   const examplePrompt =
     "A sunlit kitchen counter at noon, a ceramic bowl of lemons, 35mm photograph, soft shadows, no text";
 
-  // The soft offer at the wait: the kit's light line under the progress, on
-  // the first free run too, with this job's own wait estimate beside the paid
-  // path's. It renders nothing while either number is unknown or the paid
-  // path is not faster.
-  const waitOffer: PaywallOffer = {
-    id: OFFER_ID,
-    tierId: OFFER_ID,
-    button: OFFER_BUTTON,
-    terms: OFFER_TERMS,
-    href: OFFER_HREF,
-  };
-
-  // The strong offer after the result: the free plan's real limits beside what
-  // the entry plan adds, at the export control. Never both offers at once.
-  const resultOffer: OfferCardProps =
-    state.kind === "done" && !offerDismissed
-      ? {
-          moment: "result",
-          offer: waitOffer,
-          title: t.paywall.offerTitle,
-          bullets: t.paywall.offerBullets,
-          workaround: t.paywall.limitWorkaround,
-        }
-      : null;
-
-  const status = state.kind === "idle" ? "idle" : state.kind;
-  const errorCode = state.kind === "error" ? state.code : "";
-
   return (
-    <div
-      className="tool"
-      id="tool"
-      data-capability="prompt-image-generation"
-      data-operation="prompt-image-generation"
-      data-state={status}
-      data-error={errorCode || undefined}
-      data-task-reason={errorCode || undefined}
-    >
+    <div className="tool" id="tool" data-capability="prompt-image-generation" data-operation="prompt-image-generation">
       <div className="tool__panel">
         <label className="tool__label" htmlFor="z-prompt">
           {t.tool.promptLabel}
@@ -336,11 +263,11 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
         )}
       </div>
 
-      <div className="tool__result" data-state={status}>
+      <div className="tool__result" data-state={state.kind === "done" ? "done" : state.kind}>
         {state.kind === "idle" && <p className="tool__placeholder">{t.tool.noResult}</p>}
 
         {state.kind === "working" && (
-          <div className="tool__working" data-state="working">
+          <div className="tool__working">
             <p className="tool__working-title">{t.tool.working}</p>
             <div
               className="tool__progress"
@@ -355,12 +282,25 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
             <p className="tool__working-line">
               {elapsed}s — {t.paywall.waitLine}
             </p>
-            {waitCompare ? <WaitCompare {...waitCompare} onDismiss={() => setWaitDismissed(true)} /> : null}
+            {waitOfferVisible && (
+              <div className="tool__wait-offer">
+                <a className="tool__wait-link" href="/pricing/">
+                  {t.paywall.waitLink}
+                </a>
+                <button
+                  type="button"
+                  className="tool__wait-dismiss"
+                  onClick={() => setWaitDismissed(true)}
+                >
+                  {t.paywall.waitDismiss}
+                </button>
+              </div>
+            )}
           </div>
         )}
 
         {state.kind === "done" && (
-          <figure className="tool__figure" data-state="done">
+          <figure className="tool__figure">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               className="tool__image"
@@ -392,13 +332,9 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
                 {shareCopied ? t.tool.shareCopied : t.tool.share}
               </button>
             </div>
-            {resultOffer ? <OfferCard {...resultOffer} onDismiss={() => setOfferDismissed(true)} /> : null}
           </figure>
         )}
       </div>
-
-      <p className="tool__note">{t.tool.note}</p>
-      <PaywallMoments />
     </div>
   );
 }
