@@ -28,7 +28,7 @@ function readRequest(body) {
   const raw = body.size ?? body.aspect_ratio ?? body.ratio ?? "square";
   const ratio =
     SIZE_BY_SHAPE[String(raw)] ||
-    (RATIOS.has(String(raw)) ? String(raw)) : "square");
+    (RATIOS.has(String(raw)) ? String(raw) : "square");
   const email = body.email ? String(body.email).trim().toLowerCase() : null;
   return { prompt, ratio, email };
 }
