@@ -5,7 +5,6 @@ import type { UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/shipsite-events";
 import { getEntryOffer } from "@/lib/pricing";
 import {
-  BOTTOM_SHEET_BREAKPOINT,
   PaywallMoments,
   WaitCompare,
   OfferCard,
@@ -25,21 +24,14 @@ const POLL_MS = 2500;
 const PROGRESS_MAX_MS = 90_000;
 
 const OFFER = getEntryOffer();
-const OFFER_HREF = OFFER.href;
-const OFFER_ID = OFFER.id;
-const OFFER_BUTTON = OFFER.button;
-const OFFER_TERMS = OFFER.terms;
 
 export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPrompt?: string }) {
   const [prompt, setPrompt] = useState(initialPrompt);
   const [ratio, setRatio] = useState<Ratio>("1024x1024");
   const [state, setState] = useState<ToolState>({ kind: "idle" });
-  const [remaining, setRemaining] = useState<number | null>(null);
   const [shareCopied, setShareCopied] = useState(false);
   const [showExample, setShowExample] = useState(false);
-  const [waitDismissed, setWaitDismissed] = useState(false);
   const [resultSheetDismissed, setResultSheetDismissed] = useState(false);
-  const [sheetReady, setSheetReady] = useState(false);
 
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
@@ -109,7 +101,6 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
     const id = `j_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
     const startedAt = Date.now();
     jobRef.current = { id, prompt: trimmed, ratio };
-    setWaitDismissed(false);
     setResultSheetDismissed(false);
     setState({ kind: "working", id, startedAt, offerShown: false });
     track("task_start", { props: { operation: "prompt-image-generation", ratio } });
@@ -151,7 +142,6 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
           ratio,
           remaining: typeof data.remaining === "number" ? data.remaining : null,
         });
-        if (typeof data.remaining === "number") setRemaining(data.remaining);
         track("task_complete", { props: { operation: "prompt-image-generation" } });
         return;
       }
@@ -171,6 +161,7 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
       inputRef.current?.focus();
       return;
     }
+    if (working) return;
     void start();
   };
 
