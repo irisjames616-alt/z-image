@@ -1,182 +1,275 @@
 {
-  "title": "z-image pricing | Z Image Pricing - Free and Paid Plans",
-  "description": "Free on your device with no sign-in. Starter is $5 a month for 53 image generations, Pro is $12 a month for 140.",
-  "h1": "Z Image pricing - free and paid plans",
-  "heroText": "The free path runs on your own device with no sign-in and no count. The paid plans buy cloud image generations in monthly batches: Starter at $5 for 53 a month, Pro at $12 for 140 a month, each with a yearly option billed once a year.",
+  "title": "Z Image Pricing: Free Browser Tool and Paid Cloud Plans",
+  "description": "Z Image is free to use in your browser. Cloud plans start at $6.49 for your first month: 110 generations a month, with larger plans and a one-time pack.",
+  "h1": "Z Image Pricing",
+  "heroText": "The tool on this site runs free in your browser with no sign-up and no count. The plans below buy the cloud lane: your prompt runs on a server and the result comes back larger, with 4K export and batch work. Pick the size that matches how often you generate.",
   "ctas": [
     {
-      "label": "Try it free first",
+      "label": "Start generating free",
       "href": "/",
-      "primary": false
+      "primary": true
+    },
+    {
+      "label": "Buy Standard",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "standard",
+      "provider": "stripe"
+    },
+    {
+      "label": "Buy Pro",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Two paid plans, each with a monthly and a yearly price. Both buy cloud image generations; the free path stays free beside them.",
+      "body": "Three ways to pay, each with its own buyer. Every paid generation runs on a server, which is what the price covers; the browser tool stays free beside them.",
       "items": [
         {
-          "title": "Starter",
-          "body": "$5 a month for 53 image generations, or $50 a year. New customers pay $2 for the first month, then $5 a month. Buy it when a handful of images a week covers your work."
+          "title": "Free",
+          "body": "$0. The browser tool, run on your own device, with no sign-in and no count on how many images you make."
+        },
+        {
+          "title": "Standard",
+          "body": "$6.49 for your first month, then $9.90 a month, for 110 generations a month. Intro offer for new customers."
+        },
+        {
+          "title": "Standard (yearly)",
+          "body": "$99 a year, billed once, for the same 110 generations a month. Two months free against monthly billing."
         },
         {
           "title": "Pro",
-          "body": "$12 a month for 140 image generations, or $120 a year. Take it when images are part of every week's work and 53 would run out early."
+          "body": "$39 a month for 480 generations a month, for the repeat user who wants 4K export and batch output."
         },
         {
-          "title": "Free on your device",
-          "body": "No sign-in and no count. Generate on your own device whenever you want; cloud generations are the paid plans only."
+          "title": "Pro (yearly)",
+          "body": "$390 a year, billed once, for the same 480 generations a month."
+        },
+        {
+          "title": "Cloud pack",
+          "body": "$19 once for 200 generations that never expire. Buy it when a month's work does not fit a subscription."
         }
-      ],
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What each plan adds",
+      "body": "The rows below are the differences between the tiers. Everything not listed is the same on every paid plan.",
       "table": {
-        "caption": "Plan prices and allowances",
+        "caption": "Plan comparison",
         "columns": [
           "Plan",
-          "Monthly",
-          "Yearly",
-          "Image generations"
+          "Price",
+          "Generations",
+          "Billing"
         ],
         "rows": [
           {
             "cells": [
-              "Free on your device",
+              "Free",
               "$0",
-              "-",
-              "No count, runs on your device"
+              "No cloud generations",
+              "Runs on your device"
             ],
             "status": "working",
             "recordKey": "plan-free",
-            "evidenceRefs": [
-              "ev_074"
-            ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://z-image.design/"
+            "observedAt": "2026-12-17"
           },
           {
             "cells": [
-              "Starter",
-              "$5",
-              "$50",
-              "53 image generations a month"
+              "Standard",
+              "$6.49 first month, then $9.90 a month",
+              "110 a month",
+              "Monthly"
             ],
             "status": "working",
-            "recordKey": "plan-starter",
-            "evidenceRefs": [
-              "ev_095"
+            "recordKey": "plan-standard",
+            "observedAt": "2026-12-17"
+          },
+          {
+            "cells": [
+              "Standard (yearly)",
+              "$99 a year",
+              "110 a month",
+              "Yearly"
             ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://z-image.design/pricing"
+            "status": "working",
+            "recordKey": "plan-standard-yearly",
+            "observedAt": "2026-12-17"
           },
           {
             "cells": [
               "Pro",
-              "$12",
-              "$120",
-              "140 image generations a month"
+              "$39 a month",
+              "480 a month",
+              "Monthly"
             ],
             "status": "working",
             "recordKey": "plan-pro",
-            "evidenceRefs": [
-              "ev_095"
+            "observedAt": "2026-12-17"
+          },
+          {
+            "cells": [
+              "Pro (yearly)",
+              "$390 a year",
+              "480 a month",
+              "Yearly"
             ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://z-image.design/pricing"
+            "status": "working",
+            "recordKey": "plan-pro-yearly",
+            "observedAt": "2026-12-17"
+          },
+          {
+            "cells": [
+              "Cloud pack",
+              "$19 once",
+              "200, never expire",
+              "One-time"
+            ],
+            "status": "working",
+            "recordKey": "plan-pack-200",
+            "observedAt": "2026-12-17"
           }
-        ]
-      }
-    },
-    {
-      "id": "comparison",
-      "title": "Compare the plans",
-      "body": "The rows below are the only differences between the tiers; everything else is the same image job.",
-      "table": {
-        "caption": "What each plan adds",
-        "columns": [
-          "Feature or limit",
-          "Free on your device",
-          "Starter",
-          "Pro"
         ],
-        "rows": [
-          {
-            "cells": [
-              "Image generations a month",
-              "No count on your device",
-              "53",
-              "140"
-            ],
-            "status": "working",
-            "recordKey": "cmp-generations",
-            "evidenceRefs": [
-              "ev_074"
-            ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://z-image.design/"
-          },
-          {
-            "cells": [
-              "Billing",
-              "None",
-              "$5 a month or $50 a year",
-              "$12 a month or $120 a year"
-            ],
-            "status": "working",
-            "recordKey": "cmp-billing",
-            "evidenceRefs": [
-              "ev_095"
-            ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://z-image.design/pricing"
-          },
-          {
-            "cells": [
-              "Where it runs",
-              "Your own device, file never uploaded",
-              "Site's server",
-              "Site's server"
-            ],
-            "status": "working",
-            "recordKey": "cmp-runtime",
-            "evidenceRefs": [
-              "ev_074"
-            ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://z-image.design/"
-          }
-        ]
+        "lastCheckedAt": "2026-12-17"
       }
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Answers to what buyers ask about paying, cancelling and refunds."
-    }
-  ],
-  "faq": [
-    {
-      "question": "Is there a free plan?",
-      "answer": "Yes. Z Image generates on your own device with no sign-in and no count: write a prompt and press generate. The paid plans buy cloud generations; they do not change the free path."
-    },
-    {
-      "question": "What does Starter cost?",
-      "answer": "$5 a month for 53 image generations, or $50 a year. New customers pay $2 for the first month, then $5 a month."
-    },
-    {
-      "question": "What does Pro cost?",
-      "answer": "$12 a month for 140 image generations, or $120 a year. Take it when images are part of every week's work and 53 would run out early."
-    },
-    {
-      "question": "Is there a watermark on paid images?",
-      "answer": "No. Every result, free or paid, is full-size and watermark-free."
-    },
-    {
-      "question": "Where do paid generations run?",
-      "answer": "On the site's server. The free path runs on your own device, so nothing you write is uploaded for it."
+      "body": "What buyers ask before and after paying."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@graph": [
+      {
+        "@type": "Product",
+        "@id": "https://site.example/pricing/#product",
+        "name": "Z Image cloud plans",
+        "description": "Cloud image generations sold on Standard, Pro and a one-time Cloud pack, beside a free browser tool.",
+        "brand": {
+          "@type": "Brand",
+          "name": "Z Image"
+        },
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "The browser tool on your own device, no sign-in and no generation count."
+          },
+          {
+            "@type": "Offer",
+            "name": "Standard",
+            "price": "6.49",
+            "priceCurrency": "USD",
+            "description": "First month for new customers, then $9.90 a month for 110 generations a month."
+          },
+          {
+            "@type": "Offer",
+            "name": "Standard yearly",
+            "price": "99",
+            "priceCurrency": "USD",
+            "description": "Billed once a year for the same 110 generations a month."
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "39",
+            "priceCurrency": "USD",
+            "description": "A month for 480 generations a month."
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "390",
+            "priceCurrency": "USD",
+            "description": "Billed once a year for the same 480 generations a month."
+          },
+          {
+            "@type": "Offer",
+            "name": "Cloud pack",
+            "price": "19",
+            "priceCurrency": "USD",
+            "description": "One payment for 200 generations that never expire."
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/pricing/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does the intro offer cover?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "$6.49 buys your first month of Standard as a new customer; after that the plan is $9.90 a month for 110 generations a month. The same plan yearly is $99 a year."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel any time from your account and the plan does not renew. Generations you have already paid for stay available until the end of the period you paid for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the refund policy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refund requests go through the contact page and are handled against the terms on this site's refund policy. Say which plan and which charge you mean."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between Standard and Pro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Standard is 110 generations a month at $9.90; Pro is 480 a month at $39 with 4K export and batch output. Yearly billing of each saves two months against paying monthly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do the cloud pack's generations expire?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The 200 generations from the $19 pack never expire, so buy it when a month's work does not fit a subscription. Monthly plan generations reset each cycle."
+            }
+          }
+        ]
+      }
+    ]
   }
 }
