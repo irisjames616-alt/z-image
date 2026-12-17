@@ -1,11 +1,11 @@
 {
-  "name": "Z Image",
-  "short_name": "Z Image",
-  "description": "Generate images with Z Image online: accurate English and Chinese text, no watermark, free device tools. See plans for paid Z-Image generation.",
+  "name": "Z-Image",
+  "short_name": "Z-Image",
+  "description": "Shipsite generated site for z-image",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#141210",
-  "theme_color": "#141210",
+  "background_color": "#f5f4ec",
+  "theme_color": "#f5f4ec",
   "icons": [
     {
       "src": "/favicon.svg",

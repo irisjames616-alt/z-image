@@ -1,114 +1,70 @@
 {
-  "title": "Privacy Policy - Z Image | What Runs on Your Device",
-  "description": "Z Image's privacy policy: the free tier runs on your own device and never uploads your file; cloud generations send your prompt to our server. What is stored, what is not, your rights.",
-  "h1": "Privacy Policy - Z Image",
-  "heroText": "This page explains what Z Image collects and why. The short version: the free tier runs on your own device and never uploads your file; the paid image generations send your prompt to our server, which keeps the request and the result as described below.",
+  "title": "Z Image Privacy Policy - How Your Data Is Handled",
+  "description": "The Z Image privacy policy in plain words: free results run on your device and are never uploaded, cloud input goes to our server, and your messages reach us through the contact form.",
+  "h1": "Z Image privacy policy",
+  "heroText": "This page states what Z Image collects, what it never collects, and how you ask for a copy or a deletion.",
   "ctas": [
     {
-      "label": "Start a free generation",
-      "href": "/",
+      "label": "Ask about your data",
+      "href": "/contact/",
       "primary": true
-    },
-    {
-      "label": "See plan details",
-      "href": "/pricing/",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-runs-where",
-      "title": "What runs where",
-      "body": "Z Image has two ways to make an image, and they differ in one important respect: where the work happens and what leaves your device.",
+      "id": "what-we-collect",
+      "title": "What Z Image collects",
+      "body": "Two things reach our server: what you type into a cloud generation, and any message you send us through the form on the [contact page](/contact/). Nothing else is collected from your visit.",
       "items": [
         {
-          "title": "The free path",
-          "body": "The result is made on your own device. Your file is never uploaded to our server, which also means we cannot recover it if you close the tab."
+          "title": "Cloud input",
+          "body": "When you generate in the cloud, your prompt goes to our server to make the image. Free results never leave your device."
         },
         {
-          "title": "The paid path",
-          "body": "Each cloud image generation sends your prompt to our server. We keep the prompt and the image it produced so the result can be shown to you and re-downloaded."
+          "title": "Messages you send",
+          "body": "We keep the messages you send so we can answer them. Tell us in your message what you would like deleted."
         }
       ]
     },
     {
-      "id": "what-we-store",
-      "title": "What we store",
-      "body": "We keep what the service needs to work and nothing else. Every item below is a fact about storage on this site.",
+      "id": "what-we-never-collect",
+      "title": "What Z Image never collects",
+      "body": "The site runs no advertising trackers and builds no profile of who visits it.",
       "items": [
         {
-          "title": "Prompts and results",
-          "body": "Prompt text and the images generated from it are kept with your account so you can open them again later."
+          "title": "No browsing profile",
+          "body": "We do not track what you read or build an audience list from your visits."
         },
         {
-          "title": "Contact messages",
-          "body": "Messages sent through the contact form are kept so they can be answered, then deleted once the conversation is closed."
+          "title": "No payment details here",
+          "body": "Card details are handled by our payment provider, never stored by Z Image."
         },
         {
-          "title": "Payment records",
-          "body": "Payments are handled by our payment provider, which keeps its own billing records under its own policy."
-        },
-        {
-          "title": "What we do not store",
-          "body": "We keep no advertising profile of you, we do not sell your data, and we do not read the images you make on your own device."
+          "title": "No free-result files",
+          "body": "Files made on your device are never uploaded, so we never hold them."
         }
       ]
     },
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "Z Image uses sign-in and preference cookies only, described in full on the [cookie policy page](/cookies/). No advertising or cross-site tracking cookie is set here.",
+      "id": "your-requests",
+      "title": "Your rights over your data",
+      "body": "Ask for a copy of what we hold about you, or ask us to delete it, and we will act on the message. State which one you want in the message so we can do it in one pass.",
       "items": [
         {
-          "title": "Sign-in cookies",
-          "body": "Keep you signed in so your account and your generated images open without logging in again."
+          "title": "A copy",
+          "body": "We send you what we hold: the messages you have sent and any cloud input still kept."
         },
         {
-          "title": "Preference cookies",
-          "body": "Remember settings such as the language and size of the result so the next visit starts where you left off."
+          "title": "Deletion",
+          "body": "We delete what we hold about you and confirm it in a reply to your message."
         }
       ]
-    },
-    {
-      "id": "your-rights",
-      "title": "Your rights",
-      "body": "You can ask for a copy of everything this site holds about you, ask for it to be corrected, or ask for it to be deleted. A deletion request removes your prompts, results and contact history; payment records our provider must keep by law stay with our provider. Send any of these through the contact form and say which right you are using."
-    },
-    {
-      "id": "third-parties",
-      "title": "Other services involved",
-      "body": "Z Image works with a small number of outside services. Each receives only what it needs to do its job.",
-      "items": [
-        {
-          "title": "The payment provider",
-          "body": "Processes card payments and keeps billing records. We never see or store your card number."
-        },
-        {
-          "title": "Cloud image generation",
-          "body": "Receives your prompt text when you choose a paid generation, and returns the image."
-        },
-        {
-          "title": "Changes to this policy",
-          "body": "If what we collect changes, this page is updated and the new version takes effect from the date it carries. The date below is the version in force."
-        }
-      ]
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "The free tier never uploads a file: the image is made on your own device and stays there. Each generation on the paid tier sends your prompt text to our server; the prompt and the image it produced are kept with your account for 24 hours, so you can open and re-download the result, and are then deleted automatically. Deleting your account removes them sooner. We never read the images made on your device, and we record no file names, no file contents and no advertising profile."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy Policy - Z Image",
-    "url": "https://site.example/privacy/",
-    "description": "Z Image's privacy policy: the free tier runs on your own device and never uploads your file; cloud generations send your prompt to our server. What is stored, what is not, your rights.",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Z Image",
-      "url": "https://site.example/"
-    }
+    "name": "Z Image privacy policy",
+    "url": "https://site.example/privacy/"
   }
 }

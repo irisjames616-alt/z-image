@@ -1,72 +1,76 @@
 {
-  "title": "Refund Policy - Z Image | When a Payment Comes Back",
-  "description": "Z Image's refund policy: when a payment comes back, how long it takes and how to ask. Written plainly.",
-  "h1": "Refund Policy",
-  "heroText": "If a payment was taken in error, or a plan did not do what it promised, it comes back. This page says when, how and how long it takes.",
-  "eyebrow": "Refunds",
-  "lastCheckedAt": "2026-02-14",
-  "sections": [
+  "title": "Z Image Refund Policy - Cloud Packs and Subscriptions",
+  "description": "The Z Image refund policy: cloud packs are final, subscriptions can be cancelled any time, and a charge you do not recognise goes to us through the contact form with your order details.",
+  "h1": "Z Image refund policy",
+  "heroText": "This page states what a refund covers, how to cancel a plan, and what to send us when a charge looks wrong.",
+  "ctas": [
     {
-      "id": "when",
-      "title": "When a refund is due",
-      "body": "We refund a payment in full when it was taken in error, when a plan we sold did not work as described, or when you ask within the window below and no plan of yours has been used in the meantime. A refund returns the whole amount to the card you paid with.",
-      "items": [
-        "A payment taken twice, taken in error, or taken after you cancelled",
-        "A plan that did not work as its pricing page described",
-        "A first-time yearly plan, asked for within fourteen days and unused"
-      ]
-    },
-    {
-      "id": "not-due",
-      "title": "When it is not due",
-      "body": "We do not refund a period you have already used, a plan you simply changed your mind about after the window, or an account we closed because it broke the terms of service. If you think one of these applies to you anyway, write to us and say why: we read every message and we have refunded outside the policy when the reason was good. To see how Z-Image compares with Flux before you decide, read the [Z-Image vs Flux comparison](/z-image-vs-flux/)."
-    },
-    {
-      "id": "how",
-      "title": "How to ask",
-      "body": "Write from the contact page with the email address on the account and roughly when you paid. That is all we need; we look up the payment ourselves. You will get an answer within two business days, and a decision within five.",
-      "steps": [
-        "Open the contact page and write to us with your account email",
-        "We confirm the payment and ask if anything is unclear",
-        "The refund goes back to your card and we confirm when it is sent"
-      ]
-    },
-    {
-      "id": "how-long",
-      "title": "How long it takes",
-      "body": "We send the refund within two business days of approving it. After that the money reaches your card on the payment provider's own schedule: usually three to ten business days, depending on your bank. We cannot make your bank go faster, but we tell you the day it leaves us."
-    },
-    {
-      "id": "chargebacks",
-      "title": "If you would rather charge back",
-      "body": "You can raise the payment with your card issuer instead of writing to us. We would rather hear from you first, because a refund we send ourselves reaches you faster than a chargeback and does not put your card on a dispute list. It is your right either way and we will not block it."
+      "label": "Ask for a refund",
+      "href": "/contact/",
+      "primary": true
     }
   ],
-  "relatedLink": {
-    "id": "compare",
-    "title": "Compare Z-Image with Flux",
-    "body": "Choosing between the two models first? The [Z-Image vs Flux comparison](/z-image-vs-flux/) walks through text rendering, licensing, and how each one is paid for, so you can see which fits your project before you buy anything."
-  },
+  "sections": [
+    {
+      "id": "what-a-refund-covers",
+      "title": "What a refund covers",
+      "body": "Tell us within 14 days of a charge that you did not make, or a charge that failed while the generations were not delivered, and we refund it in full.",
+      "items": [
+        {
+          "title": "A charge you do not recognise",
+          "body": "We refund it in full once we confirm it, and we stop any further charges on the account."
+        },
+        {
+          "title": "Generations not delivered",
+          "body": "If a plan was charged and the generations never appeared, tell us the order date and we refund that charge."
+        }
+      ]
+    },
+    {
+      "id": "what-it-does-not-cover",
+      "title": "What a refund does not cover",
+      "body": "A charge you made on purpose, and generations you already used, are not refunded. The cloud pack is a one-time purchase of 200 generations at $19, and it does not expire, so there is nothing to prorate.",
+      "items": [
+        {
+          "title": "Used generations",
+          "body": "Once a plan's generations are used, that charge stands. What you made with them stays yours."
+        },
+        {
+          "title": "The cloud pack",
+          "body": "$19 once for 200 generations that never expire. It is final, because the pack never runs out."
+        }
+      ]
+    },
+    {
+      "id": "how-to-cancel",
+      "title": "How to cancel a subscription",
+      "body": "Cancelling stops the next charge. Your plan keeps working until the end of the period it already covers, so the generations you paid for stay available to the last day.",
+      "items": [
+        {
+          "title": "Where to cancel",
+          "body": "From your account, cancel the plan. The next charge does not happen."
+        },
+        {
+          "title": "What you keep",
+          "body": "Everything the plan covered until its period ends, including any generation allowance left."
+        }
+      ]
+    }
+  ],
   "faq": [
     {
-      "question": "How do I get a refund?",
-      "answer": "Write from the contact page with your account email and roughly when you paid. We confirm the payment, decide within five business days and send approved refunds back to your card."
+      "question": "How long does a refund take to reach me?",
+      "answer": "Once we confirm the charge, the refund goes back to the same payment method you paid with. The time it takes depends on your bank or card provider after that."
     },
     {
-      "question": "Can I cancel a yearly plan and get money back?",
-      "answer": "A first-time yearly plan can be refunded in full within fourteen days if you have not used it. After that, cancelling stops the renewal and the plan runs to the end of the period you paid for."
-    },
-    {
-      "question": "How long does the money take to return?",
-      "answer": "We send it within two business days of approval. Your bank then takes three to ten business days to put it back on your card."
-    },
-    {
-      "question": "What if the tool did not work for me?",
-      "answer": "Tell us what happened from the contact page. If the plan did not do what the pricing page described, that payment comes back in full."
-    },
-    {
-      "question": "Do you refund free credits?",
-      "answer": "There is no payment on the free tier, so there is nothing to refund. Free credits are granted, never sold."
+      "question": "What do I send when I ask for a refund?",
+      "answer": "Send it through the form on the contact page with the order date and what went wrong. Include the plan name so we can find the charge in one pass."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Z Image refund policy",
+    "url": "https://site.example/refund/"
+  }
 }

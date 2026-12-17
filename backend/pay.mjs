@@ -8,12 +8,12 @@
 import { getEnv, json } from "./http.mjs";
 import { createRecord, findRecordByColumn, updateRecord } from "./store.mjs";
 import { entitlementsFor, recordPurchase } from "./entitlements.mjs";
-import { entryOffer } from "./offers.mjs";
+import { entryOffer, PLANS } from "./offers.mjs";
 
-const TIER_IDS = ["free", "starter", "pro", "studio"];
+const TIER_IDS = ["free", "standard", "pro", "pack"];
 
 export function plans() {
-  return entryOffer(); /* the site's own price list, in the site's own numbers */
+  return PLANS; /* the site's own price list, in the site's own numbers */
 }
 
 function stripeEnv(env) {
@@ -73,9 +73,13 @@ async function stripeCall(env, path, body) {
   return data;
 }
 
-async function stripeProductId(env, tier, pe) {
-  const existing = await findRecordByColumn("products", "tier_id", tier.id);
-  if (existing && existing.stripe_price_id) return existing.stripe_price_id;
+async function stripePriceFor(env, tier, period, pe) {
+  /* One price per plan and period, created once and cached in the site's own catalog. The cache
+     key carries the period: a plan sells monthly and yearly at different prices, and the pack is
+     a one-time payment with no interval at all. */
+  const cacheKey = `${tier.id}:${period}`;
+  const existing = await findRecordByColumn(env, "products", "tier_id", cacheKey).catch(() => null);
+  if (existing && existing.price_id) return existing.price_id;
   const product = await stripeCall(env, "products", {
     name: tier.name,
     "metadata[shipsite_project_id]:": "",
@@ -93,34 +97,72 @@ async function stripeProductId(env, tier, pe) {
     });
     productId = created.id;
   }
-  const price = await stripeCall(env, "prices", {
+  const amount = period === "yearly" ? tier.annual?.usd : tier.monthly?.usd;
+  if (!amount) throw new Error("plan_has_no_price");
+  const body = {
     product: productId,
-    unit_amount: Math.round(tier.monthly.usd * 100),
+    unit_amount: Math.round(amount * 100),
     currency: "usd",
-    [recurringKey]: "month",
     "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
     "metadata[shipsite_tier_id]": tier.id,
-  });
-  await createRecord("products", {
-    tier_id: tier.id,
+  };
+  if (period !== "once") body.recurring = { interval: period === "yearly" ? "year" : "month" };
+  const price = await stripeCall(env, "prices", body);
+  await createRecord(env, "products", {
+    tier_id: cacheKey,
     provider: "stripe",
     product_id: productId,
     price_id: price.id,
-    amount_usd: String(tier.monthly.usd),
-    period: "month",
+    amount_usd: String(amount),
+    period,
     mode: pe.mode,
-  });
+  }).catch(() => {});
   return price.id;
 }
 
-async function stripeCheckout(env, tierId, origin) {
+async function introPromoCode(env, pe) {
+  /* Standard's first month at $6.49, as a Stripe promotion code restricted to first-time buyers,
+     so a customer who cancels cannot claim it twice. Created once, then cached in the catalog. */
+  const existing = await findRecordByColumn(env, "products", "tier_id", "standard:intro").catch(() => null);
+  if (existing && existing.price_id) return existing.price_id;
+  try {
+    await stripeCall(env, "coupons", {
+      id: "shipsite_intro_standard_2026",
+      duration: "once",
+      amount_off: "341",
+      currency: "usd",
+      name: "Standard first month",
+    }).catch(() => null);
+    const code = await stripeCall(env, "promotion_codes", {
+      coupon: "shipsite_intro_standard_2026",
+      code: "ZIMAGEINTRO",
+      restrictions: { first_time_transaction: "true" },
+    });
+    await createRecord(env, "products", {
+      tier_id: "standard:intro",
+      provider: "stripe",
+      product_id: "shipsite_intro_standard_2026",
+      price_id: code.id,
+      amount_usd: "6.49",
+      period: "intro",
+      mode: pe.mode,
+    }).catch(() => {});
+    return code.id;
+  } catch {
+    return null; /* no promo: the checkout charges the regular first month */
+  }
+}
+
+async function stripeCheckout(env, tierId, origin, period) {
   const tier = TIER_IDS.includes(tierId) ? tierId : "free";
   if (tier === "free") throw new Error("free_has_no_checkout");
   const t = plans().find((p) => p.id === tier);
+  if (!t) throw new Error("unknown_plan");
   const pe = stripeEnv(env);
-  const priceId = await stripeProductId(env, t, pe);
-  const session = await stripeCall(env, "checkout/sessions", {
-    mode: "subscription",
+  const buyPeriod = t.pack ? "once" : period === "yearly" && t.annual?.usd ? "yearly" : "monthly";
+  const priceId = await stripePriceFor(env, t, buyPeriod, pe);
+  const body = {
+    mode: t.pack ? "payment" : "subscription",
     "line_items[0][price]": priceId,
     "line_items[0][quantity]": "1",
     success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
@@ -128,7 +170,12 @@ async function stripeCheckout(env, tierId, origin) {
     "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
     "metadata[shipsite_tier_id]": tier,
     "metadata[shipsite_run_id]": env.SHIPSITE_RUN_ID || "",
-  });
+  };
+  if (t.id === "standard" && buyPeriod === "monthly") {
+    const promo = await introPromoCode(env, pe);
+    if (promo) body.discounts = [{ promotion_code: promo }];
+  }
+  const session = await stripeCall(env, "checkout/sessions", body);
   return session.url;
 }
 
@@ -151,10 +198,17 @@ async function paypalToken(env) {
   return { token: data.access_token, base };
 }
 
-async function paypalCheckout(env, tierId, origin) {
+async function paypalCheckout(env, tierId, origin, period) {
   const tier = TIER_IDS.includes(tierId) ? tierId : "free";
   if (tier === "free") throw new Error("free_has_no_checkout");
   const t = plans().find((p) => p.id === tier);
+  /* The same amount Stripe charges for the same plan and period: yearly when the contract
+     gives the tier annual billing, the pack's one-time price once, monthly otherwise. */
+  const amount = t.pack
+    ? t.monthly.usd
+    : period === "yearly" && t.annual?.usd
+      ? t.annual.usd
+      : t.monthly.usd;
   const { token, base } = await paypalToken(env);
   const res = await fetch(`${base}/v2/checkout/orders`, {
     method: "POST",
@@ -162,7 +216,7 @@ async function paypalCheckout(env, tierId, origin) {
     body: JSON.stringify({
       intent: "CAPTURE",
       purchase_units: [{
-        amount: { currency_code: "USD", value: t.monthly.usd.toFixed(2) },
+        amount: { currency_code: "USD", value: amount.toFixed(2) },
         custom_id: `${env.SHIPSITE_PROJECT_ID || ""}:${tier}`,
         description: `${t.name} — Z Image`,
       }],
@@ -188,12 +242,13 @@ export async function checkoutRedirect(request, env) {
   if (pe.mode === "none") return json({ error: "not_connected" }, 503);
   const url = new URL(request.url);
   const tier = url.searchParams.get("plan") || "free";
+  const period = url.searchParams.get("period") === "yearly" ? "yearly" : "monthly";
   if (!TIER_IDS.includes(tier) || tier === "free") return json({ error: "unknown_plan" }, 400);
   try {
     const origin = url.origin;
     const href = pe.provider === "paypal"
-      ? await paypalCheckout(env, tier, origin)
-      : await stripeCheckout(env, tier, origin);
+      ? await paypalCheckout(env, tier, origin, period)
+      : await stripeCheckout(env, tier, origin, period);
     return Response.redirect(href, 303);
   } catch (err) {
     return json({ error: "checkout_failed", detail: String(err.message || err) }, 502);

@@ -1,75 +1,184 @@
 {
-  "title": "Z Image - Free AI Image Generator, No Watermark",
-  "description": "Generate photorealistic images from one prompt with accurate English or Chinese text. Free to try on your device, full-size and watermark-free.",
-  "h1": "Z Image — Free AI Image Generator, No Watermark",
-  "heroText": "Write what you want to see. Z Image draws it at full size with the words in your prompt spelled right, and never puts a watermark on the result.",
+  "title": "Z Image - Free Z-Image AI Image Generator, No Sign-Up",
+  "description": "Z Image is a free AI image generator that runs the Z-Image model in your browser. Type a prompt, get a downloadable image, no sign-up needed.",
+  "h1": "Z-Image AI Image Generator",
+  "heroText": "Z Image is a free AI image generator that runs in your browser. Type a prompt and download the picture it draws. Nothing you upload leaves your device, no account is needed and the free tool comes with no generation count. The model behind it is open source, so trying it costs nothing. A paid cloud plan is there when you need bigger files and batch work.",
   "ctas": [
-    { "label": "Generate an image", "href": "#tool", "primary": true },
-    { "label": "See plans", "href": "/pricing/", "primary": false }
+    {
+      "label": "Generate an image",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See cloud plans",
+      "href": "/pricing/",
+      "primary": false
+    }
   ],
   "sections": [
     {
-      "id": "hero",
-      "title": "Z Image — Free AI Image Generator, No Watermark",
-      "body": "Write what you want to see. Z Image draws it at full size with the words in your prompt spelled right, and never puts a watermark on the result."
+      "id": "tool",
+      "title": "Generate your image",
+      "body": "Type the picture you want and press Generate. The result appears below with a download button. The free tool runs on your own device, takes a minute on most machines and needs no account. You can [read the step-by-step guide](/guides/how-to-prompt-z-image/) while it works."
     },
     {
-      "id": "how-it-works",
-      "title": "Three steps to your image",
-      "body": "Write the prompt, set the ratio, and generate. The result opens in the same panel at full resolution with a Download image control.",
-      "items": [
-        { "title": "Write your prompt", "body": "Describe the scene, the light, and any words that must appear, with their place in the frame." },
-        { "title": "Set the ratio", "body": "Pick square, portrait or landscape. The prompt stays exactly as you wrote it." },
-        { "title": "Generate and download", "body": "The picture opens at full resolution with a Download image control and no watermark." }
-      ]
-    },
-    {
-      "id": "what-you-get",
-      "title": "What you get in every image",
-      "body": "Two cards: what every image carries, and what the paid cloud generation adds.",
-      "items": [
-        { "title": "In every image", "body": "Full-size output with no watermark, the words of your prompt spelled right in English or Chinese, and the ratio you chose." },
-        { "title": "With a paid plan", "body": "Cloud generation, generation history kept for seven days, and priority in the queue." }
-      ]
-    },
-    {
-      "id": "limits",
-      "title": "Free and paid, side by side",
-      "body": "A four-column table comparing the free path with the paid cloud path on price, speed, resolution and watermark.",
-      "items": [
-        { "title": "Free path", "body": "Runs on your own device. Your prompt never leaves the page." },
-        { "title": "Paid path", "body": "Prompt goes to the server; result is kept for seven days so you can re-download it." }
-      ]
+      "id": "about",
+      "title": "How Z Image works",
+      "body": "Z Image is built around the Z-Image model, the open-source 6B text-to-image model released by Tongyi-MAI's Z-Image team in November 2025. The model lives on GitHub and can be downloaded, which is why this site can run it in your browser at no cost. Machine learning that runs inside a web page is documented by [ONNX Runtime's web guide](https://www.onnxruntime.ai/docs/tutorials/web/): inference happens on your device, so the file you describe is never sent anywhere. That is the free lane. The [cloud plans](/pricing/) do send your prompt to a server, and that is what their price covers. Z Image is an independent site, not the model's makers; nothing here is an official channel, and the tool answers only what you type into it. There is no promise that a particular prompt draws a particular picture: the model interprets your words, and the honest result is a first draft you can re-run with different wording."
     },
     {
       "id": "examples",
-      "title": "Examples made with Z Image",
-      "body": "A gallery of four images generated with Z Image, each captioned with the prompt that made it.",
+      "title": "What people ask Z Image for",
+      "body": "Z Image handles prompts that name a subject, a material and a place. The words below are what a typical request looks like, and the [prompting guide](/guides/how-to-prompt-z-image/) explains why this order works.",
       "items": [
-        { "title": "Kettle label", "body": "a red kettle on a white counter, label reads Fresh Roast" },
-        { "title": "Book cover", "body": "a book cover, title reads Midnight Diner, subtitle reads Midnight Diner" },
-        { "title": "Shop sign", "body": "a bookshop window at dusk, sign reads OPEN LATE" },
-        { "title": "Poster", "body": "a concert poster, headline reads NIGHT SHIFT" }
+        {
+          "title": "Product on a counter",
+          "body": "a red kettle on a white counter, label reads Fresh Roast"
+        },
+        {
+          "title": "Street at night",
+          "body": "a rainy street at night, neon signs reflected in puddles, wide shot"
+        },
+        {
+          "title": "Poster with a headline",
+          "body": "a poster reading Summer Sale, bold type, flat colours, no other text"
+        },
+        {
+          "title": "Room for a listing",
+          "body": "a sunlit living room, oak floor, one armchair by the window, no people"
+        }
       ]
-    },
-    {
-      "id": "faq",
-      "title": "Questions before you generate",
-      "body": "Five questions the page answers: watermark, text accuracy, free use, paid generation, and what happens to your prompt.",
-      "items": [
-        { "title": "Is there a watermark?", "body": "No. Every image comes out clean at full size." },
-        { "title": "Will the text in my prompt be spelled right?", "body": "Yes, in English and Chinese. Put the words in the prompt and say where they go." },
-        { "title": "Is it really free?", "body": "Yes. The free path runs on your own device with no sign-in." },
-        { "title": "What does the paid plan add?", "body": "Cloud generation, seven-day history, priority queue." },
-        { "title": "What happens to my prompt?", "body": "On the free path it never leaves your device. On the paid path the server keeps it with the image for seven days." }
-      ]
-    },
-    {
-      "id": "closing",
-      "title": "Ready to see it?",
-      "body": "One action back to the tool: Generate an image.",
-      "items": []
     }
   ],
-  "tool": "prompt-image-generation"
+  "faq": [
+    {
+      "question": "What is Z Image?",
+      "answer": "Z Image is a free AI image generator that runs the open-source Z-Image model in your browser. You type a prompt and download the picture it draws. No account, no sign-up and no generation count on the free tool."
+    },
+    {
+      "question": "Does Z Image run on my device?",
+      "answer": "Yes. The free tool draws the image on your own machine and the file stays there. The [cloud plans](/pricing/) send your prompt to the site's server instead, which is what those generations are sold for."
+    },
+    {
+      "question": "Can I use the images I make for work?",
+      "answer": "You can use your results in posts, product shots and other projects. Z Image is an independent site and is not affiliated with the Z-Image model's makers."
+    },
+    {
+      "question": "Is there a limit on the free tool?",
+      "answer": "The free tool runs on your own device with no sign-in and no count on how many images you make. The paid plans add the cloud lane: Standard is 110 generations a month, Pro is 480, and a cloud pack is 200 generations that never expire."
+    },
+    {
+      "question": "How do I write a good prompt?",
+      "answer": "Name the subject, then the material and the place, then any words that should appear in the picture. The [prompting guide](/guides/how-to-prompt-z-image/) walks through worked examples."
+    },
+    {
+      "question": "What if the first result misses what I asked for?",
+      "answer": "Edit the wording and generate again; the free tool counts nothing, so re-runs are free. The [prompting guide](/guides/how-to-prompt-z-image/) shows which changes move a picture closest to your description."
+    },
+    {
+      "question": "Are the paid images bigger?",
+      "answer": "Yes. A cloud generation comes back from a stronger cloud model with 4K export and batch of four, which is what the plans on the [pricing page](/pricing/) sell."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#software",
+        "name": "Z Image",
+        "url": "https://site.example/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "description": "A free AI image generator that runs the open-source Z-Image model in your browser and offers a downloadable result.",
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "The browser tool is free with no sign-in and no generation count."
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "Z Image",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://site.example/#website",
+        "name": "Z Image",
+        "url": "https://site.example/",
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        },
+        "description": "A free AI image generator that runs the open-source Z-Image model in your browser."
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Z Image?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Z Image is a free AI image generator that runs the open-source Z-Image model in your browser. You type a prompt and download the picture it draws. No account, no sign-up and no generation count on the free tool."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Z Image run on my device?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The free tool draws the image on your own machine and the file stays there. The cloud plans send your prompt to the site's server instead, which is what those generations are sold for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the images I make for work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can use your results in posts, product shots and other projects. Z Image is an independent site and is not affiliated with the Z-Image model's makers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a limit on the free tool?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free tool runs on your own device with no sign-in and no count on how many images you make. The paid plans add the cloud lane: Standard is 110 generations a month, Pro is 480, and a cloud pack is 200 generations that never expire."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I write a good prompt?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Name the subject, then the material and the place, then any words that should appear in the picture. The prompting guide walks through worked examples."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if the first result misses what I asked for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Edit the wording and generate again; the free tool counts nothing, so re-runs are free. The prompting guide shows which changes move a picture closest to your description."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are the paid images bigger?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. A cloud generation comes back from a stronger cloud model with 4K export and batch of four, which is what the plans on the pricing page sell."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }
