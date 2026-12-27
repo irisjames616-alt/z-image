@@ -70,8 +70,10 @@ export default function ComparePage({ route, content: pageContent }: NativeRoute
           </Section>
         ))}
 
+        {/* The copy's own "faq" section above carries this block's id, so the
+            FAQ heading keeps a page-unique one. */}
         {faq.length ? (
-          <Section id="faq" title="Questions">
+          <Section id="faq-questions" title="Questions">
             <Faq items={faq} />
           </Section>
         ) : null}

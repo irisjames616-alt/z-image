@@ -68,6 +68,8 @@
       "id": "closing",
       "title": "Ready to see it?",
       "body": "One action back to the tool: Generate an image.",
+      "lead": "One action back to the tool: Generate an image.",
+      "action": { "label": "Generate an image", "href": "#tool" },
       "items": []
     }
   ],

@@ -500,6 +500,26 @@ a {
 /* The hero draws the page's lines itself: on the feature line its words start where every other block's do
    (at 390px the 80ch measure pulled the h1 36px inside the feature edge the other four blocks share). */
 .page-hero.ss-lines > .ss-container { grid-column: feature; }
+
+/* Home hero: title, lead and tool in one block. The header sits directly on
+   it, so it opens with the page's top space instead of touching the header,
+   and the title takes the page-hero's own H1 size (the reset above leaves
+   every h1 at body size). */
+.hero-tool {
+  padding-block: var(--space-7) var(--section-gap);
+}
+.hero-tool h1 {
+  font-size: var(--step-2xl);
+}
+.hero-tool__lede {
+  margin-top: var(--space-4);
+  font-size: var(--step-md);
+  color: var(--ink-2);
+  max-width: 62ch;
+}
+.hero-tool__lede + * { margin-top: var(--space-5); }
+.hero-tool__grid,
+.hero-tool__copy { min-width: 0; }
 .table-checked { margin-top: var(--space-3); font-size: var(--step-xs); color: var(--ink-3); }
 
 /* Contact page */
