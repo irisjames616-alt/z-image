@@ -16,11 +16,16 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
       <SiteHeader config={config} content={content} />
       <main id="main">
         {/* Hero + tool on the first screen: headline, one sentence, tool */}
-        <section className="hero-tool" aria-labelledby="hero-title">
+        {/* The section takes a name of its own: labelling it with the H1 gave
+            it the same accessible name as the page's main landmark. */}
+        <section className="hero-tool" aria-label={content.h1}>
+          {/* keep the heading visible */}
           <Container>
             <div className="hero-tool__grid">
               <div className="hero-tool__copy">
-                <h1 id="hero-title">{content.h1}</h1>
+                {/* The content's "hero" Section below carries the same title id,
+                    so the title keeps a page-unique one here. */}
+                <h1 id="hero-home-title">{content.h1}</h1>
                 <p className="hero-tool__lede">{renderCopy(content.heroText)}</p>
                 <PromptTool t={t} />
               </div>
