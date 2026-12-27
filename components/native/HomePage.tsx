@@ -16,7 +16,10 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
       <SiteHeader config={config} content={content} />
       <main id="main">
         {/* Hero + tool on the first screen: headline, one sentence, tool */}
-        <section className="hero-tool" aria-labelledby="hero-home-title">
+        {/* The section takes a name of its own: labelling it with the H1 gave
+            it the same accessible name as the page's main landmark. */}
+        <section className="hero-tool" aria-label={content.h1}>
+          {/* keep the heading visible */}
           <Container>
             <div className="hero-tool__grid">
               <div className="hero-tool__copy">
