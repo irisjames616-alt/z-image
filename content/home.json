@@ -35,7 +35,7 @@
     {
       "id": "limits",
       "title": "Free and paid, side by side",
-      "body": "A four-column table comparing the free path with the paid cloud path on price, speed, resolution and watermark.",
+      "body": "A four-column table comparing the free path with the paid cloud path on price, speed, resolution and watermark. Choosing between models first? The [Z-Image vs Flux comparison](/z-image-vs-flux/) walks through text rendering, licensing, and how each one is paid for.",
       "items": [
         { "title": "Free path", "body": "Runs on your own device. Your prompt never leaves the page." },
         { "title": "Paid path", "body": "Prompt goes to the server; result is kept for seven days so you can re-download it." }

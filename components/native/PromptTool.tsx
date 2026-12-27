@@ -189,6 +189,7 @@ export function PromptTool({ t, initialPrompt = "" }: { t: UiStrings; initialPro
           id="z-prompt"
           name="prompt"
           data-input="prompt"
+          data-tool-input="prompt"
           ref={inputRef}
           className="tool__textarea"
           value={prompt}
