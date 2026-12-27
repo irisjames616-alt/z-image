@@ -105,7 +105,7 @@ export default async function apiRouter(request, env, ctx) {
   } else if (path === "/api/contact" && method === "POST") {
     const { body, bad } = await readJson(request);
     if (bad) response = json({ error: "bad_json", message: "Send the message as JSON." }, 400);
-    else response = await contactRoute(body, env);
+    else response = await contactRoute(body, env, request);
   } else if (path === "/api/events" && method === "POST") {
     const { body, bad } = await readJson(request);
     if (bad) response = json({ error: "bad_json" }, 400);
