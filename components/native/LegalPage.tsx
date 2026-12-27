@@ -2,7 +2,7 @@ import { renderCopy } from "@/lib/copy";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { Container } from "@/components/Layout";
 import { Faq } from "./Faq";
-import type { NativeRouteProps } from "./registry";
+import type { NativeRouteProps } from "./types";
 
 /**
  * A legal page (privacy, terms, cookies, refunds) is a document, not a marketing

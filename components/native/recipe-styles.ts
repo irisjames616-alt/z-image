@@ -162,8 +162,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn:active{transform:translateY(1px)}
 .btn--primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .btn--primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
-.btn--primary[aria-disabled="true"]{background:var(--surface-3);border-color:var(--line);color:var(--ink-3);cursor:not-allowed}
-.btn--primary[aria-disabled="true"]:hover{background:var(--surface-3);border-color:var(--line);color:var(--ink-3)}
+/* Before any input the primary action is filled with the accent at its resting
+   strength — never a pale wash that blends into the panel — so the one main
+   button reads as the thing to press. It just cannot run yet, so it keeps the
+   not-allowed cursor. */
+.btn--primary[aria-disabled="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);cursor:not-allowed}
+.btn--primary[aria-disabled="true"]:hover{background:var(--accent-dark);border-color:var(--accent-dark);color:var(--on-accent)}
 /* The one outline button, wherever it sits: it carries the ink of the ground
    behind it (the theme's own --ink), so its label and its rule stay readable
    on every paper the site paints. It never fills, so the accent button beside
@@ -196,13 +200,20 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tool__textarea:focus-visible{border-color:var(--accent);outline:3px solid var(--accent-soft);outline-offset:0}
 .tool__ratios{border:0;padding:0;margin:var(--space-group) 0 0}
 .tool__ratio-row{display:flex;flex-wrap:wrap;gap:8px}
-.ratio{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;background:#fffdf9;
-  border:1px solid var(--line-strong);border-radius:var(--radius-control);font-size:0.9375rem;cursor:pointer}
-.ratio:hover{border-color:var(--ink-3);background:#fff}
+.tool__ratio-row .ratio{min-height:24px;padding:0 2px;font-size:var(--type-small);color:var(--ink-2);font-weight:600}
+.tool__ratio-row .ratio:hover{color:var(--text)}
+.tool__ratio-row .ratio:has(input:checked){color:var(--ink);text-decoration-thickness:2px}
+/* A ratio choice is a quiet link, not a button: it carries no fill and no rule
+   of its own, so the accent button stays the first screen's only filled control.
+   The label the radio sits in is the whole tap target (44px); the radio shows
+   which one is chosen, and the checked label takes the accent's ink. */
+.ratio{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 4px;background:transparent;
+  border:0;border-radius:var(--radius-control);font-size:0.9375rem;color:var(--ink-2);cursor:pointer;
+  text-decoration:underline;text-underline-offset:3px}
+.ratio:hover{color:var(--text)}
 .ratio input{accent-color:var(--accent);width:16px;height:16px;margin:0}
-.ratio:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.ratio:has(input:checked){color:var(--accent-dark);font-weight:600;text-decoration-color:var(--accent)}
 .tool__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--space-group);align-items:center}
-.tool__actions .btn--primary{min-width:200px}
 .tool__example{margin-top:var(--space-related);padding:14px;background:#fffdf9;border:1px solid var(--line);
   border-radius:var(--radius-control);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .tool__example-text{font-size:0.9375rem;color:var(--ink-2);margin:0}
@@ -233,10 +244,6 @@ button,input,select,textarea{font:inherit;color:inherit}
   /* The tool's one primary action stays the page's accent-filled button even
      when it waits for a prompt: the tinted disabled rule above is for actions
      the visitor has already run, never for the button that starts the task. */
-  .tool__actions .btn--primary,
-  .tool__actions .btn--primary[aria-disabled="true"],
-  .tool__actions .btn--primary[aria-disabled="true"]:hover{
-    width:100%;background:var(--accent);border-color:var(--accent);color:var(--on-accent);cursor:pointer}
   .tool__result{min-height:220px}
 }
 

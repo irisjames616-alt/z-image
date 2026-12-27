@@ -5,7 +5,7 @@ import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 import content from "@/content/z-image-vs-flux.json";
 import { Faq } from "./Faq";
-import type { NativeRouteProps } from "./registry";
+import type { NativeRouteProps } from "./types";
 
 type SectionCopy = {
   id: string;

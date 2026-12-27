@@ -143,13 +143,6 @@ a {
 
 .btn:active { transform: translateY(1px); }
 
-.btn-primary {
-  background: var(--accent);
-  color: var(--accent-ink);
-  border-color: var(--accent);
-}
-.btn-primary:hover { background: var(--accent-2); border-color: var(--accent-2); }
-
 .btn-secondary {
   background: transparent;
   color: var(--ink);
@@ -244,6 +237,12 @@ a {
 }
 .page-hero > * {
   grid-column: feature;
+}
+/* The hero's container takes the full line the page's blocks share (the same
+   left edge as a Section's container), then its own children take the feature
+   line inside it — so the hero starts on the shared edge, never 36px in. */
+.page-hero > .ss-container {
+  grid-column: full;
 }
 .page-hero h1 {
   font-size: var(--step-2xl);

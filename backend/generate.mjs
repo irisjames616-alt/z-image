@@ -1,6 +1,6 @@
 /* The image generation route.
 
-   The engine is a model behind an API key the owner adds in Studio (ZIMAGE_API_KEY on the Worker).
+   The engine is a model behind an API key the owner adds in Studio (LLM_API_KEY on the Worker).
    The plan's backend contract names the host this site's provider runs on, so the Worker calls
    that host and nothing else: no free or keyless service stands in for it. When the key is not
    there yet the route answers 503 api_key_missing and the tool shows its not-connected state —
@@ -9,15 +9,22 @@
 import { json } from "./http.mjs";
 import { consumeQuota, quotaFor } from "./quota.mjs";
 
-/* Replicate's predictions API, the host the plan's backend contract names:
-   POST /v1/predictions starts a prediction, GET /v1/predictions/:id polls it. */
-const API_HOST = "https://api.replicate.com";
+/* The plan's backend contract names dashscope.aliyuncs.com as this site's host, and the owner
+   can point its LLM_API_BASE_URL at another compatible service. Z-Image Turbo is served over
+   DashScope's own text2image API (POST …/images/jobs, then the task query), not over the
+   OpenAI-compatible chat surface — the contract's endpoint shape. */
+const DEFAULT_HOST = "https://dashscope.aliyuncs.com";
 const MODEL = "z-image-turbo";
 const SIZE_BY_RATIO = { square: "1024x1024", portrait: "1024x1536", landscape: "1536x1024" };
 const RATIOS = new Set(Object.keys(SIZE_BY_RATIO));
 
 /* The same sizes a visitor can pick in the tool, by the shape of the box. */
 const SIZE_BY_SHAPE = { "1024x1024": "square", "1024x1792": "portrait", "1792x1024": "landscape" };
+
+function apiHost(env) {
+  const configured = env && env.LLM_API_BASE_URL ? String(env.LLM_API_BASE_URL).trim() : "";
+  return configured.replace(/\/+$/, "") || DEFAULT_HOST;
+}
 
 /* The tool's fields, named the way the contract names them. */
 function readRequest(body) {
@@ -48,97 +55,100 @@ function remember(id, patch) {
   return next;
 }
 
-/* The model's own input for a prediction: its prompt and the shape of the box. */
-function predictionInput(prompt, ratio) {
+/* The provider's own input: the prompt, the model, and the shape of the box. */
+function generationInput(prompt, ratio) {
   const [width, height] = SIZE_BY_RATIO[ratio].split("x");
   return {
-    prompt,
-    aspect_ratio: ratio,
-    width: Number(width),
-    height: Number(height),
+    model: MODEL,
+    input: {
+      prompt,
+      size: `${width}x${height}`,
+      n: 1,
+    },
   };
 }
 
-/* An image the prediction returned, in the order the model hands it over. */
-function imageFromOutput(output) {
-  if (typeof output === "string") return output;
-  if (Array.isArray(output)) return output.find((item) => typeof item === "string") || null;
-  if (output && typeof output === "object") {
-    if (typeof output.image === "string") return output.image;
-    if (Array.isArray(output.images)) return imageFromOutput(output.images);
-  }
-  return null;
+/* An image the task handed back: a URL or a base64 data URL. */
+function imageFromUrl(url) {
+  if (typeof url !== "string" || !url) return null;
+  return url;
 }
 
-async function startPrediction(env, { prompt, ratio }) {
-  const res = await fetch(`${API_HOST}/v1/predictions`, {
+/* POST the task, then follow its status until an image comes back. One round trip when the
+   provider answers straight away; otherwise the job is remembered for the tool's own poll. */
+async function generateTask(env, { prompt, ratio }) {
+  const host = apiHost(env);
+  const res = await fetch(`${host}/api/v1/services/aigc/text2image/image-synthesis`, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${env.ZIMAGE_API_KEY}`,
+      Authorization: `Bearer ${env.LLM_API_KEY}`,
       "content-type": "application/json",
+      "X-DashScope-Async": "enable",
     },
-    body: JSON.stringify({ model: MODEL, input: predictionInput(prompt, ratio) }),
+    body: JSON.stringify(generationInput(prompt, ratio)),
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    const message = data.detail || data.error || `upstream_${res.status}`;
+    const message = data?.error?.message || data?.message || data?.error || `upstream_${res.status}`;
     if (res.status === 429) return { error: "usage_exhausted", message, status: 429 };
     if (res.status === 401 || res.status === 403) {
       return { error: "api_key_missing", message: "This tool is not connected yet.", status: 503 };
     }
     return { error: "upstream_error", message, status: 502 };
   }
-  const predictionId = data.id ? String(data.id) : null;
-  if (!predictionId) return { error: "upstream_empty", message: "The provider returned no job.", status: 502 };
-  if (data.status === "succeeded") {
-    const url = imageFromOutput(data.output);
-    if (!url) return { error: "upstream_empty", message: "The provider returned no image.", status: 502 };
-    return { predictionId, url };
-  }
-  if (data.status === "failed" || data.status === "canceled") {
-    const message = data.error || "The provider could not generate that image.";
-    return { error: "provider_failed", message, status: 502 };
-  }
-  return { predictionId };
+  const taskId =
+    data?.output?.task_id ||
+    (typeof data?.output === "string" ? data.output : null) ||
+    data?.task_id ||
+    null;
+  if (!taskId) return { error: "upstream_empty", message: "The provider returned no job.", status: 502 };
+  return await awaitTask(env, taskId, { prompt, ratio });
 }
 
-/* Poll the prediction until it finishes, so the visitor's single request comes back with the image. */
-async function awaitPrediction(env, predictionId, { prompt, ratio }) {
+/* Poll the task until it finishes, so the visitor's single request comes back with the image. */
+async function awaitTask(env, taskId, { prompt, ratio }) {
+  const host = apiHost(env);
   const deadline = Date.now() + 60_000;
   let last = null;
   while (Date.now() < deadline) {
-    const res = await fetch(`${API_HOST}/v1/predictions/${encodeURIComponent(predictionId)}`, {
-      headers: { Authorization: `Bearer ${env.ZIMAGE_API_KEY}` },
-    });
+    const res = await fetch(
+      `${host}/api/v1/tasks/${encodeURIComponent(taskId)}?${new URLSearchParams({ input: JSON.stringify({ prompt, ratio }) })}`,
+      { headers: { Authorization: `Bearer ${env.LLM_API_KEY}` } },
+    );
     last = await res.json().catch(() => ({}));
     if (!res.ok) {
-      const message = last.detail || last.error || `upstream_${res.status}`;
+      const message = last?.error?.message || last?.message || last?.error || `upstream_${res.status}`;
       if (res.status === 401 || res.status === 403) {
         return { error: "api_key_missing", message: "This tool is not connected yet.", status: 503 };
       }
       if (res.status === 429) return { error: "usage_exhausted", message, status: 429 };
       return { error: "upstream_error", message, status: 502 };
     }
-    if (last.status === "succeeded") {
-      const url = imageFromOutput(last.output);
+    const status = String(last?.output?.task_status || last?.status || "").toLowerCase();
+    if (status === "SUCCEEDED".toLowerCase() || status === "succeeded" || status === "success") {
+      const output = last?.output || {};
+      const url =
+        imageFromUrl(output.image_url) ||
+        (Array.isArray(output.results) && imageFromUrl(output.results[0])) ||
+        (Array.isArray(output.image_urls) && imageFromUrl(output.image_urls[0])) ||
+        imageFromUrl(output.url);
       if (!url) return { error: "upstream_empty", message: "The provider returned no image.", status: 502 };
       return { url };
     }
-    if (last.status === "failed" || last.status === "canceled") {
-      return { error: "provider_failed", message: last.error || "The provider could not generate that image.", status: 502 };
+    if (status === "failed" || status === "canceled" || status === "cancelled") {
+      const message =
+        last?.output?.task_status_message || last?.error?.message || "The provider could not generate that image.";
+      return { error: "provider_failed", message, status: 502 };
     }
     await new Promise((resolve) => setTimeout(resolve, 1000));
   }
-  /* The prediction is still running: remember it so the tool's own poll loop can watch it. */
-  remember(predictionId, { status: "polling", prompt, ratio });
-  return { polling: predictionId, upstream: last };
+  /* The task is still running: remember it so the tool's own poll loop can watch it. */
+  remember(taskId, { status: "polling", prompt, ratio });
+  return { polling: taskId, upstream: last };
 }
 
 async function generateOne(env, { prompt, ratio }) {
-  const started = await startPrediction(env, { prompt, ratio });
-  if (started.error) return started;
-  if (started.url) return { url: started.url };
-  return await awaitPrediction(env, started.predictionId, { prompt, ratio });
+  return await generateTask(env, { prompt, ratio });
 }
 
 export async function handleGenerate(request, env) {
@@ -147,11 +157,14 @@ export async function handleGenerate(request, env) {
   /* The tool polls a job it started: GET /api/generate?id=… */
   if (request.method === "GET") {
     const id = url.searchParams.get("id") || "";
+    if (!env.LLM_API_KEY) {
+      return err("api_key_missing", "This tool is not connected yet.", 503);
+    }
     let found = id ? job(id) : null;
     if (!found) return json({ error: "not_found", message: "No such job." }, 404);
-    if (found.status === "polling" && env.ZIMAGE_API_KEY) {
-      /* The prediction outlived the request that started it: read it now. */
-      const polled = await awaitPrediction(env, found.id, {
+    if (found.status === "polling" && env.LLM_API_KEY) {
+      /* The task outlived the request that started it: read it now. */
+      const polled = await awaitTask(env, found.id, {
         prompt: found.prompt || "",
         ratio: found.ratio || "square",
       });
@@ -172,7 +185,7 @@ export async function handleGenerate(request, env) {
     return json({ status: found.status, remaining: found.remaining ?? null });
   }
 
-  if (!env.ZIMAGE_API_KEY) {
+  if (!env.LLM_API_KEY) {
     return err("api_key_missing", "This tool is not connected yet.", 503);
   }
 
@@ -197,8 +210,8 @@ export async function handleGenerate(request, env) {
   try {
     const result = await generateOne(env, { prompt, ratio });
     if (result.polling) {
-      /* The prediction is still running: the tool polls GET ?id=… and picks up the image. */
-      remember(id, { status: "polling", upstream: result.upstream?.id || null });
+      /* The task is still running: the tool polls GET ?id=… and picks up the image. */
+      remember(id, { status: "polling", upstream: result.polling });
       return json({ id, status: "processing" });
     }
     if (result.error) {
