@@ -7,7 +7,7 @@
   "lastCheckedAt": "2026-02-14",
   "sections": [
     {
-      "id": "what-we-set",
+      "id": "what-a-cookie-is",
       "title": "What this site sets",
       "body": "Cookies are small pieces of text a site asks your browser to keep. This site sets two, and both do a job you asked them to do.",
       "items": [
@@ -17,7 +17,7 @@
       ]
     },
     {
-      "id": "what-we-do-not-set",
+      "id": "cookies-we-do-not-set",
       "title": "What we do not set",
       "body": "There are no advertising cookies, no cross-site tracking cookies and no third-party analytics on this site. We do not use advertising networks or behavioural analytics scripts. Nothing here follows you to other websites."
     },
@@ -27,7 +27,7 @@
       "body": "The session cookie is what keeps you signed in between pages: without it you would sign in again on every click. The preferences cookie only stores the settings you chose in the generator, so the tool opens ready for the kind of image you usually make. Neither identifies you to anyone else."
     },
     {
-      "id": "clearing-them",
+      "id": "managing-cookies",
       "title": "Clearing them",
       "body": "You can clear either cookie from your browser's site settings at any time. Clearing the session cookie signs you out. Clearing the preferences cookie forgets your saved generator settings. Nothing else about the site stops working, and you never need a cookie to generate an image."
     },

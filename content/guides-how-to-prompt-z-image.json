@@ -64,7 +64,7 @@
         },
         {
           "title": "Steps",
-          "body": "Steps control how much refinement goes into the result. Z-Image-Turbo is built for 8-step fast inference, which is why a result arrives quickly rather than after a long wait — a prompt tuned on this tool is tuned for that budget. If you raise steps expecting a different picture, you will get a cleaner version of the same picture; changes in subject, style, and lighting come from the prompt."
+          "body": "Steps control how much refinement goes into the result. Raising steps gives you a cleaner version of the same picture; if you raise them expecting a different picture, you will be disappointed. Subject, style, and lighting changes come from the prompt."
         },
         {
           "title": "How they interact",
@@ -167,7 +167,7 @@
     },
     {
       "question": "Do more steps make a better image?",
-      "answer": "More steps refine the same picture rather than changing its content. Subject, style, and lighting changes come from the prompt; Z-Image-Turbo's 8-step fast inference is the budget this tool is tuned for, and a result arrives quickly because of it."
+      "answer": "More steps refine the same picture rather than changing its content; if you want a different picture, change the prompt instead."
     },
     {
       "question": "Can I use the images I make in client work?",
