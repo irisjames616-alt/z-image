@@ -9,12 +9,14 @@
 import { json } from "./http.mjs";
 import { consumeQuota, quotaFor } from "./quota.mjs";
 
-/* Replicate text-to-image, the host the plan's backend contract names.
-   POST /predictions starts a job; GET /predictions/{id} is polled until
-   status "succeeded", when output carries the image URL. When no key is
-   configured the route answers 503 api_key_missing before any call. See
-   https://replicate.com/docs/reference/http */
-const API_HOST = "https://api.replicate.com/v1";
+/* DashScope (Alibaba Cloud Model Studio) text-to-image, the host the plan's
+   backend contract names. A single synchronous multimodal call to
+   POST /services/aigc/multimodal-generation/generation answers with the image
+   in output.choices[0].message.content[0].image, so a job that finishes
+   synchronously returns image_url immediately. When no key is configured the
+   route answers 503 api_key_missing before any call. */
+const API_HOST = "https://dashscope.aliyuncs.com/api/v1";
+const GENERATION_PATH = "/services/aigc/multimodal-generation/generation";
 const MODEL = "z-image-turbo";
 const SIZE_BY_RATIO = { square: "1024x1024", portrait: "1024x1536", landscape: "1536x1024" };
 const RATIOS = new Set(Object.keys(SIZE_BY_RATIO));
@@ -59,19 +61,17 @@ function generationInput(prompt, ratio) {
   };
 }
 
-/* An image the prediction returned, in the order the model hands it over. */
-function imageFromOutput(output) {
-  if (typeof output === "string") return output;
-  if (Array.isArray(output)) return output.find((item) => typeof item === "string") || null;
-  if (output && typeof output === "object") {
-    if (typeof output.image === "string") return output.image;
-    if (Array.isArray(output.images)) return imageFromOutput(output.images);
-  }
-  return null;
+/* The image the synchronous generation call answered with. */
+function imageFromResponse(data) {
+  const image = data?.output?.choices?.[0]?.message?.content?.[0]?.image;
+  return typeof image === "string" && image ? image : null;
 }
 
-async function startPrediction(env, { prompt, ratio }) {
-  const res = await fetch(`${API_HOST}/predictions`, {
+/* One synchronous multimodal generation call. It answers with the image in
+   the response, so a job that completes synchronously returns image_url
+   immediately; anything else is reported the same way. */
+async function runGeneration(env, { prompt, ratio }) {
+  const res = await fetch(`${API_HOST}${GENERATION_PATH}`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${env.ZIMAGE_API_KEY}`,
@@ -81,65 +81,21 @@ async function startPrediction(env, { prompt, ratio }) {
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    const message = data.detail || data.error || `upstream_${res.status}`;
+    const message =
+      data?.error?.message || data?.code || data?.message || `upstream_${res.status}`;
     if (res.status === 429) return { error: "usage_exhausted", message, status: 429 };
     if (res.status === 401 || res.status === 403) {
       return { error: "api_key_missing", message: "This tool is not connected yet.", status: 503 };
     }
     return { error: "upstream_error", message, status: 502 };
   }
-  const predictionId = data.id ? String(data.id) : null;
-  if (!predictionId) return { error: "upstream_empty", message: "The provider returned no job.", status: 502 };
-  if (data.status === "succeeded") {
-    const url = imageFromOutput(data.output);
-    if (!url) return { error: "upstream_empty", message: "The provider returned no image.", status: 502 };
-    return { predictionId, url };
-  }
-  if (data.status === "failed" || data.status === "canceled") {
-    const message = data.error || "The provider could not generate that image.";
-    return { error: "provider_failed", message, status: 502 };
-  }
-  return { predictionId };
+  const url = imageFromResponse(data);
+  if (!url) return { error: "upstream_empty", message: "The provider returned no image.", status: 502 };
+  return { url };
 }
 
-/* Poll the prediction until it finishes, so the visitor's single request comes back with the image. */
-async function awaitPrediction(env, predictionId, { prompt, ratio }) {
-  const deadline = Date.now() + 60_000;
-  let last = null;
-  while (Date.now() < deadline) {
-    const res = await fetch(`${API_HOST}/predictions/${encodeURIComponent(predictionId)}`, {
-      headers: { Authorization: `Bearer ${env.ZIMAGE_API_KEY}` },
-    });
-    last = await res.json().catch(() => ({}));
-    if (!res.ok) {
-      const message = last.detail || last.error || `upstream_${res.status}`;
-      if (res.status === 401 || res.status === 403) {
-        return { error: "api_key_missing", message: "This tool is not connected yet.", status: 503 };
-      }
-      if (res.status === 429) return { error: "usage_exhausted", message, status: 429 };
-      return { error: "upstream_error", message, status: 502 };
-    }
-    if (last.status === "succeeded") {
-      const url = imageFromOutput(last.output);
-      if (!url) return { error: "upstream_empty", message: "The provider returned no image.", status: 502 };
-      return { url };
-    }
-    if (last.status === "failed" || last.status === "canceled") {
-      return { error: "provider_failed", message: last.error || "The provider could not generate that image.", status: 502 };
-    }
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-  }
-  /* The prediction is still running: remember it so the tool's own poll loop can watch it. */
-  remember(predictionId, { status: "polling", prompt, ratio });
-  return { polling: predictionId, upstream: last };
-}
-
-async function generateOne(env, { prompt, ratio }) {
-  const started = await startPrediction(env, { prompt, ratio });
-  if (started.error) return started;
-  if (started.url) return { url: started.url };
-  return await awaitPrediction(env, started.predictionId, { prompt, ratio });
-}
+/* The one call the contract describes: it answers synchronously with the image,
+   so the visitor's single request comes back with it — no prediction to poll. */
 
 export async function handleGenerate(request, env) {
   const url = new URL(request.url);
@@ -149,20 +105,7 @@ export async function handleGenerate(request, env) {
     const id = url.searchParams.get("id") || "";
     let found = id ? job(id) : null;
     if (!found) return json({ error: "not_found", message: "No such job." }, 404);
-    if (found.status === "polling" && env.ZIMAGE_API_KEY) {
-      /* The prediction outlived the request that started it: read it now. */
-      const polled = await awaitPrediction(env, found.id, {
-        prompt: found.prompt || "",
-        ratio: found.ratio || "square",
-      });
-      if (polled.url) {
-        found = remember(found.id, { status: "done", url: polled.url });
-      } else if (polled.error) {
-        found = remember(found.id, { status: "error", error: polled.error, message: polled.message });
-      } else {
-        found = remember(found.id, { status: "queued" });
-      }
-    }
+    /* A synchronous job is stored with its image already; polling just reads it back. */
     if (found.status === "done") {
       return json({ image_url: found.url, status: "done", remaining: found.remaining ?? null });
     }
@@ -196,11 +139,6 @@ export async function handleGenerate(request, env) {
 
   try {
     const result = await generateOne(env, { prompt, ratio });
-    if (result.polling) {
-      /* The prediction is still running: the tool polls GET ?id=… and picks up the image. */
-      remember(id, { status: "polling", upstream: result.upstream?.id || null });
-      return json({ id, status: "processing" });
-    }
     if (result.error) {
       remember(id, { status: "error", error: result.error, message: result.message });
       return err(result.error, result.message, result.status);
