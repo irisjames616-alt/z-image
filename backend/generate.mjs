@@ -9,12 +9,12 @@
 import { json } from "./http.mjs";
 import { consumeQuota, quotaFor } from "./quota.mjs";
 
-/* DashScope (Alibaba Cloud Model Studio) text-to-image, the host the plan's
-   backend contract names. Z-Image's own route is a synchronous multimodal
-   call: POST /api/v1/services/aigc/multimodal-generation/generation returns
-   output.choices[0].message.content[0].image directly, kept 24 hours.
-   See https://help.aliyun.com/zh/model-studio/z-image-api-reference */
-const API_HOST = "https://dashscope.aliyuncs.com/api/v1";
+/* Replicate text-to-image, the host the plan's backend contract names.
+   POST /predictions starts a job; GET /predictions/{id} is polled until
+   status "succeeded", when output carries the image URL. When no key is
+   configured the route answers 503 api_key_missing before any call. See
+   https://replicate.com/docs/reference/http */
+const API_HOST = "https://api.replicate.com/v1";
 const MODEL = "z-image-turbo";
 const SIZE_BY_RATIO = { square: "1024x1024", portrait: "1024x1536", landscape: "1536x1024" };
 const RATIOS = new Set(Object.keys(SIZE_BY_RATIO));
@@ -54,10 +54,8 @@ function remember(id, patch) {
 /* The model's own input: its prompt and the size of the box it draws in. */
 function generationInput(prompt, ratio) {
   return {
-    input: {
-      prompt,
-      size: SIZE_BY_RATIO[ratio],
-    },
+    prompt,
+    size: SIZE_BY_RATIO[ratio],
   };
 }
 
@@ -73,13 +71,13 @@ function imageFromOutput(output) {
 }
 
 async function startPrediction(env, { prompt, ratio }) {
-  const res = await fetch(`${API_HOST}/v1/predictions`, {
+  const res = await fetch(`${API_HOST}/predictions`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${env.ZIMAGE_API_KEY}`,
       "content-type": "application/json",
     },
-    body: JSON.stringify({ model: MODEL, input: predictionInput(prompt, ratio) }),
+    body: JSON.stringify({ model: MODEL, input: generationInput(prompt, ratio) }),
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
@@ -109,7 +107,7 @@ async function awaitPrediction(env, predictionId, { prompt, ratio }) {
   const deadline = Date.now() + 60_000;
   let last = null;
   while (Date.now() < deadline) {
-    const res = await fetch(`${API_HOST}/v1/predictions/${encodeURIComponent(predictionId)}`, {
+    const res = await fetch(`${API_HOST}/predictions/${encodeURIComponent(predictionId)}`, {
       headers: { Authorization: `Bearer ${env.ZIMAGE_API_KEY}` },
     });
     last = await res.json().catch(() => ({}));

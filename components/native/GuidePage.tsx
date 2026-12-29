@@ -46,6 +46,11 @@ function bodyOf(section: PageSection): React.ReactNode {
 
 export default function GuidePage({ content }: NativeRouteProps) {
   const guide = content as PageContent;
+  // The content file carries a section with id "faq" whose body is the intro
+  // to the FAQ; GuidePage renders the FAQ itself from guide.faq, so that
+  // section is skipped here (its title/id would otherwise appear twice) and
+  // its body is passed as the FAQ Section's lead, keeping the intro.
+  const faqIntro = guide.sections.find((section) => section.id === "faq")?.body;
   return (
     <main id="main" className="ss-page">
       <Container>
@@ -54,14 +59,16 @@ export default function GuidePage({ content }: NativeRouteProps) {
           {guide.heroText ? <p className="lead">{guide.heroText}</p> : null}
         </header>
 
-        {guide.sections.map((section) => (
-          <Section key={section.id} {...sectionProps(section)}>
-            {bodyOf(section)}
-          </Section>
-        ))}
+        {guide.sections
+          .filter((section) => section.id !== "faq")
+          .map((section) => (
+            <Section key={section.id} {...sectionProps(section)}>
+              {bodyOf(section)}
+            </Section>
+          ))}
 
         {guide.faq?.length ? (
-          <Section id="faq" title="Prompting questions">
+          <Section id="faq" title="Prompting questions" lead={faqIntro || undefined}>
             <Faq items={guide.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
           </Section>
         ) : null}
