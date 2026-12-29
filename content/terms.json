@@ -12,7 +12,7 @@
       "body": "By using Z Image you agree to these terms. If you are using the site on behalf of a company, you agree that you have the right to bind it. If you do not agree, do not use the site: the generator is free to try without an account, so nothing is hidden behind a sign-up."
     },
     {
-      "id": "using-the-generator",
+      "id": "using-the-site",
       "title": "Using the generator",
       "body": "You may use Z Image to generate images for any lawful purpose, personal or commercial. You are responsible for what you prompt: do not use the tool to produce content that is illegal, that infringes someone else's rights, or that is designed to deceive people into believing it is a photograph of a real event or a real person. We may refuse a prompt or stop an account that uses the tool this way.",
       "items": [
@@ -23,12 +23,12 @@
       ]
     },
     {
-      "id": "what-you-own",
+      "id": "who-owns-the-images",
       "title": "What you own",
       "body": "The images you generate are yours. To the extent the law allows, we claim no ownership over your prompts, your seeds or your results. You may use them commercially without credit to us and without paying royalties. Because generative models can echo styles and subjects that exist, you are the one who decides whether a particular output is safe to publish."
     },
     {
-      "id": "our-rights",
+      "id": "content-and-licenses",
       "title": "What we keep",
       "body": "Z Image, its code, its design and its name belong to us. You get a licence to use the site while these terms apply; that licence ends when your account is closed or these terms are breached. We keep the right to change the service, to add or remove features and to update these terms.",
       "items": [
@@ -53,7 +53,7 @@
       "body": "To the extent the law allows, our liability for anything arising out of the site is limited to the amount you paid us in the twelve months before the claim. We are not liable for indirect or consequential losses, for the commercial use you make of an image, or for content a third party takes issue with."
     },
     {
-      "id": "termination",
+      "id": "ending-access",
       "title": "Ending your account",
       "body": "You can delete your account at any time from settings, and everything tied to it goes with it, except billing records tax law makes us keep. We can suspend or close an account that breaks these terms; if we do for no breach of your own, we refund the unused part of the period you paid for."
     },

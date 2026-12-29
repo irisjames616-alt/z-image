@@ -9,7 +9,7 @@
   ],
   "sections": [
     {
-      "id": "how-it-works",
+      "id": "free-vs-paid",
       "title": "Three steps to your image",
       "body": "Write the prompt, set the ratio, and generate. The result opens in the same panel at full resolution with a Download image control.",
       "items": [
@@ -19,7 +19,7 @@
       ]
     },
     {
-      "id": "limits",
+      "id": "gallery",
       "title": "Free and paid, side by side",
       "body": "The free path runs on your own device with no sign-in and no count; the paid path runs on our server and keeps your result for seven days. The paid plans buy cloud image generations in monthly batches — Starter, Pro, and the details of each are on the [pricing page](/pricing/). Choosing between models first? The [Z-Image vs Flux comparison](/z-image-vs-flux/) walks through text rendering, licensing, and how each one is paid for.",
       "items": [
@@ -48,5 +48,6 @@
       "items": []
     }
   ],
+  "lastCheckedAt": "2026-02-14",
   "tool": "prompt-image-generation"
 }

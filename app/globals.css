@@ -520,6 +520,18 @@ a {
 .hero-tool__lede + * { margin-top: var(--space-5); }
 .hero-tool__grid,
 .hero-tool__copy { min-width: 0; }
+
+/* Label above its explanation: the strong runs into the span on one line otherwise. */
+.feature-list {
+  display: grid;
+  gap: var(--space-4);
+  list-style: none;
+  padding: 0;
+}
+.feature-list li {
+  display: grid;
+  gap: 4px;
+}
 .table-checked { margin-top: var(--space-3); font-size: var(--step-xs); color: var(--ink-3); }
 
 /* Contact page */

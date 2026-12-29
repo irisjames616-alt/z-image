@@ -17,7 +17,7 @@
       ]
     },
     {
-      "id": "what-to-say",
+      "id": "what-to-include",
       "title": "What to include",
       "body": "The more of these you include, the faster the answer. None of them are required, but a message with all four usually needs only one reply.",
       "items": [
@@ -33,6 +33,17 @@
       "body": "Most messages are answered within two business days, and billing questions within one. If a message arrives on a weekend it is answered on Monday. There is no phone number and no live chat: one person runs this site, and the form keeps the answer on the record so nothing is lost."
     },
     {
+      "id": "what-this-cannot-help-with",
+      "title": "What this cannot help with",
+      "body": "What this cannot help with.",
+      "items": [
+        "Legal advice. The answers here are plain-language explanations of this site's own terms, not legal advice.",
+        "Refund requests. Use the refund policy: first-time yearly plans can be refunded in full within fourteen days, and a payment taken in error comes back in full.",
+        "Lost downloads. On the free path the result exists only on your device: once you close the tab, a generation that was not downloaded is gone and cannot be recovered.",
+        "Account and billing access. One person runs this site, so the form is the only way to reach them."
+      ]
+    },
+    {
       "id": "for-bugs",
       "title": "Reporting a bug",
       "body": "A bug report that reproduces is a bug report that gets fixed. Say the prompt you used, what you expected and what happened instead, and the browser you were in. If a generation failed halfway, the time it happened helps us find it in the logs. Nothing you prompt is ever quoted back publicly.",
@@ -46,7 +57,7 @@
   "faq": [
     {
       "question": "How fast will I get a reply?",
-      "answer": "Most messages within two business days, billing questions within one. Weekend messages are answered on Monday."
+      "answer": "A generation that was not downloaded before the tab closed is gone: on the free path the result exists only on your device, and the site keeps nothing to restore it from. Weekend messages are answered on Monday."
     },
     {
       "question": "Is there a phone number?",
