@@ -1,0 +1,177 @@
+{
+  "title": "Z-Image Prompt Guide: Write Prompts That Work",
+  "description": "A Z-Image prompt guide: prompt structure examples, settings that affect the result, common mistakes, and how to iterate one change at a time.",
+  "h1": "How to Prompt Z-Image: A Practical Prompt Guide",
+  "heroText": "A good Z-Image prompt has a clear subject, a style, a lighting direction, and enough detail the model can follow without guessing. Write those four things, set the aspect ratio to match where the image will live, and iterate by changing one part of the prompt at a time. This guide shows the structure with worked examples, then hands you the generator to try it.",
+  "ctas": [
+    {
+      "label": "Try a prompt in the generator",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "answer",
+      "title": "The short answer",
+      "body": "A good Z-Image prompt is specific enough that two people reading it would expect a similar image: one clear subject, a stated style, a lighting direction, and the detail the model needs to follow — text to render, colors to use, where things sit in the frame. Vague prompts hand those decisions to the model, and it fills the gaps in ways you did not want. Start with what must be in the image, say how it should look, then say how it should be lit. The generator is on this site's home page with no sign-in, so the fastest way to learn this is to write one of the examples below and press generate. Read the result before you change anything.",
+      "items": [
+        {
+          "title": "Subject first",
+          "body": "Name the one thing the image is about: a ceramic teapot on a linen cloth, a night-market book cover, a hand-lettered shop sign. If the subject needs text in the image, quote the exact words — Z-Image targets accurate English and Chinese rendering, so give it the real string rather than a description of one."
+        },
+        {
+          "title": "Then style and lighting",
+          "body": "Style tells the model the register: product photograph, risograph poster, ink sketch. Lighting tells it the mood and direction: soft window light from the left, hard midday sun, warm lantern glow at night. These two lines do most of the work of making an image look intentional rather than assembled."
+        },
+        {
+          "title": "Then the detail it must follow",
+          "body": "Colors, composition, background, aspect-appropriate margins for copy. Add only detail you would check in the output; every extra clause is a request the model has to balance against the others."
+        }
+      ]
+    },
+    {
+      "id": "structure",
+      "title": "Three prompt structures, annotated",
+      "body": "The same job written three ways shows what each level of detail buys you. Read the annotations before you copy a version — the point is not that longer is better, but that each added line should answer a question the model would otherwise guess at.",
+      "items": [
+        {
+          "title": "Simple: subject and style",
+          "body": "\"A ceramic teapot on a linen cloth, product photograph.\" What to change: add a lighting line if the result looks flat, and add colors if the output picks a palette you did not want. Why: this is enough for the model to produce something coherent, but every unspoken choice — light, color, framing — is its call, not yours."
+        },
+        {
+          "title": "Detailed: subject, style, lighting, detail",
+          "body": "\"A matte ceramic teapot on rumpled linen cloth, product photograph, soft window light from the left, cream and sage palette, shallow depth of field, square crop, generous empty space at the top for a headline.\" What to change: cut any line the output already gets right without it, and keep the lines that describe what you would check. Why: each clause removes one guess. The empty-space line exists because the poster this teapot belongs to needs a headline later."
+        },
+        {
+          "title": "Negative-style: stating what to exclude",
+          "body": "\"A ceramic teapot on linen, product photograph, soft window light, no text, no watermark, no other objects in frame.\" What to change: keep exclusions few and concrete. Why: naming one or two things to leave out steadies a busy composition; a long list of exclusions competes with your positive description and dilutes the subject you actually want."
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "title": "Settings that interact with your prompt",
+      "body": "Aspect ratio and steps change what your prompt can ask for. Setting them well means the prompt and the settings are asking for the same image.",
+      "items": [
+        {
+          "title": "Aspect ratio",
+          "body": "Choose the ratio where the image will be used before you write the composition line, not after. A square product shot and a tall poster crop demand different framing: a prompt that promises a headline space at the top needs a shape with room for it. When the ratio changes, revisit the composition clause rather than reusing the old prompt unchanged."
+        },
+        {
+          "title": "Steps",
+          "body": "Steps control how much refinement goes into the result. Z-Image-Turbo is built for 8-step fast inference, which is why a result arrives quickly rather than after a long wait — a prompt tuned on this tool is tuned for that budget. If you raise steps expecting a different picture, you will get a cleaner version of the same picture; changes in subject, style, and lighting come from the prompt."
+        },
+        {
+          "title": "How they interact",
+          "body": "A long detailed prompt with the wrong aspect ratio produces a well-rendered image in the wrong shape, and a short prompt with generous steps produces a polished version of a guess. Fix the prompt for content, fix the ratio for placement, and let the step budget do the rest."
+        }
+      ]
+    },
+    {
+      "id": "mistakes",
+      "title": "Common mistakes and the fix for each",
+      "body": "Most weak results come from two habits: describing a mood instead of a subject, and packing several requests into one sentence. The fixes are mechanical.",
+      "items": [
+        {
+          "title": "Vague subject",
+          "body": "\"Something dreamy and aesthetic\" gives the model no anchor. Fix: name one subject and one style. If you cannot name the subject, decide what the image is for first."
+        },
+        {
+          "title": "Overloaded prompt",
+          "body": "Five subjects, three styles, and a color scheme in one run make the model average them together. Fix: one subject and one change per line of the prompt. Write each line so you can delete it and see what was lost."
+        },
+        {
+          "title": "Describing the result instead of the request",
+          "body": "\"A beautiful, high-quality, amazing image\" asks for an outcome, not an instruction. Fix: replace outcome words with observable ones — soft light, matte finish, shallow depth of field."
+        },
+        {
+          "title": "Composition that fights the ratio",
+          "body": "Asking for wide margins and a centered subject in a tall crop wastes part of the frame. Fix: re-read your composition line against the aspect ratio you selected."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example, input to checked output",
+      "body": "This is one full pass through the loop, written the way you would actually do it at the generator.",
+      "items": [
+        {
+          "title": "Input",
+          "body": "Prompt: \"A matte ceramic teapot on rumpled linen, product photograph, soft window light from the left, cream and sage palette, square crop, no text.\" Aspect ratio set to square to match the crop line."
+        },
+        {
+          "title": "Output read",
+          "body": "The teapot renders correctly but sits centered with no room for a caption, and the palette leans warm rather than cream and sage."
+        },
+        {
+          "title": "The fix, one change",
+          "body": "Change one line: replace \"centered\" framing with \"teapot in the lower third, empty space above for a headline.\" Leave the palette line alone for this pass — if it is still wrong after the composition is right, change it next."
+        },
+        {
+          "title": "Checked output",
+          "body": "The regenerated image keeps the subject, style, and lighting, and now has clear space above the teapot. The palette line is the next single change. This is the whole method: read, adjust one part, regenerate, repeat."
+        }
+      ]
+    },
+    {
+      "id": "iteration",
+      "title": "The iteration loop",
+      "body": "Prompting is a loop, not a draft you perfect before generating. Reading the output carefully is the step most people skip, and it is the step that tells you which single line to change.",
+      "items": [
+        {
+          "title": "Read the output",
+          "body": "Compare it against what your prompt asked for, clause by clause. Note what is right before you note what is wrong — those are the lines to leave untouched."
+        },
+        {
+          "title": "Adjust one part",
+          "body": "Change one line of the prompt or one setting. Two changes at once mean you cannot tell which one caused the new result."
+        },
+        {
+          "title": "Regenerate and repeat",
+          "body": "Run it again, read again, change again. After a few passes the prompt usually settles into the detailed structure above, and further changes produce smaller differences — that is when the image is close enough to use."
+        },
+        {
+          "title": "Know when to stop",
+          "body": "Stop when every line of the prompt is visible in the output and nothing you care about is missing. If you need a different subject entirely, start a new prompt rather than editing this one past recognition."
+        }
+      ]
+    },
+    {
+      "id": "try-it",
+      "title": "Try it now",
+      "body": "You have the structure: subject, style, lighting, detail, then one change at a time. The generator is on this site's home page — write one of the examples above, generate, and read the result against the prompt. If you are deciding whether this tool fits your work at all, the [Z-Image vs Flux comparison](/z-image-vs-flux/) sets out where each model leads before you invest time in prompting either one."
+    },
+    {
+      "id": "faq",
+      "title": "Prompting questions",
+      "body": "Five questions readers ask once the structure is clear."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How long should a Z-Image prompt be?",
+      "answer": "Long enough to cover subject, style, lighting, and the detail the model must follow — usually a few lines, not a paragraph. Add a line only when it answers a question the model would otherwise guess at, and cut lines the output already gets right without them."
+    },
+    {
+      "question": "Should I write my prompt in English or Chinese?",
+      "answer": "Write it in the language you are most precise in. Z-Image targets accurate English and Chinese rendering, so if the image itself must carry a headline, quote those exact words in the prompt regardless of the language of the rest of the description."
+    },
+    {
+      "question": "Why does my image ignore part of my prompt?",
+      "answer": "Usually because two requests conflict or one is buried among many. Check for a composition line that fights the aspect ratio, and reduce the prompt to one subject and one change per line, then regenerate to see which request the model follows."
+    },
+    {
+      "question": "Do more steps make a better image?",
+      "answer": "More steps refine the same picture rather than changing its content. Subject, style, and lighting changes come from the prompt; Z-Image-Turbo's 8-step fast inference is the budget this tool is tuned for, and a result arrives quickly because of it."
+    },
+    {
+      "question": "Can I use the images I make in client work?",
+      "answer": "The model's Apache-2.0 license permits commercial use, and this site has verified that claim against two sources. For what a plan covers and how payments are handled, the [refund policy](/refund/) says when a payment comes back and how to ask for one."
+    }
+  ]
+}

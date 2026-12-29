@@ -220,6 +220,17 @@
       "navLabel": "Compare with Flux",
       "lastModified": "2026-12-12",
       "canonical": "/z-image-vs-flux/"
+    },
+    {
+      "path": "/guides/how-to-prompt-z-image/",
+      "contentKey": "guides-how-to-prompt-z-image",
+      "role": "guide",
+      "title": "Z-Image Prompt Guide: Write Prompts That Work",
+      "description": "A Z-Image prompt guide: prompt structure examples, settings that affect the result, common mistakes, and how to iterate one change at a time.",
+      "index": true,
+      "navLabel": "Prompt guide",
+      "lastModified": "2026-12-29",
+      "canonical": "/guides/how-to-prompt-z-image/"
     }
   ],
   "nav": [
@@ -234,6 +245,10 @@
     {
       "label": "Compare with Flux",
       "href": "/z-image-vs-flux/"
+    },
+    {
+      "label": "Prompt guide",
+      "href": "/guides/how-to-prompt-z-image/"
     }
   ],
   "navGroups": [],
