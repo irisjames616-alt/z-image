@@ -37,6 +37,11 @@
       "body": "We send the refund within two business days of approving it. After that the money reaches your card on the payment provider's own schedule: usually three to ten business days, depending on your bank. We cannot make your bank go faster, but we tell you the day it leaves us."
     },
     {
+      "id": "reading",
+      "title": "Free first, paid later",
+      "body": "Nothing on this site needs a payment to try: the generator runs free on your own device with no sign-in and no count, so a free first look is always open. If you do decide to spend, the [prompt guide](/guides/how-to-prompt-z-image/) shows what a paid generation is asked to make — a prompt with a subject, a style, a lighting direction and the detail the model must follow — before you spend anything on one."
+    },
+    {
       "id": "chargebacks",
       "title": "If you would rather charge back",
       "body": "You can raise the payment with your card issuer instead of writing to us. We would rather hear from you first, because a refund we send ourselves reaches you faster than a chargeback and does not put your card on a dispute list. It is your right either way and we will not block it."

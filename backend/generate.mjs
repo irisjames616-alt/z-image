@@ -9,9 +9,12 @@
 import { json } from "./http.mjs";
 import { consumeQuota, quotaFor } from "./quota.mjs";
 
-/* Replicate's predictions API, the host the plan's backend contract names:
-   POST /v1/predictions starts a prediction, GET /v1/predictions/:id polls it. */
-const API_HOST = "https://api.replicate.com";
+/* DashScope (Alibaba Cloud Model Studio) text-to-image, the host the plan's
+   backend contract names. Z-Image's own route is a synchronous multimodal
+   call: POST /api/v1/services/aigc/multimodal-generation/generation returns
+   output.choices[0].message.content[0].image directly, kept 24 hours.
+   See https://help.aliyun.com/zh/model-studio/z-image-api-reference */
+const API_HOST = "https://dashscope.aliyuncs.com/api/v1";
 const MODEL = "z-image-turbo";
 const SIZE_BY_RATIO = { square: "1024x1024", portrait: "1024x1536", landscape: "1536x1024" };
 const RATIOS = new Set(Object.keys(SIZE_BY_RATIO));
@@ -48,14 +51,13 @@ function remember(id, patch) {
   return next;
 }
 
-/* The model's own input for a prediction: its prompt and the shape of the box. */
-function predictionInput(prompt, ratio) {
-  const [width, height] = SIZE_BY_RATIO[ratio].split("x");
+/* The model's own input: its prompt and the size of the box it draws in. */
+function generationInput(prompt, ratio) {
   return {
-    prompt,
-    aspect_ratio: ratio,
-    width: Number(width),
-    height: Number(height),
+    input: {
+      prompt,
+      size: SIZE_BY_RATIO[ratio],
+    },
   };
 }
 
