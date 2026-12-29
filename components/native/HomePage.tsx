@@ -57,10 +57,10 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         <Faq items={content.faq} />
 
         <Closing
-          title="Generate your first image"
+          title="Add a prompt first"
           line="Free, no watermark, no sign-in."
           action={
-            <a className="btn btn--primary" href="#main">
+            <a className="btn btn--primary" href="#tool">
               Generate an image
             </a>
           }
