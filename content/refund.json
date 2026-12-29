@@ -7,7 +7,7 @@
   "lastCheckedAt": "2026-02-14",
   "sections": [
     {
-      "id": "when",
+      "id": "when-a-refund-applies",
       "title": "When a refund is due",
       "body": "We refund a payment in full when it was taken in error, when a plan we sold did not work as described, or when you ask within the window below and no plan of yours has been used in the meantime. A refund returns the whole amount to the card you paid with.",
       "items": [
@@ -17,12 +17,12 @@
       ]
     },
     {
-      "id": "not-due",
+      "id": "what-is-not-refundable",
       "title": "When it is not due",
       "body": "We do not refund a period you have already used, a plan you simply changed your mind about after the window, or an account we closed because it broke the terms of service. If you think one of these applies to you anyway, write to us and say why: we read every message and we have refunded outside the policy when the reason was good. To see how Z-Image compares with Flux before you decide, read the [Z-Image vs Flux comparison](/z-image-vs-flux/)."
     },
     {
-      "id": "how",
+      "id": "how-to-ask",
       "title": "How to ask",
       "body": "Write from the contact page with the email address on the account and roughly when you paid. That is all we need; we look up the payment ourselves. You will get an answer within two business days, and a decision within five.",
       "steps": [
@@ -32,7 +32,7 @@
       ]
     },
     {
-      "id": "how-long",
+      "id": "after-a-refund",
       "title": "How long it takes",
       "body": "We send the refund within two business days of approving it. After that the money reaches your card on the payment provider's own schedule: usually three to ten business days, depending on your bank. We cannot make your bank go faster, but we tell you the day it leaves us."
     },

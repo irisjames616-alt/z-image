@@ -18,7 +18,7 @@
     {
       "id": "answer",
       "title": "The short answer",
-      "body": "Z-Image and Flux are both open-weight text-to-image models, and they differ where it matters to you: text rendering focus, licensing details, and how you access them. Choose Z-Image if you need accurate multi-language text rendered inside the image, a browser-based tool you can open right now with no sign-up, and results that come out with no watermark. That combination is what this site is built around: a free on-device image tool that needs no sign-in, plus a paid generation lane when you want cloud speed. If your work instead depends on an existing Flux pipeline or a specific deployment setup, Flux remains a reasonable choice, and the sections below say exactly where each one wins so you can decide with confidence."
+      "body": "What separates the two is how each serves your work. That combination is what this site is built around: a free on-device image tool that needs no sign-in, plus a paid generation lane when you want cloud speed. If your work instead depends on an existing Flux pipeline or a specific deployment setup, Flux remains a reasonable choice, and the sections below say exactly where each one wins so you can decide with confidence."
     },
     {
       "id": "where-flux-stronger",
