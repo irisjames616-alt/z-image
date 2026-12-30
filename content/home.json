@@ -36,7 +36,7 @@
         { "title": "Will the text in my prompt be spelled right?", "body": "Yes, in English and Chinese. Put the words in the prompt and say where they go." },
         { "title": "Is it really free?", "body": "Yes. The free path runs on your own device with no sign-in." },
         { "title": "What does the paid plan add?", "body": "Cloud generation, seven-day history, priority queue." },
-        { "title": "What happens to my prompt?", "body": "On the free path it never leaves your device. On the paid path the server keeps it with the image for seven days." }
+        { "title": "What happens to my prompt?", "body": "Free generations run on your own device. On the paid path the server keeps your prompt with the image for seven days." }
       ]
     },
     {
