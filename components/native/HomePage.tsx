@@ -34,12 +34,15 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         </section>
 
         {/* Proof: what the tool actually produces */}
-        {content.sections.map((section) => (
+        {content.sections.map((section) => {
+          const lead = section.body ? renderCopy(section.body) : undefined;
+          const sectionHasLink = Boolean(lead && /\[[^\]]+\]\(\/pricing\/\)/.test(section.body));
+          return (
           <Section
             key={section.id}
             id={section.id}
             title={renderCopy(section.title)}
-            lead={section.body ? renderCopy(section.body) : undefined}
+            lead={sectionHasLink ? renderSectionLead(section, lead!) : lead}
           >
             {section.items ? (
               <ul className="feature-list">

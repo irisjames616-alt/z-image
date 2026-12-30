@@ -42,8 +42,8 @@
     {
       "id": "closing",
       "title": "Ready to see it?",
-      "body": "One action back to the tool: Generate an image.",
-      "lead": "One action back to the tool: Generate an image.",
+      "body": "One action back to the tool: Generate an image. Plans are on the [pricing](/pricing/) page.",
+      "lead": "One action back to the tool: Generate an image. Plans are on the [pricing](/pricing/) page.",
       "action": { "label": "Generate an image", "href": "#tool" },
       "items": []
     }
