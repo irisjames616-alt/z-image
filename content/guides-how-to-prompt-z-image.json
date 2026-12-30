@@ -18,7 +18,7 @@
     {
       "id": "answer",
       "title": "The short answer",
-      "body": "A good Z-Image prompt is specific enough that two people reading it would expect a similar image: one clear subject, a stated style, a lighting direction, and the detail the model needs to follow — text to render, colors to use, where things sit in the frame. Vague prompts hand those decisions to the model, and it fills the gaps in ways you did not want. Start with what must be in the image, say how it should look, then say how it should be lit. The generator is on this site's home page with no sign-in, so the fastest way to learn this is to write one of the examples below and press generate. Read the result before you change anything.",
+      "body": "A good Z-Image prompt is specific enough that two people reading it would expect a similar image: one clear subject, a stated style, a lighting direction, and the detail the model needs to follow — text to render, colors to use, where things sit in the frame. Vague prompts hand those decisions to the model, and it fills the gaps in ways you did not want. Start with what must be in the image, say how it should look, then say how it should be lit. The generator is on this site's home page with no sign-in, so the fastest way to learn this is to write one of the examples below and press generate. Read the result before you change anything. New to Z-Image itself? [What Is Z Image?](/what-is-z-image/) defines the model and its two paths in one page.",
       "items": [
         {
           "title": "Subject first",

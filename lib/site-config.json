@@ -242,6 +242,17 @@
       "navLabel": "Download guide",
       "lastModified": "2026-12-30",
       "canonical": "/guides/download-z-image-image/"
+    },
+    {
+      "path": "/what-is-z-image/",
+      "contentKey": "what-is-z-image",
+      "role": "guide",
+      "title": "What Is Z Image? Definition, Uses and Limits",
+      "description": "What is Z image: a direct answer, what it can do, free and paid paths, and how it differs from Flux, with a live example on the page.",
+      "index": true,
+      "navLabel": "What is Z Image",
+      "lastModified": "2026-12-30",
+      "canonical": "/what-is-z-image/"
     }
   ],
   "nav": [
@@ -256,6 +267,10 @@
     {
       "label": "Compare with Flux",
       "href": "/z-image-vs-flux/"
+    },
+    {
+      "label": "What is Z Image",
+      "href": "/what-is-z-image/"
     },
     {
       "label": "Prompt guide",
