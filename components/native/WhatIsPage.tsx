@@ -24,7 +24,7 @@ import type { PageContent, PageSection } from "@/lib/content";
  */
 
 function sectionProps(section: PageSection): SectionProps {
-  return { id: section.id, title: section.title, lead: section.body || undefined };
+  return { id: section.id ?? section.title, title: section.title, lead: section.body || undefined };
 }
 
 function bodyOf(section: PageSection): React.ReactNode {
@@ -68,65 +68,19 @@ function withRouteLinks(value: string): string {
   );
 }
 
-type JsonLd = Record<string, unknown>;
-
-function jsonLdHtml(payload: JsonLd): string {
-  return JSON.stringify(payload)
-    .replace(/&/g, "\\u0026")
-    .replace(/</g, "\\u003c")
-    .replace(/>/g, "\\u003e")
-    .replace(/\u2028/g, "\\u2028")
-    .replace(/\u2029/g, "\\u2029");
-}
-
 export default function WhatIsPage({ content, config, route }: NativeRouteProps) {
   const page = content as PageContent;
   const t = uiStringsFor(config.language || "en");
 
   const faqItems = Array.isArray(page.faq) ? page.faq : [];
 
-  // The route's lastModified in site-config.json — the copy's own date —
-  // never the build clock.
-  const modified =
-    route.lastModified ??
-    (typeof page.schema?.dateModified === "string" ? page.schema.dateModified : undefined);
-
-  const articleLd: JsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: page.h1,
-    description: page.description ?? page.heroText,
-    ...(modified ? { dateModified: modified } : {}),
-    mainEntityOfPage: "/what-is-z-image/",
-    publisher: { "@type": "Organization", name: "Z Image" },
-  };
-
-  const faqLd: JsonLd | null =
-    faqItems.length > 0
-      ? {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: faqItems.map((item) => ({
-            "@type": "Question",
-            name: item.question,
-            acceptedAnswer: { "@type": "Answer", text: item.answer },
-          })),
-        }
-      : null;
-
   return (
     <>
       <SiteHeader config={config} content={page} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdHtml(articleLd) }}
-      />
-      {faqLd ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: jsonLdHtml(faqLd) }}
-        />
-      ) : null}
+      {/* Article + FAQPage structured data for the definitional query comes
+          from the PageRenderer's pinned JSON-LD shell, fed by the copy's own
+          schema and FAQ (route.lastModified dates it, never the build clock);
+          a page component never injects raw HTML. */}
 
       <main id="main" className="ss-page">
         <Container>
@@ -150,7 +104,7 @@ export default function WhatIsPage({ content, config, route }: NativeRouteProps)
           </header>
 
           {page.sections.map((section) => (
-            <Section key={section.id ?? section.title} {...sectionProps(section)}>
+            <Section key={sectionProps(section).id} {...sectionProps(section)}>
               {/* The copy's live example: the site's own generator, filled
                   with the working example the section describes. */}
               {section.id === "example" ? (
@@ -189,9 +143,21 @@ export default function WhatIsPage({ content, config, route }: NativeRouteProps)
             title="Ready to see it?"
             line="The generator is one click away, and the prompt the worked example uses is already in it."
             action={
-              <Link href="/" className="ss-btn ss-btn--primary">
-                Open the generator
-              </Link>
+              page.ctas?.length ? (
+                page.ctas.map((cta) => (
+                  <Link
+                    key={cta.href + cta.label}
+                    href={cta.href}
+                    className={cta.primary ? "ss-btn ss-btn--primary" : "ss-btn ss-btn--quiet"}
+                  >
+                    {cta.label}
+                  </Link>
+                ))
+              ) : (
+                <Link href="/" className="ss-btn ss-btn--primary">
+                  Open the generator
+                </Link>
+              )
             }
           />
         </Container>
