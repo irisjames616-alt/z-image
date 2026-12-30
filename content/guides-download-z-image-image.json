@@ -1,0 +1,177 @@
+{
+  "title": "Z-Image Download: Save Your Generated Image",
+  "description": "How to download a Z-Image result: click Download image, full-size and watermark-free, plus where files land and how long results are kept.",
+  "h1": "How to Download Your Z-Image",
+  "heroText": "Saving a Z-Image result takes one click on the Download image control in the result panel. Generate, wait for the result to open in that same panel, then click Download image to save the full-size file. It downloads at full resolution with no watermark added. This page describes where that control lives on this site's tool panel and what happens to your files afterwards.",
+  "ctas": [
+    {
+      "label": "Open the generator",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Learn to write the prompt",
+      "href": "/guides/how-to-prompt-z-image/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "answer",
+      "title": "The short answer",
+      "body": "On this site, the Download image control sits in the result panel — the panel where your image appears after generation. It is a single control, labelled Download image, and clicking it saves the full-size file straight to your browser's downloads. There is no separate export step, no resolution choice, and nothing to configure: the file you get is the file the panel is showing, at full resolution and without a watermark. That last part matters, because many hosted generators stamp their free results. Z-Image does not, and the home page states it plainly — results download clean. If you came here searching for a z image download method, this is the whole method. The rest of this page covers the steps in order, where the file lands on your device, and the one difference between the free path and the paid path that affects how long you can come back and download a result again.",
+      "items": [
+        {
+          "title": "Where the control lives",
+          "body": "The result panel is the same panel you set your prompt in and watched the result appear in. When a result is open, the Download image control is there with it. If no result is open — because you have not generated yet, or you have switched back to the prompt view — the control is not visible. Generate first, then look in the panel that holds your image."
+        },
+        {
+          "title": "What one click gives you",
+          "body": "One click, one file: the full-size image, watermark-free, saved to your browser's default download location. No sign-in is required to reach this point on the free path."
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "title": "Step by step",
+      "body": "Three steps, in the order you will actually do them. If you have generated an image on this site before, you already know the first two — the only new thing is the third.",
+      "items": [
+        {
+          "title": "1. Generate",
+          "body": "Write your prompt in the generator on the home page, set the aspect ratio, and press generate. If the wording of the prompt is what you are unsure about, the prompt guide walks through structure with worked examples; the download step below does not depend on how good the prompt was."
+        },
+        {
+          "title": "2. Wait for the result to open in the panel",
+          "body": "The result appears in the same panel you sent the prompt from. Wait for it to finish opening — the Download image control belongs to a finished, displayed result. Clicking during generation gets you nothing, because there is no file yet."
+        },
+        {
+          "title": "3. Click Download image",
+          "body": "Click Download image in the result panel. The full-size, watermark-free file saves to your browser's default download location. That is the complete download z image procedure — no account, no export dialog, no format choice."
+        }
+      ]
+    },
+    {
+      "id": "full-size",
+      "title": "Full-size, no watermark",
+      "body": "Two properties of the file are worth stating exactly once, because they are the two people ask about most.",
+      "items": [
+        {
+          "title": "Full resolution",
+          "body": "Results open at full resolution in the panel, and the download is that same file. You are not downloading a thumbnail or a preview that differs from what you inspected. What you checked in the panel is what lands in your downloads folder."
+        },
+        {
+          "title": "Watermark-free",
+          "body": "The file downloads clean — no stamp, no corner badge, no overlay. This is the free path's stated behavior on the home page, and it applies to every result you save. A z-image save image on the free path is usable as delivered."
+        }
+      ]
+    },
+    {
+      "id": "free-vs-paid",
+      "title": "The free path and the paid path",
+      "body": "Both paths end at the same Download image control. What differs is where the work happens and what happens to the result afterwards — and that difference is the reason you might need to come back for a file later.",
+      "items": [
+        {
+          "title": "Free path: on your device",
+          "body": "The free path runs on your own device. Your prompt never leaves the page, and because the result is yours locally, there is nothing stored on a server waiting for you. Generate, click Download image, and the file is on your device — after that, the page has no copy to give you. If you want the same image again, you would need to generate it again. When you are ready to save the prompt itself for reuse, keep it in your own notes: the z-image save prompt habit is yours to maintain, not something the page does for you."
+        },
+        {
+          "title": "Paid path: sent to the server, kept for seven days",
+          "body": "The paid path sends your prompt to the server. The result is kept for seven days, so you can return within that window and re-download it from the same result — useful if the file was lost, downloaded to the wrong device, or you want a second copy without generating again. After the seven days the result is gone, and re-downloading is no longer possible. Nothing about the downloaded file itself changes between the paths: full-size and watermark-free either way."
+        },
+        {
+          "title": "Choosing",
+          "body": "If you need the file once and are standing at the generator now, take the free path and download immediately — that is the shortest route from prompt to file. If you want the safety of coming back for the result later, the paid path's seven-day retention is the reason to use it. The pricing page explains the paid path's terms; this page only describes how the download differs."
+        }
+      ]
+    },
+    {
+      "id": "where-files-go",
+      "title": "Where the file lands, and what it is called",
+      "body": "The browser decides both of these, not the site. Knowing the defaults saves the two minutes of confusion everyone hits once.",
+      "items": [
+        {
+          "title": "Your browser's default download location",
+          "body": "The file goes wherever your browser sends downloads — most commonly your Downloads folder. If you cannot find it, check the browser's own downloads list (its downloads page or the downloads button in the toolbar) and use Show in folder from there. Nothing is written to a location you did not configure."
+        },
+        {
+          "title": "The file format",
+          "body": "Z-Image results download as PNG. It is the format the panel shows you, and it is the format that arrives — lossless, so the text you asked to render stays crisp when you place it in a layout or open it in an editor."
+        }
+      ]
+    },
+    {
+      "id": "mistakes",
+      "title": "Likely mistakes and the fix for each",
+      "body": "Most failed downloads are not about the download at all. Three cause almost every one.",
+      "items": [
+        {
+          "title": "The control is not there",
+          "body": "You are looking at the prompt view, or at a result that has not finished opening. Fix: generate, wait for the result to appear in the panel, then look for Download image beside it. The control is never on the home page's prompt area alone — it belongs to a displayed result."
+        },
+        {
+          "title": "The file is not where you expected",
+          "body": "Fix: open your browser's downloads list and reveal the file's location from there. If downloads seem to vanish entirely, check whether the browser asks where to save each file — then a dialog, not a silent save, is what interrupted you."
+        },
+        {
+          "title": "You closed the page before saving",
+          "body": "On the free path the result lived on your device and is gone with the page; on the paid path you have seven days to return and re-download. Fix: download as part of the same visit. Treating the download as the final step of generating — rather than a task for later — removes this failure entirely."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example, prompt to saved file",
+      "body": "One full pass, written the way you would actually do it, so the whole route from idea to file is visible in a single place.",
+      "items": [
+        {
+          "title": "Input",
+          "body": "Prompt: \"Book cover for a night-market thriller, hand-lettered English title reading LANTERN ROW, deep indigo background, warm stall lights below, tall crop.\" Aspect ratio set to tall to match the cover format."
+        },
+        {
+          "title": "Result",
+          "body": "The panel opens with the cover at full resolution: the title renders correctly, the indigo holds, the stall lights sit at the bottom. Read it once against the prompt before doing anything else — this is the point where you decide whether to iterate or save."
+        },
+        {
+          "title": "The decision",
+          "body": "The title is right and the composition works, so this one is a save, not another pass. If the title had been wrong, you would fix that single line and regenerate first — the prompt guide covers that loop. A finished, checked result is what you download; an unchecked one you will only download again later."
+        },
+        {
+          "title": "Checked output",
+          "body": "Click Download image in the result panel. The PNG lands in the browser's default download location at full size, watermark-free — LANTERN ROW intact, ready to place. Total: one prompt, one read, one click."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Generate and download one image",
+      "body": "You have the whole procedure: write the prompt, wait for the result to open in the panel, click Download image, find the PNG in your downloads. The fastest way to confirm it works is to do it once — open the generator, produce a single image, and save it. It takes about a minute, needs no sign-in on the free path, and leaves you with a full-size, watermark-free file you have personally checked. If the first result is not what you wanted, that is a prompt problem, not a download problem, and the prompt guide is the fix.",
+      "items": [
+        {
+          "title": "Open the generator",
+          "body": "The generator is the site's home page. Write a prompt, press generate, then use the Download image control in the result panel when the result opens."
+        },
+        {
+          "title": "After your first save",
+          "body": "If you are comparing Z-Image against other hosted generators before committing to a workflow, the comparison page sets out where each one differs on watermarks, retention, and text rendering."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Where are my downloaded images saved?",
+      "answer": "In your browser's default download location — usually your Downloads folder. The site does not choose the folder; your browser does. If you cannot find a file, open the browser's downloads list and reveal its location from there."
+    },
+    {
+      "question": "What file format does a Z-Image download use?",
+      "answer": "PNG. The file you download is the same full-resolution image the result panel displayed, in lossless PNG, so text rendered in the image stays crisp when you place or edit it."
+    },
+    {
+      "question": "How long can I re-download a result on the paid path?",
+      "answer": "Seven days. On the paid path your prompt is sent to the server and the result is kept for seven days, during which you can return and download it again. On the free path the prompt never leaves the page and the result is not stored, so download it during the same visit."
+    }
+  ]
+}

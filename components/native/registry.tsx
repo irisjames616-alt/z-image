@@ -34,5 +34,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/refund/": RefundPage,
   "/terms/": TermsPage,
   "/guides/how-to-prompt-z-image/": GuidePage,
+  "/guides/download-z-image-image/": GuidePage,
 };
 
