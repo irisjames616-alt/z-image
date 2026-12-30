@@ -13,6 +13,7 @@ import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
 import GuidePage from "./GuidePage";
+import WhatIsPage from "./WhatIsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -35,5 +36,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/guides/how-to-prompt-z-image/": GuidePage,
   "/guides/download-z-image-image/": GuidePage,
+  "/what-is-z-image/": WhatIsPage,
 };
 

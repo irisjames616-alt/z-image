@@ -1,0 +1,213 @@
+{
+  "title": "What Is Z Image? Definition, Uses and Limits",
+  "description": "What is Z image: a direct answer, what it can do, free and paid paths, and how it differs from Flux, with a live example on the page.",
+  "h1": "What Is Z Image?",
+  "heroText": "Z Image is this site's name for an AI image generator built on the Z-Image model: you write a text prompt, and it returns an image with accurate English or Chinese text rendered into the picture. The prompt box below is already filled with a working example. Edit it, press generate, and you can check the claim against a real result before reading another word.",
+  "ctas": [
+    {
+      "label": "Open the generator",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the prompt guide",
+      "href": "/guides/how-to-prompt-z-image/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "answer",
+      "title": "The direct answer",
+      "body": "When someone asks \"what is z image,\" the short answer is: it is the tool on this site. Z Image takes a written prompt and returns an image, and the Z-Image model behind it is built to put real words into the picture instead of approximate shapes that resemble writing. In practice that means you can ask for a poster, a book cover, a product shot, or a social graphic with a headline, and the headline comes out legible. The site exists to make that result reachable without deploying anything yourself: you type, you generate, you download.",
+      "items": [
+        {
+          "title": "What the model does",
+          "body": "It reads your prompt and paints an image from it. Descriptive details — subject, style, lighting, composition — shape the scene; quoted strings become text drawn into the artwork."
+        },
+        {
+          "title": "What this site adds",
+          "body": "A prompt box, a generate button, downloads, and two ways to pay for generation. No installation, no sign-in on the free path."
+        },
+        {
+          "title": "What it is not",
+          "body": "It is not a chat assistant, an image editor, or a model download page. It generates images and hands them to you."
+        }
+      ]
+    },
+    {
+      "id": "capabilities",
+      "title": "What Z Image can do",
+      "body": "Three capabilities matter to the person landing on this page, and all three are site behavior you can verify in the example below rather than a spec to take on faith.",
+      "items": [
+        {
+          "title": "Text rendering in English and Chinese",
+          "body": "Give the exact string you want in the image and the model draws it. English headlines and Chinese characters both render accurately, which is the main reason people reach for this generator over one that blurs words into decoration."
+        },
+        {
+          "title": "Full-size output",
+          "body": "Images come out at full size, ready to download and use — not thumbnails you have to upscale somewhere else."
+        },
+        {
+          "title": "Watermark-free results",
+          "body": "Nothing is stamped on the finished image. What you generate is what you download, on the free path as well as the paid one."
+        }
+      ]
+    },
+    {
+      "id": "paths",
+      "title": "Two paths: free on your device, paid on the server",
+      "body": "The site offers two honest ways to generate, and they run in different places. Knowing which one you are on explains both the cost and the wait.",
+      "items": [
+        {
+          "title": "The free path",
+          "body": "Generation runs on your own device. There is no sign-in and no count — nothing tracks how many images you have made, and nothing expires. What it asks of you instead is local hardware: your browser does the work, so speed depends on your machine rather than a queue."
+        },
+        {
+          "title": "The paid path",
+          "body": "Generation runs on the server, which takes the load off your device and is the route for larger or more frequent jobs. Server results are kept for seven days, so download anything you want to keep within that window."
+        },
+        {
+          "title": "What is not offered",
+          "body": "There is no free cloud generation. The free path is local; the cloud path is the paid one. Any site claiming free server-side generation is describing something this one does not do."
+        }
+      ]
+    },
+    {
+      "id": "difference",
+      "title": "How Z Image differs from Flux",
+      "body": "Flux is the other open model people compare this one against, and the honest summary fits in a sentence: both generate strong images from prompts, but Z Image is tuned for putting accurate text into the picture, which is the job most people arrive with. If you are deciding between them for a poster or product shot with a headline, read the full comparison at /z-image-vs-flux/ — it covers strengths, trade-offs, and which to pick for which task, and repeating it here would only make two pages disagree.",
+      "items": [
+        {
+          "title": "Where the difference shows",
+          "body": "Ask both for the same headline in the same layout and the difference is legibility: Z Image is the one built around getting the words right."
+        },
+        {
+          "title": "Where the difference does not show",
+          "body": "For images with no text in them — landscapes, textures, objects — the two are close enough that your choice should come down to the rest of the workflow, not the model name."
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "title": "Live example: verify it on this page",
+      "body": "Below is a prompt already loaded into the generator on this page. Edit any part of it, press generate, and read the result before changing anything — that is the whole verification loop.",
+      "items": [
+        {
+          "title": "The pre-filled prompt",
+          "body": "\"Product photograph of a matte ceramic mug on a linen cloth, soft window light from the left, with the words MORNING CLUB printed clearly on the mug, cream and sage palette, square crop.\" The quoted string is what should appear in the image."
+        },
+        {
+          "title": "What to check in the output",
+          "body": "Three things, in order: the words MORNING CLUB are spelled correctly and legible; the mug, cloth, and light match the description; the palette leans cream and sage rather than warm brown. If the words are wrong, fix only the quoted string."
+        },
+        {
+          "title": "One change at a time",
+          "body": "If the framing is off, change only the crop line and regenerate. If you change framing and palette together and the result improves, you will not know which change did the work — and the next fix becomes guesswork."
+        },
+        {
+          "title": "Where the detailed prompting method lives",
+          "body": "The full structure — subject, style, lighting, detail — with annotated examples is in the prompt guide at /guides/how-to-prompt-z-image/. Read it once, then come back and run this example."
+        }
+      ]
+    },
+    {
+      "id": "mistakes",
+      "title": "Likely mistakes and the fix for each",
+      "body": "These are the four failures people hit first on this generator, each with a mechanical fix.",
+      "items": [
+        {
+          "title": "Describing the words instead of quoting them",
+          "body": "\"A mug with the brand name on it\" leaves the model to invent a brand name. Fix: write the exact string in quotation marks so there is one correct answer to check against."
+        },
+        {
+          "title": "Several subjects in one prompt",
+          "body": "A mug, a book, a plant, and a laptop in one run make the model average them and lose the text. Fix: one subject per prompt. Make a second image for the second subject."
+        },
+        {
+          "title": "Outcome words instead of instructions",
+          "body": "\"High quality, beautiful, amazing\" describe a result, not a request, and give the model nothing to act on. Fix: replace them with observable ones — soft window light, matte finish, shallow depth of field."
+        },
+        {
+          "title": "Changing three lines after one bad result",
+          "body": "A bad output usually has one wrong line. Fix it, regenerate, read again. If you change three things and the image improves, you cannot tell which change mattered, and you will reintroduce the other two problems later."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example, input to checked output",
+      "body": "One full pass through the loop, written the way you would actually do it at the generator.",
+      "items": [
+        {
+          "title": "Input",
+          "body": "Prompt: \"Product photograph of a matte ceramic mug on rumpled linen, soft window light from the left, MORNING CLUB printed on the mug, cream and sage palette, square crop.\" Aspect ratio set to square to match the crop line."
+        },
+        {
+          "title": "Output read",
+          "body": "The mug, cloth, and light are right, but the words come out as MORNING CLVB — one letter misread — and the palette leans warm."
+        },
+        {
+          "title": "The fix, one change",
+          "body": "Change only the quoted string to \"MORNING CLUB\" in caps with wider spacing around it. Leave the palette line alone for this pass."
+        },
+        {
+          "title": "Checked output",
+          "body": "The words now read correctly and the framing holds. The palette line is the next single change, and only after the text is right. This is the whole method: read, adjust one part, regenerate, repeat."
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "title": "Make your first image",
+      "body": "The fastest way to settle what Z Image is comes from running one prompt yourself. The generator is on the home page with no sign-in, and the prompt box there accepts the example above as-is.",
+      "items": [
+        {
+          "title": "Start from the example",
+          "body": "Paste the MORNING CLUB prompt, generate, and read the output against the three checks listed earlier."
+        },
+        {
+          "title": "Then make it yours",
+          "body": "Swap the quoted string for your own headline, adjust the subject to your product, and regenerate. The loop does not change as the content does."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is Z Image in plain language?",
+      "answer": "Z Image is the name this site gives to an AI image generator built on the Z-Image model. You type a text prompt, press generate, and get back an image — one that can carry real, readable words in English or Chinese instead of blurry shapes that look like writing."
+    },
+    {
+      "question": "Is Z Image the model or the site?",
+      "answer": "Both words are used, and they mean different things. Z-Image (hyphenated) is the open model that does the generating. Z Image (this site) is the tool built around it: the prompt box, the generate button, the downloads, and the free and paid paths. When you ask \"what is z image,\" you are usually asking about the tool."
+    },
+    {
+      "question": "Do I need an account to use it?",
+      "answer": "No. The free path runs on your own device with no sign-in and no count of how many images you have made. The paid path, which runs on the server, is the one that involves an account."
+    },
+    {
+      "question": "Will the image have a watermark on it?",
+      "answer": "No. Results come out watermark-free on both paths. What you generate is what you download."
+    },
+    {
+      "question": "Can it put Chinese text in an image?",
+      "answer": "Yes. Text rendering works in both English and Chinese. Give the exact characters you want in the image — quoting them in the prompt gives the model one correct answer to aim for."
+    },
+    {
+      "question": "How is it different from Flux?",
+      "answer": "Both are open models that produce strong images from prompts. Z Image is tuned for getting accurate text into the picture, which is the job most people arrive with. The full comparison lives at /z-image-vs-flux/."
+    },
+    {
+      "question": "What is the difference between the free and paid paths?",
+      "answer": "The free path runs on your own device — no sign-in, no count, speed depending on your hardware. The paid path runs on the server, and server results are kept for seven days, so download what you want to keep within that window. There is no free cloud generation."
+    },
+    {
+      "question": "Why did my words come out misspelled?",
+      "answer": "Almost always because the words were described rather than quoted, or because the prompt was carrying several subjects at once. Write the exact string in quotation marks, keep one subject per prompt, and regenerate — then read the output before changing anything else."
+    },
+    {
+      "question": "When was this page last updated?",
+      "answer": "This page reflects the site's current behavior and rules as of its last update. If a number, a limit, or a rule looks out of date, the pricing page carries the current figures."
+    }
+  ]
+}

@@ -18,7 +18,7 @@
     {
       "id": "answer",
       "title": "The short answer",
-      "body": "What separates the two is how each serves your work. That combination is what this site is built around: a free on-device image tool that needs no sign-in, plus a paid generation lane when you want cloud speed. If your work instead depends on an existing Flux pipeline or a specific deployment setup, Flux remains a reasonable choice, and the sections below say exactly where each one wins so you can decide with confidence."
+      "body": "What separates the two is how each serves your work. That combination is what this site is built around: a free on-device image tool that needs no sign-in, plus a paid generation lane when you want cloud speed. If your work instead depends on an existing Flux pipeline or a specific deployment setup, Flux remains a reasonable choice, and the sections below say exactly where each one wins so you can decide with confidence. For a one-page definition of the generator itself, see [What is Z Image?](/what-is-z-image/)."
     },
     {
       "id": "where-flux-stronger",
