@@ -1,5 +1,6 @@
 "use client";
 import { renderCopy } from "@/lib/copy";
+import Link from "next/link";
 
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { Container, Section, Closing } from "@/components/Layout";
@@ -34,17 +35,14 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         </section>
 
         {/* Proof: what the tool actually produces */}
-        {content.sections.map((section) => {
-          const lead = section.body ? renderCopy(section.body) : undefined;
-          const sectionHasLink = Boolean(lead && /\[[^\]]+\]\(\/pricing\/\)/.test(section.body));
-          return (
+        {content.sections.map((section) => (
           <Section
             key={section.id}
             id={section.id}
             title={renderCopy(section.title)}
-            lead={sectionHasLink ? renderSectionLead(section, lead!) : lead}
+            lead={section.body ? renderCopy(section.body) : undefined}
           >
-            {section.items ? (
+            {section.items && section.items.length > 0 ? (
               <ul className="feature-list">
                 {section.items.map((item) => (
                   <li key={item.title}>
@@ -56,6 +54,12 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             ) : null}
           </Section>
         ))}
+
+        {/* Growth pick strat-2026-12-30-96082427: a pricing link from the
+            homepage, anchor text "pricing", pointing at /pricing. */}
+        <p className="home-pricing-link">
+          <Link href="/pricing">pricing</Link>
+        </p>
 
         <Faq items={content.faq} />
 
