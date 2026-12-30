@@ -30,7 +30,7 @@
         },
         {
           "title": "What one click gives you",
-          "body": "One click, one file: the full-size image, watermark-free, saved to your browser's default download location. No sign-in is required to reach this point on the free path."
+          "body": "One click, one file: the full-size image, watermark-free. No sign-in is required to reach this point on the free path."
         }
       ]
     },
@@ -49,7 +49,7 @@
         },
         {
           "title": "3. Click Download image",
-          "body": "Click Download image in the result panel. The full-size, watermark-free file saves to your browser's default download location. That is the complete download z image procedure — no account, no export dialog, no format choice."
+          "body": "Click Download image and the file saves to your browser's default download location. That is the complete download z image procedure — no account, no export dialog, no format choice."
         }
       ]
     },
@@ -140,7 +140,7 @@
         },
         {
           "title": "Checked output",
-          "body": "Click Download image in the result panel. The PNG lands in the browser's default download location at full size, watermark-free — LANTERN ROW intact, ready to place. Total: one prompt, one read, one click."
+          "body": "The saved file is the PNG already open in the panel, so the file name to look for in your downloads is whatever your browser gave the save. One click in the panel, the check against LANTERN ROW passes, and the copy is ready to place. Total: one prompt, one read, one click."
         }
       ]
     },
