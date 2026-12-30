@@ -231,6 +231,17 @@
       "navLabel": "Prompt guide",
       "lastModified": "2026-12-29",
       "canonical": "/guides/how-to-prompt-z-image/"
+    },
+    {
+      "path": "/guides/download-z-image-image/",
+      "contentKey": "guides-download-z-image-image",
+      "role": "guide",
+      "title": "Z-Image Download: Save Your Generated Image",
+      "description": "How to download a Z-Image result: click Download image, full-size and watermark-free, plus where files land and how long results are kept.",
+      "index": true,
+      "navLabel": "Download guide",
+      "lastModified": "2026-12-30",
+      "canonical": "/guides/download-z-image-image/"
     }
   ],
   "nav": [
@@ -249,6 +260,10 @@
     {
       "label": "Prompt guide",
       "href": "/guides/how-to-prompt-z-image/"
+    },
+    {
+      "label": "Download guide",
+      "href": "/guides/download-z-image-image/"
     }
   ],
   "navGroups": [],

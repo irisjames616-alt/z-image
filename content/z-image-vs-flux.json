@@ -95,7 +95,7 @@
   "relatedLink": {
     "id": "refund",
     "title": "Before you pay anything",
-      "body": "If a plan does not work out, the [refund policy](/refund/) says when a payment comes back, how long it takes, and how to ask for one. And once you have picked a model, the [prompt guide](/guides/how-to-prompt-z-image/) shows how to structure a Z-Image prompt — subject, style, lighting, detail — and how to iterate one change at a time."
+      "body": "If a plan does not work out, the [refund policy](/refund/) says when a payment comes back, how long it takes, and how to ask for one. And once you have picked a model, the [prompt guide](/guides/how-to-prompt-z-image/) shows how to structure a Z-Image prompt — subject, style, lighting, detail — and how to iterate one change at a time, while the [download guide](/guides/download-z-image-image/) covers what happens when you save a generated image."
   },
   "faq": [
     {

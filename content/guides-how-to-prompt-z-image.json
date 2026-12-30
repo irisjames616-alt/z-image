@@ -144,7 +144,7 @@
     {
       "id": "try-it",
       "title": "Try it now",
-      "body": "You have the structure: subject, style, lighting, detail, then one change at a time. The generator is on this site's home page — write one of the examples above, generate, and read the result against the prompt. If you are deciding whether this tool fits your work at all, the [Z-Image vs Flux comparison](/z-image-vs-flux/) sets out where each model leads before you invest time in prompting either one."
+      "body": "You have the structure: subject, style, lighting, detail, then one change at a time. The generator is on this site's home page — write one of the examples above, generate, and read the result against the prompt. If you are deciding whether this tool fits your work at all, the [Z-Image vs Flux comparison](/z-image-vs-flux/) sets out where each model leads before you invest time in prompting either one, and the [download guide](/guides/download-z-image-image/) covers what to do with the file once a result is saved."
     },
     {
       "id": "faq",
